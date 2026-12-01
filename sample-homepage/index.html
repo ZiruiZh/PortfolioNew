@@ -14,8 +14,31 @@
       --muted: #5f6670;
       --accent: #2c5f7c;
       --border: #e4e2dc;
+      --clay: #c96442;
       --max: 760px;
     }
+
+    /* claude-ish eyebrows: a spinning spark plus a tiny mono label */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+    .spark {
+      display: inline-block;
+      width: 1em;
+      text-align: center;
+      font-size: 1.05em;
+      line-height: 1;
+    }
+    h2 { display: flex; align-items: center; gap: 8px; }
+    h2 .spark { color: var(--clay); font-size: 1.1em; letter-spacing: 0; }
+    .job .eyebrow { margin-bottom: 2px; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -47,7 +70,8 @@
     }
 
     .portrait {
-      flex: 0 0 140px;
+      flex: none;
+      width: 140px;
       height: 140px;
       border-radius: 50%;
       background: #e9ebef;
@@ -153,6 +177,88 @@
       h1 { font-size: 1.8rem; }
       .job { grid-template-columns: 1fr; gap: 2px; }
     }
+
+    /* ---- sloppy motion ---- */
+
+    /* things tumble in a little crooked, overshoot, then settle */
+    .pop {
+      animation: tumble-in 0.7s cubic-bezier(.3, 1.6, .5, 1) both;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes tumble-in {
+      0%   { opacity: 0; transform: translateY(18px) rotate(var(--tilt, -4deg)) scale(.96); }
+      60%  { opacity: 1; transform: translateY(-3px) rotate(calc(var(--tilt, -4deg) * -0.4)); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    /* the photo is a blob that can't sit still */
+    .portrait {
+      animation: blob 7s ease-in-out infinite alternate, bob 3.3s ease-in-out infinite;
+      transition: transform .5s cubic-bezier(.3, 1.8, .5, 1);
+      cursor: grab;
+    }
+    .portrait:hover { transform: rotate(-12deg) scale(1.06); }
+    .portrait:active { transform: rotate(200deg) scale(.9); cursor: grabbing; }
+    @keyframes blob {
+      0%   { border-radius: 50% 50% 50% 50%; }
+      33%  { border-radius: 58% 42% 55% 45% / 45% 55% 48% 52%; }
+      66%  { border-radius: 44% 56% 40% 60% / 56% 44% 60% 40%; }
+      100% { border-radius: 52% 48% 60% 40% / 40% 60% 46% 54%; }
+    }
+    @keyframes bob {
+      0%, 100% { translate: 0 0; }
+      50%      { translate: 0 -5px; }
+    }
+
+    /* name letters jump when you poke them */
+    h1 .ch {
+      display: inline-block;
+      transition: transform .35s cubic-bezier(.3, 2, .5, 1);
+    }
+    h1 .ch.jump { animation: jump .55s cubic-bezier(.3, 1.8, .5, 1); }
+    @keyframes jump {
+      0%   { transform: none; }
+      40%  { transform: translateY(-10px) rotate(var(--r, 8deg)); }
+      100% { transform: none; }
+    }
+
+    /* rows lean when you hover them */
+    .job, ul.plain li {
+      transition: transform .4s cubic-bezier(.3, 1.8, .5, 1);
+      transform-origin: left center;
+    }
+    .job:hover { transform: translateX(6px) rotate(-0.7deg); }
+    ul.plain li:hover { transform: translateX(4px) rotate(var(--lean, 1deg)); }
+
+    /* hand-drawn wobbly underline on links */
+    a:hover {
+      text-decoration: underline wavy;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+    .contact-links a { transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
+    .contact-links a:hover { transform: translateY(-2px) rotate(-3deg); }
+
+    /* little crumbs fall where you click */
+    .crumb {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      color: var(--accent);
+      animation: fall 0.9s ease-in forwards;
+      z-index: 5;
+    }
+    @keyframes fall {
+      0%   { opacity: 1; transform: translate(0, 0) rotate(0); }
+      100% { opacity: 0; transform: translate(var(--dx), 70px) rotate(var(--spin)); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -164,6 +270,7 @@
         Photo
       </div>
       <div>
+        <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>hi, i'm</span>
         <h1>Jordan Lee</h1>
         <p class="role">Operations Coordinator · Toronto, Canada</p>
       </div>
@@ -185,6 +292,7 @@
       <div class="job">
         <div class="when">2022 – Present</div>
         <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>now</span>
           <h3>Operations Coordinator · Maple Health Clinic</h3>
           <p>Manage scheduling for four providers and cut patient wait-list backlog by 30%.</p>
         </div>
@@ -193,6 +301,7 @@
       <div class="job">
         <div class="when">2020 – 2022</div>
         <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>before that</span>
           <h3>Office Administrator · Northside Dental Group</h3>
           <p>Handled billing records, insurance claims and front-desk coordination for two locations.</p>
         </div>
@@ -229,6 +338,85 @@
   <footer class="wrap">
     © 2026 Jordan Lee
   </footer>
+
+  <script>
+    (function () {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wobble = function () { return (Math.random() * 8 - 4).toFixed(1) + 'deg'; };
+
+      // stagger everything in, each with its own crooked tilt
+      var targets = document.querySelectorAll(
+        '.hero > div:last-child, .intro, h2, .job, ul.plain li, .contact-links, footer'
+      );
+      targets.forEach(function (el, i) {
+        el.style.setProperty('--d', (0.08 * i + Math.random() * 0.05).toFixed(2) + 's');
+        el.style.setProperty('--tilt', wobble());
+        el.classList.add('pop');
+        // drop the class once it lands so hover transforms work again
+        el.addEventListener('animationend', function () { el.classList.remove('pop'); }, { once: true });
+      });
+
+      // every skill leans its own way
+      document.querySelectorAll('ul.plain li').forEach(function (li) {
+        li.style.setProperty('--lean', (Math.random() * 3 - 1.5).toFixed(1) + 'deg');
+      });
+
+      // split the name into letters that jump on hover
+      var h1 = document.querySelector('h1');
+      var name = h1.textContent;
+      h1.setAttribute('aria-label', name);
+      h1.textContent = '';
+      Array.from(name).forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = 'ch';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = c === ' ' ? ' ' : c;
+        s.addEventListener('mouseenter', function () {
+          s.style.setProperty('--r', wobble());
+          s.classList.remove('jump');
+          void s.offsetWidth; // restart the animation
+          s.classList.add('jump');
+        });
+        h1.appendChild(s);
+      });
+
+      // every section label gets a spark too
+      document.querySelectorAll('h2').forEach(function (h) {
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = '✻';
+        h.prepend(s);
+      });
+
+      // crumbs fall wherever you click
+      if (calm) return;
+
+      // sparks cycle like claude thinking, each one out of step with the rest
+      var frames = ['·', '✢', '✳', '✶', '✻', '✽', '✻', '✶', '✳', '✢'];
+      document.querySelectorAll('.spark').forEach(function (s) {
+        var i = Math.floor(Math.random() * frames.length);
+        setInterval(function () {
+          i = (i + 1) % frames.length;
+          s.textContent = frames[i];
+        }, 110 + Math.floor(Math.random() * 60));
+      });
+      var bits = ['✶', '✷', '·', '✦', '*'];
+      document.addEventListener('click', function (e) {
+        for (var i = 0; i < 5; i++) {
+          var b = document.createElement('span');
+          b.className = 'crumb';
+          b.textContent = bits[Math.floor(Math.random() * bits.length)];
+          b.style.left = e.clientX + 'px';
+          b.style.top = e.clientY + 'px';
+          b.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px');
+          b.style.setProperty('--spin', (Math.random() * 360 - 180).toFixed(0) + 'deg');
+          document.body.appendChild(b);
+          setTimeout(function (n) { n.remove(); }, 950, b);
+        }
+      });
+    })();
+  </script>
 
 </body>
 </html>
