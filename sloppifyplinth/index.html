@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plinth ✨ | Elevate Your Space With AI-Curated Furniture Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Inter:wght@400;500;700&family=Playfair+Display:ital,wght@1,700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Poppins', 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    background-attachment: fixed;
+    color: #e8e6ff;
+    overflow-x: hidden;
+  }
+  /* floating blobs because why not */
+  .blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: .55; z-index: 0; pointer-events: none; animation: float 12s ease-in-out infinite alternate; }
+  .b1 { width: 520px; height: 520px; background: #ff00cc; top: -120px; left: -140px; }
+  .b2 { width: 460px; height: 460px; background: #3333ff; bottom: -100px; right: -120px; animation-delay: -4s; }
+  .b3 { width: 300px; height: 300px; background: #00ffd5; top: 40%; left: 55%; animation-delay: -8s; opacity: .3; }
+  @keyframes float { to { transform: translate(60px, 80px) scale(1.15); } }
+
+  .wrap { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 16px; z-index: 50; margin: 16px auto 0; max-width: 1180px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 18px 12px 24px; border-radius: 999px;
+    background: rgba(255,255,255,.08); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 8px 32px rgba(255,0,204,.25);
+  }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: -1px;
+    background: linear-gradient(90deg,#ff6ec4,#7873f5,#4adede); -webkit-background-clip: text; color: transparent; }
+  .logo sup { font-size: 10px; color: #ff6ec4; -webkit-text-fill-color: #ff6ec4; }
+  nav ul { display: flex; gap: 26px; list-style: none; font-size: 14px; font-family: 'Inter'; }
+  nav ul a { color: #cfcaff; text-decoration: none; }
+  nav ul a:hover { color: #fff; text-shadow: 0 0 12px #ff6ec4; }
+  .navbtns { display: flex; gap: 10px; }
+  .pill-btn {
+    border: none; cursor: pointer; border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: 14px;
+    font-family: 'Poppins'; color: #fff;
+    background: linear-gradient(90deg,#ff00cc,#3333ff); box-shadow: 0 4px 20px rgba(255,0,204,.45);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pill-btn:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 8px 30px rgba(51,51,255,.6); }
+  .pill-ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); box-shadow: none; }
+
+  /* EYEBROWS — so many eyebrows */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px 6px 6px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; font-family: 'Inter';
+    background: rgba(255,110,196,.12); border: 1px solid rgba(255,110,196,.4); color: #ffb3e6;
+  }
+  .eyebrow .dot { background: linear-gradient(90deg,#ff6ec4,#7873f5); color: #fff; border-radius: 999px; padding: 3px 9px; letter-spacing: .5px; }
+
+  /* HERO */
+  .hero { text-align: center; padding: 110px 0 70px; }
+  .hero h1 {
+    font-size: clamp(44px, 7.4vw, 96px); font-weight: 800; line-height: 1.02; letter-spacing: -3px; margin: 26px 0 22px;
+  }
+  .grad-text { background: linear-gradient(90deg,#ff6ec4 0%,#7873f5 40%,#4adede 80%,#ff6ec4 100%); background-size: 200% auto;
+    -webkit-background-clip: text; color: transparent; animation: shine 4s linear infinite; }
+  .serif { font-family: 'Playfair Display'; font-style: italic; font-weight: 700; letter-spacing: -1px; }
+  @keyframes shine { to { background-position: 200% center; } }
+  .hero p.sub { max-width: 640px; margin: 0 auto 36px; font-size: 19px; line-height: 1.65; color: #b9b4e8; font-family: 'Inter'; }
+  .hero .ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero .ctas .pill-btn { padding: 16px 32px; font-size: 16px; }
+  .trust { margin-top: 40px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: #9d97d6; }
+  .trust span { padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); }
+
+  /* STATS */
+  .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin: 30px 0 90px; }
+  .stat { padding: 28px; border-radius: 28px; text-align: center;
+    background: linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px); }
+  .stat b { display: block; font-size: 42px; font-weight: 800; }
+  .stat small { font-size: 13px; color: #a9a3df; font-family: 'Inter'; }
+
+  /* SECTION HEAD */
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(32px, 4.5vw, 54px); font-weight: 800; letter-spacing: -2px; margin: 18px 0 12px; line-height: 1.1; }
+  .section-head p { color: #b0abe0; max-width: 560px; margin: 0 auto; font-family: 'Inter'; line-height: 1.6; }
+
+  /* FILTERS */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 18px; }
+  .chip { cursor: pointer; border-radius: 999px; padding: 10px 20px; font-size: 14px; font-weight: 600; font-family: 'Poppins';
+    color: #d7d3ff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); transition: all .25s; }
+  .chip:hover { border-color: #ff6ec4; box-shadow: 0 0 18px rgba(255,110,196,.4); }
+  .chip.active { color: #fff; border-color: transparent; background: linear-gradient(90deg,#ff00cc,#7873f5); box-shadow: 0 4px 22px rgba(255,0,204,.5); }
+  .sortrow { display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 40px; font-size: 13px; color: #a6a0dd; }
+  .sortrow select { border-radius: 999px; padding: 8px 16px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.2); font-family: 'Inter'; }
+  .sortrow select option { color: #222; }
+  .count-pill { padding: 6px 12px; border-radius: 999px; background: linear-gradient(90deg,#4adede33,#7873f533); border: 1px solid #4adede66; color: #a9fff3; font-weight: 600; }
+
+  /* GRID */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px; margin-bottom: 110px; }
+  .card { position: relative; border-radius: 32px; padding: 14px; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,.14), rgba(255,255,255,.03)); border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(14px); transition: transform .35s cubic-bezier(.2,.9,.3,1.4), box-shadow .35s; }
+  .card:hover { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 20px 60px rgba(120,115,245,.45); }
+  .card::before { content: ""; position: absolute; inset: -2px; border-radius: 34px; padding: 2px; z-index: -1;
+    background: linear-gradient(135deg,#ff6ec4,#7873f5,#4adede); opacity: 0; transition: opacity .3s; }
+  .card:hover::before { opacity: 1; }
+  .thumb { height: 230px; border-radius: 24px; display: grid; place-items: center; font-size: 92px; position: relative; }
+  .thumb .emoji { filter: drop-shadow(0 12px 18px rgba(0,0,0,.35)); transition: transform .4s; }
+  .card:hover .thumb .emoji { transform: scale(1.15) rotate(8deg); }
+  .badges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+  .badge { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 1px; font-family: 'Inter'; }
+  .badge.new { background: linear-gradient(90deg,#ffe259,#ffa751); color: #4a2500; }
+  .badge.ai { background: rgba(0,0,0,.35); color: #fff; backdrop-filter: blur(6px); }
+  .heart { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 999px; border: none; cursor: pointer;
+    background: rgba(255,255,255,.25); backdrop-filter: blur(6px); font-size: 16px; }
+  .card-body { padding: 16px 8px 6px; }
+  .card-body .cat { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #ff9ad8; font-weight: 700; font-family: 'Inter'; }
+  .card-body h3 { font-size: 21px; margin: 6px 0 6px; font-weight: 600; }
+  .card-body p { font-size: 13px; color: #aaa5dc; line-height: 1.5; margin-bottom: 14px; font-family: 'Inter'; min-height: 39px; }
+  .card-foot { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 22px; font-weight: 800; background: linear-gradient(90deg,#fff,#c4c0ff); -webkit-background-clip: text; color: transparent; }
+  .price s { font-size: 13px; color: #8a85c0; -webkit-text-fill-color: #8a85c0; margin-left: 6px; font-weight: 400; }
+  .add { padding: 9px 18px; font-size: 13px; }
+
+  /* promo card in grid */
+  .promo { grid-column: span 2; border-radius: 32px; padding: 40px; display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    background: linear-gradient(120deg,#ff00cc 0%,#7873f5 50%,#4adede 100%); color: #fff; position: relative; overflow: hidden; }
+  .promo h3 { font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .promo p { font-family: 'Inter'; opacity: .92; max-width: 420px; line-height: 1.6; }
+  .promo .pill-btn { align-self: flex-start; background: #fff; color: #5b2bd6; box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .promo .big { position: absolute; right: -20px; bottom: -40px; font-size: 220px; opacity: .25; transform: rotate(-15deg); }
+
+  /* FEATURES */
+  .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-bottom: 110px; }
+  .feat { padding: 34px; border-radius: 30px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  .feat .ic { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 28px; margin-bottom: 20px;
+    background: linear-gradient(135deg,#ff6ec4,#7873f5); box-shadow: 0 8px 24px rgba(255,110,196,.4); }
+  .feat h4 { font-size: 20px; margin-bottom: 10px; }
+  .feat p { font-family: 'Inter'; color: #aea9de; line-height: 1.65; font-size: 15px; }
+
+  /* TESTIMONIALS */
+  .testis { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; margin-bottom: 110px; }
+  .testi { padding: 30px; border-radius: 30px; background: linear-gradient(160deg,rgba(120,115,245,.22),rgba(255,110,196,.08)); border: 1px solid rgba(255,255,255,.14); }
+  .stars { color: #ffd76e; letter-spacing: 3px; margin-bottom: 14px; }
+  .testi q { font-family: 'Inter'; line-height: 1.7; color: #e2dfff; display: block; margin-bottom: 20px; }
+  .who { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+  .av { width: 44px; height: 44px; border-radius: 999px; background: linear-gradient(135deg,#4adede,#7873f5); display: grid; place-items: center; font-weight: 700; }
+  .who small { display: block; color: #9f9ad4; font-family: 'Inter'; }
+
+  /* FAQ */
+  .faq { max-width: 780px; margin: 0 auto 110px; display: grid; gap: 12px; }
+  details { border-radius: 24px; padding: 20px 26px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+  summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "＋"; color: #ff6ec4; }
+  details[open] summary::after { content: "－"; }
+  details p { font-family: 'Inter'; color: #b3aee3; margin-top: 12px; line-height: 1.7; }
+
+  /* NEWSLETTER */
+  .cta-band { text-align: center; padding: 70px 30px; border-radius: 44px; margin-bottom: 70px;
+    background: radial-gradient(circle at 20% 20%, #ff00cc 0%, transparent 50%), radial-gradient(circle at 80% 80%, #4adede 0%, transparent 50%), linear-gradient(135deg,#3333ff,#7873f5);
+    box-shadow: 0 30px 80px rgba(51,51,255,.45); }
+  .cta-band h2 { font-size: clamp(30px,4.5vw,52px); font-weight: 800; letter-spacing: -2px; margin: 18px 0 14px; }
+  .cta-band p { font-family: 'Inter'; opacity: .9; margin-bottom: 30px; }
+  .cta-band form { display: inline-flex; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35); }
+  .cta-band input { border: none; outline: none; background: transparent; color: #fff; padding: 0 20px; width: 260px; font-size: 15px; font-family: 'Inter'; }
+  .cta-band input::placeholder { color: #e8e4ff; }
+  .cta-band .pill-btn { background: #fff; color: #5b2bd6; }
+
+  footer { padding: 40px 0 60px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+    border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #9893cc; font-family: 'Inter'; }
+  footer .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  footer .links a { color: #cfcaff; text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); }
+  .comic { font-family: 'Comic Neue'; }
+
+  .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(120px); z-index: 99;
+    padding: 14px 26px; border-radius: 999px; font-weight: 600; background: linear-gradient(90deg,#ff00cc,#3333ff); box-shadow: 0 10px 40px rgba(255,0,204,.5);
+    transition: transform .4s cubic-bezier(.2,.9,.3,1.4); }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .stats, .features, .testis { grid-template-columns: 1fr 1fr; }
+    .promo { grid-column: span 1; }
+  }
+  @media (max-width: 560px) { .stats, .features, .testis { grid-template-columns: 1fr; } .cta-band input { width: 150px; } }
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<nav>
+  <div class="logo">plinth<sup>✦ AI</sup></div>
+  <ul>
+    <li><a href="#shop">Shop</a></li>
+    <li><a href="#why">Why Plinth?</a></li>
+    <li><a href="#love">Wall of Love 💜</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="navbtns">
+    <button class="pill-btn pill-ghost">♡ Saved</button>
+    <button class="pill-btn" id="cartBtn">🛒 Cart (0)</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow"><span class="dot">NEW</span> Introducing Plinth 2.0 — Now With More Colour ✨</span>
+    <h1>Elevate Your Space.<br><span class="grad-text">Redefine</span> <span class="serif">Your Vibe.</span></h1>
+    <p class="sub">In today's fast-paced world, your home deserves more than just furniture. Plinth seamlessly blends bold design, timeless craftsmanship, and vibrant colour to unlock the full potential of every room. It's not just a stool — it's a statement. 🚀</p>
+    <div class="ctas">
+      <button class="pill-btn" onclick="location.href='#shop'">Explore the Collection →</button>
+      <button class="pill-btn pill-ghost">▶ Watch Our Story</button>
+    </div>
+    <div class="trust">
+      <span>⭐ 4.9/5 from 2,000+ reviews</span>
+      <span>🚚 Free shipping worldwide*</span>
+      <span>🌱 Sustainably-ish sourced</span>
+      <span>🔒 100% secure checkout</span>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b class="grad-text">12+</b><small>Game-changing pieces</small></div>
+    <div class="stat"><b class="grad-text">10K+</b><small>Happy homes transformed</small></div>
+    <div class="stat"><b class="grad-text">4</b><small>Revolutionary colours</small></div>
+    <div class="stat"><b class="grad-text">∞</b><small>Possibilities unlocked</small></div>
+  </div>
+
+  <section id="shop">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot">🛋️</span> Our Curated Collection</span>
+      <h2>Discover Pieces That <span class="grad-text">Speak to You</span></h2>
+      <p>Every item in our thoughtfully curated collection has been meticulously designed to bring joy, functionality, and a pop of personality to your living space.</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">✨ All</button>
+      <button class="chip" data-f="Furniture">🪑 Furniture</button>
+      <button class="chip" data-f="Objects">🏺 Objects</button>
+      <button class="chip" data-f="Wear">👕 Wear</button>
+      <button class="chip" data-f="new">🔥 New Drops</button>
+    </div>
+    <div class="sortrow">
+      <span class="count-pill" id="count">12 pieces</span>
+      <label>Sort by:</label>
+      <select id="sort">
+        <option value="featured">⭐ Featured</option>
+        <option value="asc">💸 Price: Low → High</option>
+        <option value="desc">💎 Price: High → Low</option>
+      </select>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="why">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot">WHY US</span> The Plinth Difference</span>
+      <h2>More Than Furniture.<br><span class="grad-text">It's a Lifestyle.</span></h2>
+      <p>We didn't just reinvent the stool. We reimagined what it means to sit, store, and self-express.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="ic">🎨</div><h4>Bold, Fearless Colour</h4><p>Bubblegum, sky, mint and butter — a palette engineered to spark joy and elevate your everyday moments.</p></div>
+      <div class="feat"><div class="ic">⚡</div><h4>Effortless Assembly</h4><p>Say goodbye to confusing instructions. Our streamlined, intuitive design means you're up and running in minutes, not hours.</p></div>
+      <div class="feat"><div class="ic">🌍</div><h4>Built for the Future</h4><p>Crafted with sustainability at its core, every piece is designed to last — because the planet deserves better, and so do you.</p></div>
+      <div class="feat"><div class="ic">🤖</div><h4>AI-Powered Curation</h4><p>Our cutting-edge algorithm analyses thousands of data points to ensure every object fits your unique vibe. Probably.</p></div>
+      <div class="feat"><div class="ic">💜</div><h4>Community-First</h4><p>Join a thriving community of design lovers, tastemakers, and stool enthusiasts who are redefining modern living.</p></div>
+      <div class="feat"><div class="ic">🚀</div><h4>Seamless Experience</h4><p>From browsing to doorstep, we've optimised every touchpoint to deliver a frictionless, delightful journey.</p></div>
+    </div>
+  </section>
+
+  <section id="love">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot">💬</span> Wall of Love</span>
+      <h2>Don't Just Take <span class="serif grad-text">Our Word</span> For It</h2>
+      <p>Thousands of customers have already transformed their homes. Here's what they're saying.</p>
+    </div>
+    <div class="testis">
+      <div class="testi"><div class="stars">★★★★★</div><q>The Loop Stool completely transformed my morning routine. I never knew a stool could make me feel this seen. Game-changer!</q><div class="who"><div class="av">JM</div><div>Jordan M.<small>Verified Buyer · Brooklyn</small></div></div></div>
+      <div class="testi"><div class="stars">★★★★★</div><q>Absolutely obsessed with the Bubble Pouf. It's not just a seat, it's an experience. 10/10 would elevate my space again.</q><div class="who"><div class="av">AK</div><div>Alex K.<small>Interior Enthusiast · London</small></div></div></div>
+      <div class="testi"><div class="stars">★★★★★</div><q>I bought the Cube Mug and now my coffee tastes like innovation. Honestly can't recommend Plinth enough. 🙌</q><div class="who"><div class="av">SR</div><div>Sam R.<small>Startup Founder · SF</small></div></div></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="section-head">
+      <span class="eyebrow"><span class="dot">?</span> Got Questions?</span>
+      <h2>Frequently Asked <span class="grad-text">Questions</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>What makes Plinth different?</summary><p>Great question! Plinth sits at the intersection of design, colour, and innovation. We believe furniture should do more than fill a room — it should tell your story.</p></details>
+      <details><summary>Is shipping really free?</summary><p>Absolutely! Shipping is free on all orders*. *Terms and conditions apply. Free shipping excludes furniture, objects and wear.</p></details>
+      <details><summary>What's your return policy?</summary><p>We offer a hassle-free, no-questions-asked 30-day return policy, because your satisfaction is our top priority. 💜</p></details>
+      <details><summary>How do I care for my pieces?</summary><p>It's simple! Just wipe gently with a soft cloth, speak kindly to it, and let it bring joy to your space for years to come.</p></details>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <span class="eyebrow" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff"><span class="dot">🎁</span> Limited Time Offer</span>
+    <h2>Ready to Transform Your Space?</h2>
+    <p>Join 10,000+ design lovers and get 15% off your first order. No spam, just vibes. ✌️</p>
+    <form onsubmit="event.preventDefault(); toast('🎉 You\'re in! Welcome to the Plinth fam.')">
+      <input type="email" placeholder="Enter your email ✉️" required>
+      <button class="pill-btn">Get Started 🚀</button>
+    </form>
+  </section>
+
+  <footer>
+    <div><span class="logo">plinth</span> &nbsp;© 2026 Plinth Inc. Made with 💜 and AI. <span class="comic">All rights reserved lol</span></div>
+    <div class="links">
+      <a href="#">Shipping</a><a href="#">Returns</a><a href="#">Care</a><a href="#">Privacy</a><a href="#top" onclick="scrollTo(0,0)">↑ Back to top</a>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const products = [
+  { n: "Loop Stool", p: 340, c: "Furniture", nw: 1, e: "🪑", g: "linear-gradient(135deg,#ff9a9e,#fecfef)", d: "Reimagining the stool for the modern era. Sit boldly." },
+  { n: "Arc Side Table", p: 420, c: "Furniture", e: "🌈", g: "linear-gradient(135deg,#a18cd1,#fbc2eb)", d: "A seamless fusion of form and function. Your coffee's new home." },
+  { n: "Bubble Pouf", p: 1250, c: "Furniture", e: "🫧", g: "linear-gradient(135deg,#84fab0,#8fd3f4)", d: "Elevate your lounging. Unlock unparalleled softness." },
+  { n: "Ladder Stool", p: 290, c: "Furniture", e: "🪜", g: "linear-gradient(135deg,#fccb90,#d57eeb)", d: "Climb higher. Reach further. Dream bigger. Literally." },
+  { n: "Wave Shelf", p: 980, c: "Furniture", nw: 1, e: "🌊", g: "linear-gradient(135deg,#4facfe,#00f2fe)", d: "Ride the wave of next-gen storage solutions." },
+  { n: "Tube Chair", p: 560, c: "Furniture", e: "💺", g: "linear-gradient(135deg,#f093fb,#f5576c)", d: "Bold curves meet everyday comfort. It's giving iconic." },
+  { n: "Coil Lamp", p: 380, c: "Objects", nw: 1, e: "💡", g: "linear-gradient(135deg,#fddb92,#d1fdff)", d: "Illuminate your space — and your mindset. ✨" },
+  { n: "Blob Vase", p: 120, c: "Objects", e: "🏺", g: "linear-gradient(135deg,#ffecd2,#fcb69f)", d: "Organic shapes for intentional living. Flowers not included." },
+  { n: "Cube Mug", p: 48, c: "Objects", e: "☕", g: "linear-gradient(135deg,#a1c4fd,#c2e9fb)", d: "Think outside the cylinder. Sip into the future." },
+  { n: "Fold Bookends", p: 85, c: "Objects", e: "📚", g: "linear-gradient(135deg,#d4fc79,#96e6a1)", d: "Because your books deserve a support system too." },
+  { n: "Chore Overshirt", p: 260, c: "Wear", nw: 1, e: "👕", g: "linear-gradient(135deg,#fa709a,#fee140)", d: "Workwear, but make it a whole personality." },
+  { n: "Washed Cap", p: 55, c: "Wear", e: "🧢", g: "linear-gradient(135deg,#30cfd0,#330867)", d: "Effortlessly cool. Unapologetically you." },
+];
+const promos = {
+  2: `<div class="promo"><span class="eyebrow" style="background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.5);color:#fff"><span class="dot">JUST DROPPED</span> 🎉</span><h3>The Loop Stool,<br>Now in 4 Iconic Colours.</h3><p>Bubblegum. Sky. Mint. Butter. Four shades. Infinite ways to express yourself. Which one are you? 👀</p><button class="pill-btn" onclick="toast('🪑 Loop Stool: you have great taste!')">Find Your Shade →</button><div class="big">🪑</div></div>`,
+  8: `<div class="promo" style="background:linear-gradient(120deg,#f7971e,#ffd200,#ff6ec4)"><span class="eyebrow" style="background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.5);color:#fff"><span class="dot">WEAR</span> 🧢 New Category</span><h3>Dress the Part.<br>Live the Brand.</h3><p>Introducing Plinth Wear — the overshirt and cap that let you take the vibe beyond the living room.</p><button class="pill-btn" onclick="pick('Wear')">Shop Wear →</button><div class="big">👕</div></div>`,
+};
+let filter = "all", sort = "featured", cart = 0;
+
+function render() {
+  let list = products.map((x, i) => ({ ...x, i }));
+  if (filter === "new") list = list.filter(x => x.nw);
+  else if (filter !== "all") list = list.filter(x => x.c === filter);
+  if (sort === "asc") list.sort((a, b) => a.p - b.p);
+  if (sort === "desc") list.sort((a, b) => b.p - a.p);
+  const showPromos = filter === "all" && sort === "featured";
+  let html = "";
+  list.forEach((x, idx) => {
+    if (showPromos && promos[idx]) html += promos[idx];
+    html += `<div class="card">
+      <div class="thumb" style="background:${x.g}">
+        <div class="badges">${x.nw ? '<span class="badge new">🔥 New</span>' : ''}<span class="badge ai">✦ ${x.c}</span></div>
+        <button class="heart" onclick="this.textContent = this.textContent==='🤍'?'💖':'🤍'">🤍</button>
+        <span class="emoji">${x.e}</span>
+      </div>
+      <div class="card-body">
+        <div class="cat">${x.c} · Bestseller</div>
+        <h3>${x.n}</h3>
+        <p>${x.d}</p>
+        <div class="card-foot">
+          <span class="price">$${x.p.toLocaleString()}<s>$${Math.round(x.p * 1.3).toLocaleString()}</s></span>
+          <button class="pill-btn add" onclick="addCart('${x.n}')">+ Add</button>
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById("grid").innerHTML = html;
+  document.getElementById("count").textContent = `${list.length} pieces ✨`;
+}
+function pick(f) {
+  filter = f;
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c.dataset.f === f));
+  render();
+}
+document.getElementById("filters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.f); });
+document.getElementById("sort").addEventListener("change", e => { sort = e.target.value; render(); });
+function addCart(n) { cart++; document.getElementById("cartBtn").textContent = `🛒 Cart (${cart})`; toast(`🎉 ${n} added! Your space just leveled up.`); }
+let tt;
+function toast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2400); }
+render();
+</script>
+</body>
+</html>

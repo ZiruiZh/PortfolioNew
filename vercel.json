@@ -14,6 +14,11 @@
       "source": "/showcase",
       "destination": "/showcase/",
       "permanent": false
+    },
+    {
+      "source": "/sloppifyplinth",
+      "destination": "/sloppifyplinth/",
+      "permanent": false
     }
   ],
   "headers": [
