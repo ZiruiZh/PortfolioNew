@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Jordan Lee — Personal Homepage</title>
+  <meta name="description" content="Jordan Lee, Operations Coordinator in Toronto. Work history and contact information.">
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --accent: #2c5f7c;
+      --border: #e4e2dc;
+      --max: 760px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 80px 0 48px;
+    }
+
+    .hero {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .portrait {
+      flex: 0 0 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #e9ebef;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    .intro {
+      margin-top: 40px;
+      font-size: 1.1rem;
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 24px;
+      padding: 14px 0;
+    }
+
+    .job + .job {
+      border-top: 1px dashed var(--border);
+    }
+
+    .job .when {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding-top: 2px;
+    }
+
+    .job h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .job p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    ul.plain {
+      list-style: none;
+    }
+
+    ul.plain li {
+      padding: 6px 0;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin-right: 20px;
+    }
+
+    footer {
+      padding: 32px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 48px 0 32px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+      h1 { font-size: 1.8rem; }
+      .job { grid-template-columns: 1fr; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <div class="hero">
+      <div class="portrait">
+        <!-- Replace with: <img src="photo.jpg" alt="Your Name"> -->
+        Photo
+      </div>
+      <div>
+        <h1>Jordan Lee</h1>
+        <p class="role">Operations Coordinator · Toronto, Canada</p>
+      </div>
+    </div>
+
+    <p class="intro">
+      I am an operations coordinator with six years of experience in clinic and office
+      administration. I focus on scheduling, record accuracy and keeping small teams
+      organized, and I enjoy hiking and volunteering at a local food bank on weekends.
+      This site collects my work history and how to reach me.
+    </p>
+  </header>
+
+  <main class="wrap">
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="when">2022 – Present</div>
+        <div>
+          <h3>Operations Coordinator · Maple Health Clinic</h3>
+          <p>Manage scheduling for four providers and cut patient wait-list backlog by 30%.</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2020 – 2022</div>
+        <div>
+          <h3>Office Administrator · Northside Dental Group</h3>
+          <p>Handled billing records, insurance claims and front-desk coordination for two locations.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><strong>Diploma, Business Administration</strong> · Greenfield College, 2019</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="plain">
+        <li>Scheduling and calendar management</li>
+        <li>Records management and data entry</li>
+        <li>Team coordination and training</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p class="contact-links">
+        <a href="mailto:jordan.lee@example.com">Email</a>
+        <a href="https://www.linkedin.com/in/jordanlee-example" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="resume.pdf">Resume (PDF)</a>
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    © 2026 Jordan Lee
+  </footer>
+
+</body>
+</html>

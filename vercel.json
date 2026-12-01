@@ -24,6 +24,11 @@
       "source": "/sloppifyplinth",
       "destination": "/sloppifyplinth/",
       "permanent": false
+    },
+    {
+      "source": "/sample-homepage",
+      "destination": "/sample-homepage/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -47,6 +52,15 @@
     },
     {
       "source": "/showcase/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sample-homepage/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
