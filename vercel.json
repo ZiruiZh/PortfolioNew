@@ -29,6 +29,11 @@
       "source": "/sample-homepage",
       "destination": "/sample-homepage/",
       "permanent": false
+    },
+    {
+      "source": "/nora-lindqvist",
+      "destination": "/nora-lindqvist/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -61,6 +66,15 @@
     },
     {
       "source": "/sample-homepage/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/nora-lindqvist/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

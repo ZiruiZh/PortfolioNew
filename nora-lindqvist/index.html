@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nora Lindqvist</title>
+  <meta name="description" content="Nora Lindqvist runs operations for teams in Toronto.">
+  <style>
+    :root {
+      --bg: #fafaf7;
+      --surface: #ffffff;
+      --text: #1f2328;
+      --muted: #5f6670;
+      --accent: #2c5f7c;
+      --border: #e4e2dc;
+      --clay: #c96442;
+      --max: 760px;
+    }
+
+    /* claude-ish eyebrows: a spinning spark plus a tiny mono label */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--clay);
+      margin-bottom: 6px;
+    }
+    .spark {
+      display: inline-block;
+      width: 1em;
+      text-align: center;
+      font-size: 1.05em;
+      line-height: 1;
+    }
+    h2 { display: flex; align-items: center; gap: 8px; }
+    h2 .spark { color: var(--clay); font-size: 1.1em; letter-spacing: 0; }
+    .job .eyebrow { margin-bottom: 2px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 80px 0 48px;
+    }
+
+    .hero {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .portrait {
+      flex: none;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: #e9ebef;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 52% 38%;
+      filter: grayscale(1);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-top: 6px;
+    }
+
+    .intro {
+      margin-top: 40px;
+      font-size: 1.1rem;
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 8px 24px;
+      padding: 14px 0;
+    }
+
+    .job + .job {
+      border-top: 1px dashed var(--border);
+    }
+
+    .job .when {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding-top: 2px;
+    }
+
+    .job h3 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .job p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 2px;
+    }
+
+    ul.plain {
+      list-style: none;
+    }
+
+    ul.plain li {
+      padding: 6px 0;
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin-right: 20px;
+    }
+
+    footer {
+      padding: 32px 0 56px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 48px 0 32px; }
+      .hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+      h1 { font-size: 1.8rem; }
+      .job { grid-template-columns: 1fr; gap: 2px; }
+    }
+
+    /* ---- sloppy motion ---- */
+
+    /* things tumble in a little crooked, overshoot, then settle */
+    .pop {
+      animation: tumble-in 0.7s cubic-bezier(.3, 1.6, .5, 1) both;
+      animation-delay: var(--d, 0s);
+    }
+    @keyframes tumble-in {
+      0%   { opacity: 0; transform: translateY(18px) rotate(var(--tilt, -4deg)) scale(.96); }
+      60%  { opacity: 1; transform: translateY(-3px) rotate(calc(var(--tilt, -4deg) * -0.4)); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    /* the photo is a blob that can't sit still */
+    .portrait {
+      animation: blob 7s ease-in-out infinite alternate, bob 3.3s ease-in-out infinite;
+      transition: transform .5s cubic-bezier(.3, 1.8, .5, 1);
+      cursor: grab;
+    }
+    .portrait:hover { transform: rotate(-12deg) scale(1.06); }
+    .portrait:active { transform: rotate(200deg) scale(.9); cursor: grabbing; }
+    @keyframes blob {
+      0%   { border-radius: 50% 50% 50% 50%; }
+      33%  { border-radius: 58% 42% 55% 45% / 45% 55% 48% 52%; }
+      66%  { border-radius: 44% 56% 40% 60% / 56% 44% 60% 40%; }
+      100% { border-radius: 52% 48% 60% 40% / 40% 60% 46% 54%; }
+    }
+    @keyframes bob {
+      0%, 100% { translate: 0 0; }
+      50%      { translate: 0 -5px; }
+    }
+
+    /* name letters jump when you poke them */
+    h1 .ch {
+      display: inline-block;
+      transition: transform .35s cubic-bezier(.3, 2, .5, 1);
+    }
+    h1 .ch.jump { animation: jump .55s cubic-bezier(.3, 1.8, .5, 1); }
+    @keyframes jump {
+      0%   { transform: none; }
+      40%  { transform: translateY(-10px) rotate(var(--r, 8deg)); }
+      100% { transform: none; }
+    }
+
+    /* rows lean when you hover them */
+    .job, ul.plain li {
+      transition: transform .4s cubic-bezier(.3, 1.8, .5, 1);
+      transform-origin: left center;
+    }
+    .job:hover { transform: translateX(6px) rotate(-0.7deg); }
+    ul.plain li:hover { transform: translateX(4px) rotate(var(--lean, 1deg)); }
+
+    /* hand-drawn wobbly underline on links */
+    a:hover {
+      text-decoration: underline wavy;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
+    .contact-links a { transition: transform .3s cubic-bezier(.3, 2, .5, 1); }
+    .contact-links a:hover { transform: translateY(-2px) rotate(-3deg); }
+
+    /* little crumbs fall where you click */
+    .crumb {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      color: var(--accent);
+      animation: fall 0.9s ease-in forwards;
+      z-index: 5;
+    }
+    @keyframes fall {
+      0%   { opacity: 1; transform: translate(0, 0) rotate(0); }
+      100% { opacity: 0; transform: translate(var(--dx), 70px) rotate(var(--spin)); }
+    }
+
+    /* ---- low-key claude gradients ---- */
+    :root {
+      --peach: #f3c9ae;
+      --glow: rgba(217, 119, 87, 0.13);
+      --glow-2: rgba(240, 190, 150, 0.16);
+    }
+    body {
+      overflow-x: clip;
+      background:
+        radial-gradient(60rem 30rem at 105% -8%, var(--glow-2), transparent 62%),
+        radial-gradient(40rem 26rem at -12% 4%, var(--glow), transparent 60%),
+        var(--bg);
+      background-repeat: no-repeat;
+    }
+    header { position: relative; }
+    /* warm haze drifting behind the portrait */
+    header::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: -40px;
+      top: 30px;
+      width: 260px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(217, 119, 87, 0.22), rgba(243, 201, 174, 0.12) 55%, transparent);
+      filter: blur(18px);
+      animation: haze 11s ease-in-out infinite alternate;
+    }
+    @keyframes haze {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(24px, 10px) scale(1.12); }
+    }
+    /* clay-to-peach ring around the blob */
+    .portrait {
+      border: 2px solid transparent;
+      background:
+        linear-gradient(#e9ebef, #e9ebef) padding-box,
+        linear-gradient(140deg, var(--clay), var(--peach) 55%, #e8d9cc) border-box;
+    }
+    /* dividers fade from clay into nothing */
+    section, footer {
+      border-top: 1px solid transparent;
+      border-image: linear-gradient(90deg, rgba(201, 100, 66, 0.45), var(--border) 38%, transparent) 1;
+    }
+
+    /* ---- slightly off, on purpose ---- */
+    body { font-size: 16.7px; }
+    header { padding: 71px 0 53px; }
+    .hero { gap: 29px; }
+    h1 { font-size: 2.32rem; letter-spacing: -0.034em; line-height: 1.08; }
+    .role { margin-top: 3px; font-size: 1.02rem; }
+    .eyebrow { margin-bottom: 4px; }
+    .job .eyebrow { margin-bottom: 4px; margin-left: 1px; }
+    .intro { margin-top: 34px; font-size: 1.07rem; line-height: 1.74; max-width: 93%; }
+    #experience { padding: 41px 0 27px; }
+    #education { padding: 31px 0 45px; }
+    h2 { margin-bottom: 13px; letter-spacing: 0.135em; }
+    #education h2 { margin-bottom: 19px; }
+    .job { grid-template-columns: 143px 1fr; padding: 12px 0 16px; }
+    .job:nth-of-type(3) { padding-left: 2px; }
+    .job .when { font-family: Arial, Helvetica, sans-serif; font-size: 0.89rem; padding-top: 5px; }
+    .job h3 { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 650; }
+    .job:nth-of-type(even) h3 { letter-spacing: -0.008em; }
+    .job p { margin-top: 0; font-size: 0.93rem; }
+    ul.plain li { padding: 5px 0 7px; }
+    ul.plain li + li { margin-left: 1px; }
+    footer { padding: 27px 0 61px; font-size: 0.87rem; }
+    @media (max-width: 600px) {
+      header { padding: 46px 0 33px; }
+      h1 { font-size: 1.86rem; }
+      .job { grid-template-columns: 1fr; gap: 3px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="wrap">
+    <div class="hero">
+      <div class="portrait">
+        <img src="nora.jpg" alt="Nora Lindqvist" width="448" height="560">
+      </div>
+      <div>
+        <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>hi, i'm</span>
+        <h1>Nora Lindqvist</h1>
+        <p class="role">Head of Operations · Toronto, Canada</p>
+      </div>
+    </div>
+
+    <p class="intro">
+      I run operations for teams in Toronto. I help small teams turn plans into
+      schedules people can keep: budgets, hiring and the processes in between.
+    </p>
+  </header>
+
+  <main class="wrap">
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div class="when">2022 – Now</div>
+        <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>now</span>
+          <h3>Head of Operations · Fieldwork Studio</h3>
+          <p>Toronto</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2019 – 2022</div>
+        <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>before that</span>
+          <h3>Operations Manager · Northline Freight</h3>
+          <p>Montréal</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2016 – 2019</div>
+        <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>earlier</span>
+          <h3>Program Coordinator · Metro Planning Office</h3>
+          <p>Toronto</p>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">2013 – 2016</div>
+        <div>
+          <span class="eyebrow"><span class="spark" aria-hidden="true">✻</span>where it started</span>
+          <h3>Analyst · Brightwater Logistics</h3>
+          <p>Gothenburg</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ul class="plain">
+        <li><strong>MBA</strong> · Rotman School of Management</li>
+        <li><strong>BA, Economics</strong> · McGill University</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    © 2026 Nora Lindqvist
+  </footer>
+
+  <script>
+    (function () {
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var wobble = function () { return (Math.random() * 8 - 4).toFixed(1) + 'deg'; };
+
+      // stagger everything in, each with its own crooked tilt
+      var targets = document.querySelectorAll(
+        '.hero > div:last-child, .intro, h2, .job, ul.plain li, .contact-links, footer'
+      );
+      targets.forEach(function (el, i) {
+        el.style.setProperty('--d', (0.08 * i + Math.random() * 0.05).toFixed(2) + 's');
+        el.style.setProperty('--tilt', wobble());
+        el.classList.add('pop');
+        // drop the class once it lands so hover transforms work again
+        el.addEventListener('animationend', function () { el.classList.remove('pop'); }, { once: true });
+      });
+
+      // every skill leans its own way
+      document.querySelectorAll('ul.plain li').forEach(function (li) {
+        li.style.setProperty('--lean', (Math.random() * 3 - 1.5).toFixed(1) + 'deg');
+      });
+
+      // split the name into letters that jump on hover
+      var h1 = document.querySelector('h1');
+      var name = h1.textContent;
+      h1.setAttribute('aria-label', name);
+      h1.textContent = '';
+      Array.from(name).forEach(function (c) {
+        var s = document.createElement('span');
+        s.className = 'ch';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = c === ' ' ? ' ' : c;
+        s.addEventListener('mouseenter', function () {
+          s.style.setProperty('--r', wobble());
+          s.classList.remove('jump');
+          void s.offsetWidth; // restart the animation
+          s.classList.add('jump');
+        });
+        h1.appendChild(s);
+      });
+
+      // every section label gets a spark too
+      document.querySelectorAll('h2').forEach(function (h) {
+        var s = document.createElement('span');
+        s.className = 'spark';
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = '✻';
+        h.prepend(s);
+      });
+
+      // crumbs fall wherever you click
+      if (calm) return;
+
+      // sparks cycle like claude thinking, each one out of step with the rest
+      var frames = ['·', '✢', '✳', '✶', '✻', '✽', '✻', '✶', '✳', '✢'];
+      document.querySelectorAll('.spark').forEach(function (s) {
+        var i = Math.floor(Math.random() * frames.length);
+        setInterval(function () {
+          i = (i + 1) % frames.length;
+          s.textContent = frames[i];
+        }, 110 + Math.floor(Math.random() * 60));
+      });
+      var bits = ['✶', '✷', '·', '✦', '*'];
+      document.addEventListener('click', function (e) {
+        for (var i = 0; i < 5; i++) {
+          var b = document.createElement('span');
+          b.className = 'crumb';
+          b.textContent = bits[Math.floor(Math.random() * bits.length)];
+          b.style.left = e.clientX + 'px';
+          b.style.top = e.clientY + 'px';
+          b.style.setProperty('--dx', (Math.random() * 60 - 30).toFixed(0) + 'px');
+          b.style.setProperty('--spin', (Math.random() * 360 - 180).toFixed(0) + 'deg');
+          document.body.appendChild(b);
+          setTimeout(function (n) { n.remove(); }, 950, b);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
