@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#cfdfea">
+<title>Birthday Air</title>
+<meta property="og:title" content="You have a boarding pass">
+<meta property="og:description" content="A birthday card for someone who loves to travel. Tap through to check in.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: one card-sized "travel document" per moment, framed in airmail stripes, with a flight-path stepper below.
+   Deliberately single-theme: it's a physical card, so it keeps its paper colours in either host theme. */
+:root {
+  --sky: #cfdfea;          /* airmail-envelope blue ground */
+  --sky-line: #bccfdd;
+  --paper: #f8fafc;
+  --ink: #14233c;          /* navy ink */
+  --muted: #56667e;
+  --red: #d2382f;          /* airmail red */
+  --blue: #2a4fa0;         /* airmail blue */
+  --green: #2f7a5b;
+  --plum: #6b3a8f;
+  --board: #111316;
+  --flap: #1f2227;
+  --amber: #ffc53d;
+  --sun: #ffb347;
+
+  --display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+[hidden] { display: none !important; }
+body {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, var(--sky-line) 46px 47px),
+    var(--sky);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 14px 12px;
+  box-sizing: border-box;
+  gap: 12px;
+}
+.topline {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted);
+}
+.topline b { color: var(--ink); font-weight: 600; }
+
+/* ---------- Stage & moments ---------- */
+.stage { position: relative; min-height: 0; }
+.moment {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; gap: 12px;
+  overflow-y: auto; overflow-x: hidden;
+  padding: 2px 2px 8px;
+  transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.moment[aria-hidden="true"] { opacity: 0; transform: translateX(40px); pointer-events: none; visibility: hidden; }
+.moment.before[aria-hidden="true"] { transform: translateX(-40px); }
+.eyebrow {
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--red);
+}
+h1, h2 {
+  margin: 0; font-weight: 800; font-stretch: 78%; line-height: .98; letter-spacing: -.01em;
+  font-size: clamp(30px, 8.5vw, 40px); text-wrap: balance;
+}
+.head { display: grid; gap: 6px; }
+.hint { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.hint strong { color: var(--ink); }
+
+/* airmail frame */
+.airmail {
+  padding: 7px; border-radius: 6px;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 12px, var(--paper) 12px 18px, var(--blue) 18px 30px, var(--paper) 30px 36px);
+  box-shadow: 0 10px 30px -14px rgba(20,35,60,.5);
+}
+.sheet { background: var(--paper); border-radius: 3px; }
+
+/* ---------- 1. Boarding pass ---------- */
+.pass { position: relative; }
+.pass-main { padding: 0 0 14px; border-radius: 10px 10px 0 0; background: var(--paper); overflow: hidden; }
+.pass-band {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--blue); color: var(--paper); padding: 10px 16px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+}
+.pass-band .logo { font-family: var(--display); font-weight: 900; font-stretch: 110%; font-size: 15px; letter-spacing: .02em; text-transform: none; display: flex; align-items: center; gap: 6px; }
+.pass-body { padding: 14px 16px 0; display: grid; gap: 14px; }
+.label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.val { font-weight: 700; font-size: 16px; margin-top: 2px; }
+.passenger .val { font-size: 22px; font-weight: 800; font-stretch: 88%; }
+.route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+.route .code { font-weight: 900; font-stretch: 120%; font-size: clamp(36px, 11vw, 48px); line-height: 1; letter-spacing: .02em; }
+.route .to { text-align: right; }
+.route .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.route svg { width: 34px; height: 34px; color: var(--red); }
+.fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px 10px; }
+.fields .val { font-family: var(--mono); font-weight: 600; font-size: 15px; }
+.perf {
+  position: relative; height: 0; border-top: 2px dashed #b9c4d2; margin: 0 14px;
+}
+.pass-stub {
+  background: var(--paper); border-radius: 0 0 10px 10px; padding: 16px;
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+  cursor: pointer; transform-origin: 8% 0;
+  transition: transform .8s cubic-bezier(.5,-.3,.7,1), opacity .8s ease;
+  border: 0; width: 100%; text-align: left; font: inherit; color: inherit;
+}
+.pass-stub:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.pass-stub .tear { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin-top: 6px; display: flex; gap: 6px; align-items: center; }
+.pass.torn .pass-stub { transform: translateY(70px) rotate(-14deg); opacity: 0; pointer-events: none; }
+.barcode { display: flex; height: 46px; gap: 2px; align-items: stretch; }
+.barcode i { background: var(--ink); display: block; }
+.pass-main, .pass-stub { box-shadow: 0 10px 28px -16px rgba(20,35,60,.55); }
+.checked {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
+  display: grid; place-items: center; text-align: center;
+  opacity: 0; transform: scale(.9); transition: opacity .5s .55s, transform .5s .55s;
+  pointer-events: none;
+}
+.pass.torn .checked { opacity: 1; transform: none; }
+.checked .note { font-family: var(--hand); font-size: 30px; line-height: 1; color: var(--blue); transform: rotate(-3deg); }
+.checked .small { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+
+/* ---------- 2. Split-flap board ---------- */
+.board {
+  background: var(--board); border-radius: 10px; padding: 14px 12px 12px;
+  box-shadow: inset 0 0 0 1px #2a2e35, 0 14px 30px -14px rgba(0,0,0,.6);
+  cursor: pointer; display: grid; gap: 7px; border: 0; width: 100%; font: inherit; text-align: left;
+}
+.board:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.board-head {
+  display: flex; justify-content: space-between; align-items: center;
+  color: var(--amber); font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  padding: 0 2px 6px; border-bottom: 1px solid #2a2e35;
+}
+.board-head span:first-child { display: flex; gap: 6px; align-items: center; font-weight: 600; }
+.board-cols { display: grid; grid-template-columns: 10fr 7fr; gap: 10px; color: #8a8f98; font-family: var(--mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; padding: 0 2px; }
+.row { display: grid; grid-template-columns: repeat(10, 1fr) 8px repeat(7, 1fr); gap: 2px; }
+.cell {
+  position: relative; aspect-ratio: .72; max-width: 100%;
+  background: var(--flap); border-radius: 2px;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-weight: 600; font-size: clamp(10px, 3.4vw, 16px);
+  color: #f4f1e8;
+}
+.cell::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #0b0c0e; }
+.cell.flip { animation: flap .07s linear; }
+.cell.status { color: var(--amber); }
+.row.hot .cell:not(.status):not(.gap) { color: #fff; }
+.cell.gap { background: none; }
+.cell.gap::after { display: none; }
+@keyframes flap { 50% { transform: scaleY(.25); filter: brightness(1.6); } }
+
+/* ---------- 3. Passport ---------- */
+.passport {
+  position: relative; border-radius: 6px; min-height: 300px; aspect-ratio: 5 / 6; max-width: 100%;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 0 38%, rgba(42,79,160,.06) 38% 39%, transparent 39% 52%, rgba(42,79,160,.06) 52% 53%, transparent 53%),
+    repeating-radial-gradient(circle at 20% 110%, rgba(47,122,91,.07) 0 2px, transparent 2px 9px),
+    #f1f0e2;
+  box-shadow: 0 10px 28px -14px rgba(20,35,60,.55), inset 0 0 0 1px rgba(20,35,60,.12);
+  overflow: hidden; cursor: crosshair; touch-action: manipulation;
+}
+.passport::before {
+  content: "VISAS"; position: absolute; top: 12px; left: 14px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .3em; color: rgba(20,35,60,.45);
+}
+.passport::after {
+  content: attr(data-page); position: absolute; bottom: 10px; right: 14px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: rgba(20,35,60,.45);
+}
+.passport .empty {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(20,35,60,.4);
+  pointer-events: none; transition: opacity .3s;
+}
+.stamp {
+  position: absolute; transform: translate(-50%, -50%) rotate(var(--r));
+  color: var(--c); border: 3px solid currentColor; padding: 8px 12px;
+  text-align: center; text-transform: uppercase; line-height: 1.05;
+  mix-blend-mode: multiply; opacity: .88; filter: url(#rough);
+  animation: slam .32s cubic-bezier(.2,1.6,.4,1) both;
+  pointer-events: none; white-space: nowrap;
+}
+.stamp.round { border-radius: 50%; width: 96px; height: 96px; padding: 0; display: grid; place-content: center; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 5px currentColor; }
+.stamp.oval { border-radius: 50%; padding: 12px 18px; }
+.stamp.box { border-radius: 4px; box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px currentColor; }
+.stamp .city { font-weight: 900; font-stretch: 90%; font-size: 17px; letter-spacing: .04em; }
+.stamp .meta { font-family: var(--mono); font-size: 9px; letter-spacing: .12em; margin-top: 3px; }
+@keyframes slam { from { transform: translate(-50%, -50%) rotate(var(--r)) scale(1.8); opacity: 0; } to { opacity: .88; } }
+.wishes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.wishes li {
+  display: grid; grid-template-columns: 92px 1fr; gap: 10px; align-items: baseline;
+  font-size: 14px; animation: rise .35s ease both;
+}
+.wishes li b { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+
+/* ---------- 4. Wheel ---------- */
+.wheel-wrap { position: relative; width: min(300px, 78vw); aspect-ratio: 1; max-width: 100%; margin: 4px auto 0; }
+.wheel { width: 100%; height: 100%; transition: transform 4s cubic-bezier(.12,.75,.12,1); }
+.wheel text { font-family: var(--display); font-weight: 800; font-stretch: 85%; font-size: 9.5px; letter-spacing: .06em; }
+.pointer { position: absolute; top: -6px; left: 50%; transform: translateX(-50%); width: 26px; height: 32px; filter: drop-shadow(0 3px 3px rgba(20,35,60,.35)); }
+.spin {
+  position: absolute; inset: 37%; border-radius: 50%; border: 0;
+  background: var(--ink); color: var(--paper); font: 800 15px/1 var(--display); font-stretch: 110%; letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 0 0 5px var(--paper), 0 6px 14px rgba(20,35,60,.35);
+}
+.spin:focus-visible { outline: 3px solid var(--amber); outline-offset: 6px; }
+.spin:disabled { cursor: default; opacity: .9; }
+.ticket {
+  display: grid; gap: 4px; padding: 14px 16px; border-radius: 8px;
+  background: var(--paper); border-left: 0;
+  box-shadow: 0 8px 22px -14px rgba(20,35,60,.55);
+  min-height: 72px; align-content: center;
+}
+.ticket .dest { font-weight: 900; font-stretch: 100%; font-size: 24px; line-height: 1.05; }
+.ticket p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.ticket.waiting .dest { color: var(--muted); font-weight: 600; font-size: 16px; }
+
+/* ---------- 5. Postcard ---------- */
+.postcard { perspective: 1400px; cursor: pointer; border: 0; padding: 0; background: none; width: 100%; font: inherit; color: inherit; text-align: left; }
+.postcard:focus-visible { outline: 3px solid var(--amber); outline-offset: 4px; border-radius: 8px; }
+.pc-inner { position: relative; aspect-ratio: 4 / 5; max-width: 100%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.7,.2,1); }
+.postcard.flipped .pc-inner { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  border-radius: 8px; overflow: hidden; box-shadow: 0 14px 30px -14px rgba(20,35,60,.6);
+}
+.front { background: linear-gradient(#ffd8a8 0%, #ffb98a 38%, #f7a07a 52%, #4f87c2 52.2%, #2f62a3 100%); }
+.front .sun { position: absolute; width: 38%; aspect-ratio: 1; border-radius: 50%; left: 31%; top: 30%; background: #fff1c9; box-shadow: 0 0 60px 20px rgba(255,236,190,.6); }
+.front .hills { position: absolute; inset: 0; }
+.front .glint { position: absolute; left: 0; right: 0; top: 54%; height: 30%; background: repeating-linear-gradient(0deg, transparent 0 9px, rgba(255,241,201,.35) 9px 11px); mask-image: radial-gradient(ellipse 22% 100% at 50% 0, #000 30%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse 22% 100% at 50% 0, #000 30%, transparent 70%); }
+.front .words { position: absolute; left: 0; right: 0; top: 7%; text-align: center; color: var(--paper); text-shadow: 0 2px 0 rgba(20,35,60,.35); }
+.front .greet { font-family: var(--hand); font-size: 30px; font-weight: 700; line-height: 1; color: var(--ink); text-shadow: none; }
+.front .big { font-weight: 900; font-stretch: 125%; font-size: clamp(34px, 11vw, 54px); line-height: .9; letter-spacing: .01em; color: var(--paper); -webkit-text-stroke: 1.5px var(--ink); text-shadow: 3px 3px 0 var(--ink); }
+.front .tapme { position: absolute; bottom: 12px; right: 14px; font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); opacity: .9; }
+.back { transform: rotateY(180deg); background: #fbfaf4; padding: 18px; display: grid; grid-template-rows: auto 1fr auto; gap: 10px; box-sizing: border-box; }
+.back-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.back .postmark { width: 86px; height: 86px; border-radius: 50%; border: 2px solid var(--blue); color: var(--blue); display: grid; place-content: center; text-align: center; font-family: var(--mono); font-size: 8.5px; letter-spacing: .1em; transform: rotate(-12deg); opacity: .8; }
+.back .postmark b { font-size: 15px; font-family: var(--display); font-weight: 900; letter-spacing: 0; }
+.back .pstamp { width: 64px; height: 78px; padding: 5px; background: var(--paper); box-sizing: border-box; filter: drop-shadow(0 1px 1px rgba(20,35,60,.3));
+  -webkit-mask: radial-gradient(circle 3px at 3px 3px, transparent 98%, #000) -3px -3px / 8px 8px;
+          mask: radial-gradient(circle 3px at 3px 3px, transparent 98%, #000) -3px -3px / 8px 8px; }
+.back .pstamp div { width: 100%; height: 100%; background: linear-gradient(var(--red) 0 45%, var(--sun) 45% 60%, var(--blue) 60%); display: grid; place-items: end center; color: var(--paper); font-family: var(--mono); font-size: 9px; font-weight: 600; padding-bottom: 4px; box-sizing: border-box; }
+.back .msg { font-family: var(--hand); font-size: clamp(19px, 5.2vw, 23px); line-height: 1.15; color: var(--ink); overflow: auto; min-height: 0; }
+.back .msg p { margin: 0 0 6px; }
+.back .addr { border-top: 1.5px solid #c9cfd8; padding-top: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.make {
+  font-size: 13px; color: var(--muted); line-height: 1.45; display: grid; gap: 8px; padding: 12px 14px; border-radius: 8px; background: rgba(248,250,252,.6);
+}
+.make code { font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--paper); padding: 1px 5px; border-radius: 3px; }
+.make-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.make input { flex: 1 1 120px; min-width: 0; font: 500 14px var(--display); padding: 8px 10px; border: 1px solid #b9c4d2; border-radius: 6px; background: var(--paper); color: var(--ink); }
+.make input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+.make output { font-family: var(--mono); font-size: 13px; color: var(--ink); word-break: break-all; }
+
+/* ---------- Flight-path stepper ---------- */
+.nav { display: grid; gap: 10px; }
+.path { position: relative; height: 34px; }
+.path svg.track { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stops { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; }
+.stop { width: 20%; text-align: center; font-family: var(--mono); font-size: 9px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; display: grid; justify-items: center; gap: 4px; }
+.stop::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--sky); border: 2px solid var(--muted); box-sizing: border-box; }
+.stop.done::before { background: var(--ink); border-color: var(--ink); }
+.stop.on { color: var(--ink); font-weight: 600; }
+.stop.on::before { background: var(--red); border-color: var(--red); }
+.stop:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 3px; }
+.plane { position: absolute; top: -4px; width: 22px; height: 22px; color: var(--red); transform: translateX(-50%) rotate(90deg); transition: left .6s cubic-bezier(.4,.1,.2,1); }
+.buttons { display: flex; gap: 8px; }
+.btn {
+  font: 700 15px var(--display); font-stretch: 100%; border-radius: 999px; padding: 12px 18px; cursor: pointer; border: 0;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn.next { flex: 1; background: var(--ink); color: var(--paper); }
+.btn.next.ready { background: var(--red); }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+.btn svg { width: 16px; height: 16px; }
+
+canvas.sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+@media (min-height: 860px) { .app { padding-block: 28px 20px; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
+    <symbol id="plane" viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 15.5v-2L13.5 9V3.5a1.5 1.5 0 0 0-3 0V9l-8 4.5v2l8-2.5v5.5l-2 1.5V21l3.5-1 3.5 1v-1.5l-2-1.5V13l8 2.5z"/></symbol>
+  </defs>
+</svg>
+
+<div class="app">
+  <div class="topline"><span><b>Birthday Air</b> · Flight <span id="flightNo">BD1201</span></span><span id="todayStr">01 Dec</span></div>
+
+  <main class="stage" id="stage">
+
+    <!-- 1. Boarding pass -->
+    <section class="moment" data-stop="Check-in" aria-hidden="false">
+      <div class="head">
+        <div class="eyebrow">Check-in</div>
+        <h1>Your boarding pass, <span class="nm">Traveller</span></h1>
+        <p class="hint">One seat, booked just for you. <strong>Tear off the stub</strong> to check in.</p>
+      </div>
+      <div class="pass" id="pass">
+        <div class="pass-main">
+          <div class="pass-band">
+            <span class="logo"><svg width="16" height="16" style="transform:rotate(45deg)"><use href="#plane"/></svg>Birthday Air</span>
+            <span>Boarding pass</span>
+          </div>
+          <div class="pass-body">
+            <div class="passenger"><div class="label">Passenger</div><div class="val nm-upper">TRAVELLER</div></div>
+            <div class="route">
+              <div><div class="code" id="fromCode">YOU</div><div class="sub">Today</div></div>
+              <svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><use href="#plane"/></svg>
+              <div class="to"><div class="code">ADV</div><div class="sub">Adventures ahead</div></div>
+            </div>
+            <div class="fields">
+              <div><div class="label">Gate</div><div class="val">CAKE</div></div>
+              <div><div class="label">Seat</div><div class="val">1A</div></div>
+              <div><div class="label">Boards</div><div class="val">NOW</div></div>
+              <div><div class="label">Class</div><div class="val">FIRST</div></div>
+              <div><div class="label">Bags</div><div class="val">∞</div></div>
+              <div><div class="label">Delays</div><div class="val">NONE</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <button class="pass-stub" id="stub" type="button" aria-label="Tear off the boarding pass stub">
+          <div>
+            <div class="label">Seat 1A · window, obviously</div>
+            <div class="val nm-upper">TRAVELLER</div>
+            <div class="tear"><svg width="12" height="12" viewBox="0 0 24 24"><path fill="currentColor" d="M9.6 6.4a3 3 0 1 0-1.3 1.5L10.6 10 8.3 12.1a3 3 0 1 0 1.3 1.5l2.4-2.2 7.6 7 1.4-1.4L13.4 10l7.6-7L19.6 1.6 12 8.6 9.6 6.4zM7 6a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm0 10a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/></svg>Tap to tear</div>
+          </div>
+          <div class="barcode" id="barcode" aria-hidden="true"></div>
+        </button>
+        <div class="checked" aria-live="polite">
+          <div>
+            <div class="note">You're checked in. Enjoy the flight!</div>
+            <div class="small">Stub kept as a souvenir</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Departures -->
+    <section class="moment" data-stop="Departures" aria-hidden="true">
+      <div class="head">
+        <div class="eyebrow">Terminal B · Departures</div>
+        <h2>Check the board</h2>
+        <p class="hint">Something's changed on today's departures. <strong>Tap the board</strong> to refresh it.</p>
+      </div>
+      <button class="board" id="board" type="button" aria-label="Refresh the departures board">
+        <div class="board-head"><span><svg width="14" height="14" style="transform:rotate(45deg)"><use href="#plane"/></svg>Departures</span><span id="boardClock">09:41</span></div>
+        <div class="board-cols"><span>Destination</span><span>Status</span></div>
+        <div id="rows" style="display:grid;gap:5px"></div>
+      </button>
+      <p class="hint" id="boardNote" aria-live="polite">&nbsp;</p>
+    </section>
+
+    <!-- 3. Passport -->
+    <section class="moment" data-stop="Passport" aria-hidden="true">
+      <div class="head">
+        <div class="eyebrow">Passport control</div>
+        <h2>Collect your stamps</h2>
+        <p class="hint"><strong>Tap the page</strong> to stamp it. Every stamp comes with a birthday wish.</p>
+      </div>
+      <div class="passport" id="passport" data-page="PAGE 26" role="button" tabindex="0" aria-label="Passport page. Press to add a stamp.">
+        <div class="empty" id="ppEmpty">Tap anywhere to stamp</div>
+      </div>
+      <ul class="wishes" id="wishes" aria-live="polite"></ul>
+    </section>
+
+    <!-- 4. Wheel -->
+    <section class="moment" data-stop="Next trip" aria-hidden="true">
+      <div class="head">
+        <div class="eyebrow">Itinerary planning</div>
+        <h2>Where to this year?</h2>
+        <p class="hint">Eight places worth a birthday trip. <strong>Spin</strong> and let the compass decide.</p>
+      </div>
+      <div class="wheel-wrap">
+        <svg class="pointer" viewBox="0 0 26 32" aria-hidden="true"><path d="M13 32 1 6a12 12 0 0 1 24 0z" fill="#d2382f"/><circle cx="13" cy="10" r="4" fill="#f8fafc"/></svg>
+        <svg class="wheel" id="wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+        <button class="spin" id="spin" type="button">Spin</button>
+      </div>
+      <div class="ticket waiting" id="ticket" aria-live="polite">
+        <div class="dest">Your next destination will appear here</div>
+      </div>
+    </section>
+
+    <!-- 5. Postcard -->
+    <section class="moment" data-stop="Postcard" aria-hidden="true">
+      <div class="head">
+        <div class="eyebrow">Arrivals</div>
+        <h2>A postcard for <span class="nm">Traveller</span></h2>
+        <p class="hint"><strong>Tap the postcard</strong> to turn it over.</p>
+      </div>
+      <button class="postcard" id="postcard" type="button" aria-label="Turn the postcard over">
+        <div class="pc-inner">
+          <div class="face front">
+            <div class="sun"></div>
+            <svg class="hills" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 262 L70 205 L120 232 L190 170 L250 226 L300 196 L400 254 L400 262 Z" fill="#c86a6a" opacity=".55"/>
+              <path d="M0 262 L50 240 L110 252 L160 228 L230 258 L330 236 L400 262 Z" fill="#8a4d6e" opacity=".55"/>
+              <path d="M0 500 L0 420 Q 90 395 170 420 T 400 410 L400 500 Z" fill="#e9c98f"/>
+              <path d="M300 420 q -4 -60 14 -110 M314 312 q -30 -6 -46 12 M314 312 q 24 -16 48 -6 M314 312 q -14 -22 -38 -24 M314 312 q 10 -26 34 -28" stroke="#2b4a3a" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="glint"></div>
+            <div class="words">
+              <div class="greet">Greetings from</div>
+              <div class="big">ANOTHER<br>YEAR</div>
+            </div>
+            <div class="tapme">Tap to turn over ↻</div>
+          </div>
+          <div class="face back">
+            <div class="back-top">
+              <div class="postmark"><span>BIRTHDAY AIR</span><b id="pmDate">01 DEC</b><span>ARRIVED</span></div>
+              <div class="pstamp"><div>+1 YR</div></div>
+            </div>
+            <div class="msg" id="msg"></div>
+            <div class="addr"><span>To: <span class="nm-upper">TRAVELLER</span></span><span>Window seat 1A, Planet Earth</span></div>
+          </div>
+        </div>
+      </button>
+      <div class="make">
+        <div>Send this card to someone else. Type their name and yours, then copy the link.</div>
+        <div class="make-row">
+          <label class="label" for="mkTo" style="align-self:center">To</label><input id="mkTo" placeholder="Maya" autocomplete="off">
+          <label class="label" for="mkFrom" style="align-self:center">From</label><input id="mkFrom" placeholder="Sam" autocomplete="off">
+        </div>
+        <div class="make-row" style="align-items:center"><output id="mkOut" style="flex:1 1 200px;min-width:0">#maya-from-sam</output><button class="btn ghost" id="mkCopy" type="button" style="padding:8px 14px;font-size:13px">Copy link</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav" aria-label="Card progress">
+    <div class="path">
+      <svg class="track" preserveAspectRatio="none" viewBox="0 0 100 34" aria-hidden="true"><path d="M10 12 Q 30 2 50 12 T 90 12" fill="none" stroke="#56667e" stroke-width=".5" stroke-dasharray="1.5 1.5" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="plane" id="navPlane" aria-hidden="true"><use href="#plane"/></svg>
+      <div class="stops" id="stops"></div>
+    </div>
+    <div class="buttons">
+      <button class="btn ghost" id="prev" type="button" aria-label="Previous">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="btn next" id="next" type="button"><span id="nextLabel">Continue</span><svg viewBox="0 0 24 24" style="transform:rotate(90deg)"><use href="#plane"/></svg></button>
+    </div>
+  </nav>
+</div>
+<canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Personalisation from the link: #maya or #maya-from-sam ---------- */
+  const nice = s => s.split(/[-_]+/).filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+  let person = { to: 'Traveller', from: '' };
+  function readHash() {
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) { h = location.hash.slice(1); }
+    h = h.replace(/[^a-z0-9\-_ ]/gi, '').trim();
+    const parts = h.split(/-from-/i);
+    person = { to: nice(parts[0] || '') || 'Traveller', from: parts[1] ? nice(parts[1]) : '' };
+    applyNames();
+  }
+  function applyNames() {
+    document.querySelectorAll('.nm').forEach(el => el.textContent = person.to);
+    document.querySelectorAll('.nm-upper').forEach(el => el.textContent = person.to.toUpperCase());
+    const letters = person.to.replace(/[^a-z]/gi, '').toUpperCase();
+    $('#fromCode').textContent = (letters + 'XXX').slice(0, 3);
+    document.title = person.to === 'Traveller' ? 'Birthday Air' : 'Birthday Air · ' + person.to;
+    const first = person.to.split(' ')[0];
+    $('#msg').innerHTML = '';
+    const lines = [
+      `Dear ${first},`,
+      `Happy birthday! You've just finished another full lap around the sun, which makes it the longest trip you've ever taken, and you made it look easy.`,
+      `This year I hope you get cheap flights, empty middle seats, bags that arrive with you, and at least one place that changes how you see things.`,
+      person.from ? `Love, ${person.from}` : `With love, and safe travels`
+    ];
+    lines.forEach((t, i) => { const p = document.createElement('p'); p.textContent = t; if (i === lines.length - 1) p.style.textAlign = 'right'; $('#msg').appendChild(p); });
+    finalRows[2] = first.toUpperCase().slice(0, 10);
+    if (boardState === 1) paintBoard(finalRows, finalStatus, false);
+  }
+
+  /* ---------- Dates ---------- */
+  const now = new Date();
+  const mon = now.toLocaleString('en-GB', { month: 'short' }).toUpperCase().slice(0, 3);
+  const dd = String(now.getDate()).padStart(2, '0');
+  $('#todayStr').textContent = `${dd} ${mon}`;
+  $('#pmDate').textContent = `${dd} ${mon}`;
+  $('#flightNo').textContent = 'BD' + String(now.getMonth() + 1).padStart(2, '0') + dd;
+  const clock = () => { const d = new Date(); $('#boardClock').textContent = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+  clock(); setInterval(clock, 20000);
+
+  /* ---------- 1. Boarding pass ---------- */
+  const bc = $('#barcode');
+  for (let i = 0; i < 34; i++) { const b = document.createElement('i'); b.style.width = [1, 1, 2, 3][Math.floor(Math.random() * 4)] + 'px'; bc.appendChild(b); }
+  $('#stub').addEventListener('click', () => { $('#pass').classList.add('torn'); markDone(0); });
+
+  /* ---------- 2. Split-flap board ---------- */
+  const CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  const startRows = ['LISBON', 'KYOTO', 'REYKJAVIK', 'OAXACA'];
+  const startStatus = ['ON TIME', 'DELAYED', 'GATE 12', 'ON TIME'];
+  const finalRows = ['HAPPY', 'BIRTHDAY', 'TRAVELLER', 'CAKE'];
+  const finalStatus = ['ON TIME', 'NOW', 'VIP', 'NO WAIT'];
+  let boardState = 0, flapping = false;
+  const rowsEl = $('#rows');
+  const cells = [];
+  for (let r = 0; r < 4; r++) {
+    const row = document.createElement('div'); row.className = 'row'; cells[r] = [];
+    for (let c = 0; c < 18; c++) {
+      const cell = document.createElement('span');
+      cell.className = 'cell' + (c === 10 ? ' gap' : c > 10 ? ' status' : '');
+      row.appendChild(cell); if (c !== 10) cells[r].push(cell);
+    }
+    rowsEl.appendChild(row);
+  }
+  const pad = (s, n) => (s + ' '.repeat(n)).slice(0, n);
+  function targets(rows, stat) { return rows.map((d, r) => (pad(d, 10) + pad(stat[r], 7)).split('')); }
+  function paintBoard(rows, stat, animate) {
+    const t = targets(rows, stat);
+    rowsEl.querySelectorAll('.row').forEach((row, r) => row.classList.toggle('hot', boardState === 1));
+    if (!animate || reduce) { t.forEach((chars, r) => chars.forEach((ch, c) => cells[r][c].textContent = ch)); return Promise.resolve(); }
+    flapping = true;
+    const jobs = [];
+    t.forEach((chars, r) => chars.forEach((ch, c) => {
+      const el = cells[r][c];
+      if (el.textContent === ch) return;
+      const spins = 6 + c + r * 2 + Math.floor(Math.random() * 4);
+      jobs.push(new Promise(res => {
+        let n = 0;
+        const iv = setInterval(() => {
+          n++;
+          el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
+          if (n >= spins) { el.textContent = ch; clearInterval(iv); res(); }
+          else el.textContent = CH[Math.floor(Math.random() * CH.length)];
+        }, 55);
+      }));
+    }));
+    return Promise.all(jobs).then(() => { flapping = false; });
+  }
+  paintBoard(startRows, startStatus, false);
+  $('#board').addEventListener('click', () => {
+    if (flapping) return;
+    boardState = boardState ? 0 : 1;
+    const note = $('#boardNote');
+    note.innerHTML = '&nbsp;';
+    paintBoard(boardState ? finalRows : startRows, boardState ? finalStatus : startStatus, true).then(() => {
+      note.textContent = boardState
+        ? `Flight ${$('#flightNo').textContent} to your birthday is now boarding. Tap again to see the regular schedule.`
+        : 'Back to normal departures. Tap again for the birthday flights.';
+      if (boardState) markDone(1);
+    });
+  });
+
+  /* ---------- 3. Passport stamps ---------- */
+  const STAMPS = [
+    { city: 'Lisboa', wish: 'More golden-hour miradouros', shape: 'oval', c: 'var(--blue)' },
+    { city: 'Tokyo', wish: 'Trains that leave on the second', shape: 'round', c: 'var(--red)' },
+    { city: 'Marrakech', wish: 'Fearless haggling in the souk', shape: 'box', c: 'var(--green)' },
+    { city: 'Reykjavík', wish: 'A clear night for the northern lights', shape: 'round', c: 'var(--plum)' },
+    { city: 'Napoli', wish: 'The best pizza of your life', shape: 'oval', c: 'var(--red)' },
+    { city: 'Cusco', wish: 'Lungs ready for 3,400 m', shape: 'box', c: 'var(--blue)' },
+    { city: 'Hà Nội', wish: 'Egg coffee strong enough to fly on', shape: 'round', c: 'var(--green)' },
+    { city: 'Cape Town', wish: 'Sunset from the top of Lion’s Head', shape: 'oval', c: 'var(--plum)' }
+  ];
+  let stampIdx = 0;
+  const pp = $('#passport');
+  function stampAt(x, y) {
+    const s = STAMPS[stampIdx % STAMPS.length];
+    stampIdx++;
+    $('#ppEmpty').style.opacity = 0;
+    const el = document.createElement('div');
+    el.className = 'stamp ' + s.shape;
+    el.style.setProperty('--r', (Math.random() * 30 - 15).toFixed(1) + 'deg');
+    el.style.setProperty('--c', s.c);
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    el.innerHTML = `<div class="meta">${s.shape === 'box' ? 'ADMITTED' : 'ARRIVED'}</div><div class="city"></div><div class="meta">${dd} ${mon} ${now.getFullYear()}</div>`;
+    el.querySelector('.city').textContent = s.city.toUpperCase();
+    pp.appendChild(el);
+    const stamps = pp.querySelectorAll('.stamp');
+    if (stamps.length > 8) stamps[0].remove();
+    if (stampIdx <= STAMPS.length) {
+      const li = document.createElement('li');
+      li.style.setProperty('--c', s.c);
+      li.innerHTML = '<b></b><span></span>';
+      li.querySelector('b').textContent = s.city;
+      li.querySelector('span').textContent = s.wish;
+      $('#wishes').appendChild(li);
+    }
+    if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+    if (stampIdx >= 3) markDone(2);
+  }
+  pp.addEventListener('click', e => {
+    const r = pp.getBoundingClientRect();
+    const x = Math.min(Math.max(e.clientX - r.left, 60), r.width - 60);
+    const y = Math.min(Math.max(e.clientY - r.top, 55), r.height - 55);
+    stampAt(x, y);
+  });
+  pp.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    const r = pp.getBoundingClientRect();
+    stampAt(60 + Math.random() * (r.width - 120), 55 + Math.random() * (r.height - 110));
+  });
+
+  /* ---------- 4. Compass wheel ---------- */
+  const DEST = [
+    { name: 'PATAGONIA', full: 'Patagonia, Argentina', note: 'Pack a windproof jacket and no fixed plans. The Fitz Roy trail at sunrise is the reward.' },
+    { name: 'KYOTO', full: 'Kyoto, Japan', note: 'Go in November for the maples, and eat your way down Nishiki Market.' },
+    { name: 'LOFOTEN', full: 'Lofoten, Norway', note: 'Red fishing cabins, midnight sun, and the freshest fish you will ever eat.' },
+    { name: 'OAXACA', full: 'Oaxaca, Mexico', note: 'Mole for breakfast is allowed. Encouraged, even. Stay for the mezcal.' },
+    { name: 'TBILISI', full: 'Tbilisi, Georgia', note: 'Sulphur baths, steep old-town lanes, and far too much khachapuri.' },
+    { name: 'ZANZIBAR', full: 'Zanzibar, Tanzania', note: 'Spice farms by day, a dhow on the water at sunset.' },
+    { name: 'ELLA', full: 'Ella, Sri Lanka', note: 'Take the hill-country train from Kandy. Window seat, door open.' },
+    { name: 'AZORES', full: 'The Azores, Portugal', note: 'Crater lakes, hot springs and whale watching in the middle of the Atlantic.' }
+  ];
+  const fills = ['#2a4fa0', '#f8fafc', '#d2382f', '#f8fafc', '#2f7a5b', '#f8fafc', '#14233c', '#f8fafc'];
+  const wheel = $('#wheel');
+  const NS = 'http://www.w3.org/2000/svg';
+  const R = 100, seg = 360 / DEST.length;
+  const pt = (a, r) => { const t = (a - 90) * Math.PI / 180; return [r * Math.cos(t), r * Math.sin(t)]; };
+  wheel.innerHTML = `<circle r="108" fill="#14233c"/><circle r="104" fill="#f8fafc"/>`;
+  DEST.forEach((d, i) => {
+    const a0 = i * seg, a1 = a0 + seg;
+    const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', `M0 0 L${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} Z`);
+    p.setAttribute('fill', fills[i]); p.setAttribute('stroke', '#14233c'); p.setAttribute('stroke-width', '.6');
+    wheel.appendChild(p);
+    const mid = a0 + seg / 2;
+    const [tx, ty] = pt(mid, 64);
+    const t = document.createElementNS(NS, 'text');
+    t.setAttribute('x', tx); t.setAttribute('y', ty);
+    t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'middle');
+    t.setAttribute('transform', `rotate(${mid} ${tx} ${ty})`);
+    t.setAttribute('fill', i % 2 ? '#14233c' : '#f8fafc');
+    t.textContent = d.name;
+    wheel.appendChild(t);
+  });
+  for (let i = 0; i < 32; i++) {
+    const [a, b] = [pt(i * 11.25, 104), pt(i * 11.25, i % 4 ? 100 : 96)];
+    const l = document.createElementNS(NS, 'line');
+    l.setAttribute('x1', a[0]); l.setAttribute('y1', a[1]); l.setAttribute('x2', b[0]); l.setAttribute('y2', b[1]);
+    l.setAttribute('stroke', '#14233c'); l.setAttribute('stroke-width', i % 4 ? .6 : 1.2);
+    wheel.appendChild(l);
+  }
+  let rot = 0, lastPick = -1;
+  $('#spin').addEventListener('click', () => {
+    const btn = $('#spin'); btn.disabled = true;
+    let pick; do { pick = Math.floor(Math.random() * DEST.length); } while (pick === lastPick);
+    lastPick = pick;
+    const target = 360 - (pick * seg + seg / 2) + (Math.random() * seg * .6 - seg * .3);
+    rot = rot - (rot % 360) + 360 * 5 + ((target % 360) + 360) % 360;
+    wheel.style.transform = `rotate(${rot}deg)`;
+    const tk = $('#ticket'); tk.className = 'ticket waiting'; tk.innerHTML = '<div class="dest">Spinning…</div>';
+    setTimeout(() => {
+      const d = DEST[pick];
+      tk.className = 'ticket';
+      tk.innerHTML = '<div class="label">Your birthday trip</div><div class="dest"></div><p></p>';
+      tk.querySelector('.dest').textContent = d.full;
+      tk.querySelector('p').textContent = d.note;
+      btn.disabled = false; btn.textContent = 'Again';
+      markDone(3);
+    }, reduce ? 50 : 4050);
+  });
+
+  /* ---------- 5. Postcard ---------- */
+  let planesShown = false;
+  $('#postcard').addEventListener('click', () => {
+    const pc = $('#postcard');
+    pc.classList.toggle('flipped');
+    pc.setAttribute('aria-label', pc.classList.contains('flipped') ? 'Turn the postcard to the picture side' : 'Turn the postcard over');
+    if (!planesShown && pc.classList.contains('flipped')) { planesShown = true; setTimeout(launchPlanes, 450); }
+    markDone(4);
+  });
+  const slug = s => s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  function updateMaker() {
+    const t = slug($('#mkTo').value), f = slug($('#mkFrom').value);
+    const base = location.origin + location.pathname;
+    $('#mkOut').textContent = base + '#' + (t ? t + (f ? '-from-' + f : '') : 'maya-from-sam');
+  }
+  updateMaker();
+  $('#mkCopy').addEventListener('click', () => {
+    const btn = $('#mkCopy'), text = $('#mkOut').textContent;
+    const done = () => { btn.textContent = 'Copied'; setTimeout(() => btn.textContent = 'Copy link', 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#mkOut')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = 'Press Ctrl/Cmd+C'; };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  });
+  $('#mkTo').addEventListener('input', updateMaker);
+  $('#mkFrom').addEventListener('input', updateMaker);
+
+  /* ---------- Paper-plane confetti ---------- */
+  function launchPlanes() {
+    if (reduce) return;
+    const cv = $('#sky'), ctx = cv.getContext('2d');
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.scale(dpr, dpr);
+    const cols = ['#d2382f', '#2a4fa0', '#ffc53d', '#2f7a5b', '#f8fafc', '#6b3a8f'];
+    const P = Array.from({ length: 46 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 120, y: innerHeight * .6,
+      vx: (Math.random() - .5) * 9, vy: -(7 + Math.random() * 9),
+      a: Math.random() * 6.28, va: (Math.random() - .5) * .2, s: 7 + Math.random() * 8,
+      c: cols[Math.floor(Math.random() * cols.length)]
+    }));
+    let t = 0;
+    (function frame() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      P.forEach(p => {
+        p.vy += .22; p.vx *= .99; p.vy *= .99; p.x += p.vx + Math.sin((t + p.s) / 9); p.y += p.vy; p.a += p.va;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.c; ctx.strokeStyle = 'rgba(20,35,60,.5)'; ctx.lineWidth = .8;
+        ctx.beginPath(); ctx.moveTo(p.s, 0); ctx.lineTo(-p.s, -p.s * .6); ctx.lineTo(-p.s * .45, 0); ctx.lineTo(-p.s, p.s * .6); ctx.closePath();
+        ctx.fill(); ctx.stroke(); ctx.restore();
+      });
+      t++;
+      if (t < 200) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    })();
+  }
+
+  /* ---------- Navigation ---------- */
+  const moments = [...document.querySelectorAll('.moment')];
+  const done = new Set();
+  let cur = 0;
+  const stopsEl = $('#stops');
+  moments.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'stop'; b.textContent = m.dataset.stop;
+    b.addEventListener('click', () => go(i));
+    stopsEl.appendChild(b);
+  });
+  function markDone(i) { done.add(i); if (i === cur) render(); }
+  function go(i) { cur = Math.max(0, Math.min(moments.length - 1, i)); render(); }
+  function render() {
+    moments.forEach((m, i) => {
+      m.setAttribute('aria-hidden', i === cur ? 'false' : 'true');
+      m.classList.toggle('before', i < cur);
+      if ('inert' in m) m.inert = i !== cur;
+    });
+    [...stopsEl.children].forEach((s, i) => {
+      s.classList.toggle('on', i === cur);
+      s.classList.toggle('done', i < cur || done.has(i));
+      s.setAttribute('aria-current', i === cur ? 'step' : 'false');
+    });
+    $('#navPlane').style.left = (10 + cur * 20) + '%';
+    $('#prev').disabled = cur === 0;
+    const last = cur === moments.length - 1;
+    $('#nextLabel').textContent = last ? 'Fly again' : (done.has(cur) ? 'Continue' : 'Skip ahead');
+    $('#next').classList.toggle('ready', done.has(cur) && !last);
+  }
+  function resetAll() {
+    $('#pass').classList.remove('torn');
+    boardState = 0; paintBoard(startRows, startStatus, false); $('#boardNote').innerHTML = '&nbsp;';
+    pp.querySelectorAll('.stamp').forEach(s => s.remove()); $('#wishes').innerHTML = ''; stampIdx = 0; $('#ppEmpty').style.opacity = 1;
+    $('#ticket').className = 'ticket waiting'; $('#ticket').innerHTML = '<div class="dest">Your next destination will appear here</div>'; $('#spin').textContent = 'Spin';
+    $('#postcard').classList.remove('flipped'); planesShown = false;
+    done.clear(); go(0);
+  }
+  $('#next').addEventListener('click', () => cur === moments.length - 1 ? resetAll() : go(cur + 1));
+  $('#prev').addEventListener('click', () => go(cur - 1));
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input')) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    if (e.key === 'ArrowLeft') go(cur - 1);
+  });
+
+  addEventListener('hashchange', readHash);
+  readHash();
+  render();
+})();
+</script>
+
+</body>
+</html>
