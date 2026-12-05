@@ -29,6 +29,20 @@ const edit = node => {
   }
 };
 edit(projects);
+// Allot here follows its deck (2026-12-05), which goes further than the portfolio's version: allot-deck.json holds the
+// sections and the new pictures (crops of the slides, in assets/allot/). The portfolio's pictures that the deck still
+// uses keep their portfolio captions.
+{
+  const deck = JSON.parse(fs.readFileSync(`${HERE}/allot-deck.json`, 'utf8'));
+  const used = JSON.stringify(deck.sections);
+  const added = new Set(deck.images.map(image => image.file));
+  projects.allot = {
+    ...projects.allot,
+    sections: deck.sections,
+    images: [...projects.allot.images.filter(image => !added.has(image.file) && used.includes(`"${image.file}"`)), ...deck.images],
+  };
+  for (const image of projects.allot.images) if (!used.includes(`"${image.file}"`)) throw new Error(`allot-deck.json: ${image.file} is never shown`);
+}
 
 // ---- media each project needs -----------------------------------------------------------------
 function referenced(project) {
@@ -64,8 +78,9 @@ for (const key of KEYS) {
   fs.mkdirSync(`${SITE}/cases/${key}`, { recursive: true });
   const missing = [];
   for (const file of files) {
-    const from = `${PORT}/assets/projects/${file}`;
-    if (fs.existsSync(from)) fs.copyFileSync(from, `${SITE}/cases/${key}/${file}`); else missing.push(file);
+    // A picture this site added (assets/<project>/) is looked for after the portfolio's.
+    const from = [`${PORT}/assets/projects/${file}`, `${HERE}/assets/${key}/${file}`].find(path => fs.existsSync(path));
+    if (from) fs.copyFileSync(from, `${SITE}/cases/${key}/${file}`); else missing.push(file);
   }
   report[key] = { referencedInProjectsJs: direct.size, clipPosters: posters.size, illustrationLayers: layers.size, copied: files.length - missing.length, missing };
 }

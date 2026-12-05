@@ -1,0 +1,174 @@
+{
+  "_about": "The Allot case study on this site follows Zirui's Portfolio Presentation Shorter.pdf (the Allot deck, 2026-12-05) instead of the portfolio's shorter version. Copy is the deck's own words; the pictures are crops of the deck's slides, kept in assets/allot/. prepare.mjs puts these sections and pictures in place of the portfolio's.",
+  "sections": [
+    {
+      "label": "Overview",
+      "heading": "Budget by the event, not by the day",
+      "body": "Allot is a concept for Ramp that budgets by the event instead of by the day. It skips the events that need no money, sizes each budget from the attendees, place, and policy, opens a Ramp limit when the event starts and closes it when the event ends, then matches every charge back to the event it belongs to."
+    },
+    {
+      "label": "Problem",
+      "content": [
+        { "type": "heading", "text": "Company budgets are set by the day, so the same money goes to a client dinner and a catered lunch, and finance only finds out what each charge was for after it's spent." },
+        { "type": "heading", "text": "One trip, four very different moments. A daily budget treats them all the same." },
+        { "type": "image", "file": "allot-moments.webp" },
+        { "type": "heading", "text": "Three people pay for a budget that doesn’t fit the event" },
+        { "type": "cards", "items": [
+          { "image": "allot-front.webp", "term": "Employees front the money", "text": "Puts a client dinner on a personal card, then waits to be paid back." },
+          { "image": "allot-blind.webp", "term": "Managers approve blind", "text": "Signs off on spend without knowing which meeting it was for." },
+          { "image": "allot-detective.webp", "term": "Finance plays detective", "text": "Learns what each charge was for after it’s spent, then chases receipts at month end." }
+        ] },
+        { "type": "heading", "text": "Spend happens by the event. Today’s tools budget by the day, the category, or the month." },
+        { "type": "image", "file": "allot-tools.webp" }
+      ]
+    },
+    {
+      "label": "Insight",
+      "heading": "A good budget belongs to one event, fits that event, and closes when the event ends.",
+      "images": ["allot-3.webp"]
+    },
+    {
+      "label": "Solution",
+      "heading": "Everything you need to budget by the event, not by the day",
+      "list": [
+        { "term": "Filter", "text": "Skip standups, focus blocks, and catered sessions" },
+        { "term": "Price", "text": "Size each budget from attendees, place, and policy" },
+        { "term": "Lock", "text": "Open a Ramp limit at the event, close it after" },
+        { "term": "Match", "text": "Reconcile every charge to its event automatically" }
+      ],
+      "images": ["allot-1.webp"]
+    },
+    {
+      "label": "How Allot works",
+      "content": [
+        { "type": "heading", "text": "Four steps, from the calendar invite to the closed books." },
+        { "type": "text", "text": "Filter → Price → Lock → Match" },
+
+        { "type": "label", "text": "Filter" },
+        { "type": "heading", "text": "Only events that need money get a budget." },
+        { "type": "text", "text": "Allot reads the trip calendar and skips anything that doesn’t involve spending, so budgets exist only where money will actually move." },
+        { "type": "image", "file": "allot-filter.webp" },
+        { "type": "columns", "items": [
+          { "term": "Skipped", "text": "Standups and 1:1s · Focus blocks · Internal reviews · Food provided" },
+          { "term": "Gets a budget", "text": "Meals on the road · Client dinners" }
+        ] },
+
+        { "type": "label", "text": "Price" },
+        { "type": "heading", "text": "Each budget is sized from who’s coming, where, and your policy." },
+        { "type": "image", "file": "allot-price.webp" },
+        { "type": "columns", "items": [
+          { "term": "Headcount", "text": "Guests on the invite, including the host" },
+          { "term": "Local prices", "text": "What a meal costs in the event’s city" },
+          { "term": "Your policy", "text": "Your caps for each kind of event" }
+        ] },
+        { "type": "note", "text": "$60 per guest is an example rate. Allot reads the real one from your expense policy." },
+        { "type": "heading", "text": "When the plan changes, the budget follows." },
+        { "type": "text", "text": "Allot re-prices whenever the invite changes, so the limit on the card always matches the event as it stands." },
+        { "type": "image", "file": "allot-changes.webp" },
+
+        { "type": "label", "text": "Lock" },
+        { "type": "heading", "text": "The limit opens at the event and closes when it ends." },
+        { "type": "image", "file": "allot-lock.webp" },
+        { "type": "text", "text": "The limit lives on the Ramp card, so a charge outside the window or over the amount never goes through. Nothing to claw back later." },
+
+        { "type": "label", "text": "Exploration A" },
+        { "type": "heading", "text": "A new card number for every event" },
+        { "type": "text", "text": "Each budgeted event would get its own virtual card, created when the budget opens and deleted when it closes." },
+        { "type": "image", "file": "allot-cards-a.webp", "caption": "Three cards for one trip" },
+        { "type": "columns", "items": [
+          { "term": "What worked", "text": "Matching was perfect, since every card had exactly one job." },
+          { "term": "Why we moved on", "text": "People had to pick the right card at the register, and long trips filled the wallet with numbers." }
+        ] },
+
+        { "type": "label", "text": "Exploration B · Kept" },
+        { "type": "heading", "text": "One card whose limit follows the calendar" },
+        { "type": "text", "text": "Travelers keep a single event card. Its limit sits at $0 until an event opens, then switches to that event’s budget for that window." },
+        { "type": "image", "file": "allot-cards-b.webp" },
+        { "type": "columns", "items": [
+          { "term": "What worked", "text": "One card in the wallet, and the right limit is always on it." },
+          { "term": "Why we kept it", "text": "Matching still works, because each limit window belongs to exactly one event." }
+        ] },
+
+        { "type": "label", "text": "Match" },
+        { "type": "heading", "text": "Every charge lands on the event it was for." },
+        { "type": "text", "text": "Allot pairs each charge with its event, fills in the memo and guests from the invite, and closes the budget. Finance gets a clean ledger without asking anyone." },
+        { "type": "image", "file": "allot-match.webp" }
+      ]
+    },
+    {
+      "label": "Inside the product",
+      "content": [
+        { "type": "heading", "text": "What employees, finance, and admins see from booking to close." },
+
+        { "type": "label", "text": "Employee" },
+        { "type": "heading", "text": "The budget shows up before the event does" },
+        { "type": "text", "text": "Each event on the trip arrives with its budget, its spend window, and who it covers. Pay with the event card and the memo fills itself." },
+        { "type": "image", "file": "allot-employee.webp" },
+        { "type": "columns", "items": [
+          { "term": "Before", "text": "See the budget on the invite" },
+          { "term": "During", "text": "Tap to pay inside the window" },
+          { "term": "After", "text": "Nothing to file" }
+        ] },
+
+        { "type": "label", "text": "Finance" },
+        { "type": "heading", "text": "Every dollar is tied to the event it was for." },
+        { "type": "text", "text": "Open budgets, closed budgets, and what was spent against each, in one list. No receipts to chase." },
+        { "type": "image", "file": "allot-finance.webp" },
+
+        { "type": "label", "text": "Admin" },
+        { "type": "heading", "text": "Set the rules once. Every event follows them." },
+        { "type": "text", "text": "Finance writes policy in plain terms: per guest, per city, per kind of event. Allot applies it to every invite, so nobody has to approve a lunch." },
+        { "type": "image", "file": "allot-admin.webp" }
+      ]
+    },
+    {
+      "label": "Impacts",
+      "content": [
+        { "type": "text", "text": "With Allot, each event gets its own budget, and the money goes away once the event is over. Nobody pays for a lunch the conference already served or puts a client dinner on their personal card. Finance gets to close the month without playing detective." },
+        { "type": "stats", "items": [
+          { "value": "$140K", "text": "Saved every year by a 100-person team that travels monthly" },
+          { "value": "1,200", "text": "Reimbursement reports that never get written" },
+          { "value": "58 days", "text": "Of work back each year from forms nobody has to file" },
+          { "value": "$0", "text": "Out of an employee's pocket for a client dinner" }
+        ] },
+        { "type": "note", "text": "Model: 1,200 trips a year, each saving $117 and 23 minutes. Sources: GSA FY2026, GBTA, Engine 2026." },
+        { "type": "heading", "text": "Where $140K and 58 days come from" },
+        { "type": "image", "file": "allot-math.webp" }
+      ]
+    }
+  ],
+  "images": [
+    { "file": "allot-moments.webp", "width": 2200, "height": 839,
+      "caption": "One trip on Monday and Tuesday: a team standup, a catered session, a solo lunch, and a client dinner. By the day, each day gets the same daily allowance. By the event, they get $0, $0, $25, and $240." },
+    { "file": "allot-front.webp", "width": 889, "height": 889,
+      "caption": "A client dinner for $240.00 on a personal card, Tue 7:48 PM in New York, with its reimbursement pending" },
+    { "file": "allot-blind.webp", "width": 889, "height": 889,
+      "caption": "An approval request for a $240.00 card charge with the memo “dinner”, to approve or ask what it was for" },
+    { "file": "allot-detective.webp", "width": 889, "height": 889,
+      "caption": "An unmatched $90.00 charge at a lunch spot, with no memo and no receipt, marked needs review" },
+    { "file": "allot-tools.webp", "width": 2200, "height": 750,
+      "caption": "Per diem budgets by the day, category policy by the expense type, and a monthly card limit by the month. None is sized to the event or shuts off after, and only category policy partly knows what it was for. Allot budgets by the event and does all three." },
+    { "file": "allot-filter.webp", "width": 2200, "height": 1375,
+      "caption": "A New York trip, Monday to Tuesday, with 6 events: the team standup, catered session, design review, and focus block get no budget; the solo lunch gets $25 and the client dinner $240. 2 budgets ready before the trip, $265 total." },
+    { "file": "allot-price.webp", "width": 2200, "height": 458,
+      "caption": "4 guests from the calendar invite × $60 per guest for a client dinner in New York = $240, with a spend window of 6–9 PM" },
+    { "file": "allot-changes.webp", "width": 2176, "height": 1360,
+      "caption": "A guest declines: $240 for 4 guests becomes $180 for 3. A guest is added: $240 for 4 guests becomes $300 for 5. The dinner moves cities: the New York rate becomes the Austin rate. The event is canceled: $240 becomes $0." },
+    { "file": "allot-lock.webp", "width": 2200, "height": 653,
+      "caption": "A $240 spend window from 6:00 PM, when the limit opens, to 9:00 PM, when it closes. The $212.40 dinner charge at 7:48 PM is approved; a $90.00 charge against a $25 lunch budget is declined." },
+    { "file": "allot-cards-a.webp", "width": 1862, "height": 1064,
+      "caption": "Three cards for one trip: Team dinner, Solo lunch, and Dinner with Acme, a single-use card for $240 valid Tue 6–9 PM" },
+    { "file": "allot-cards-b.webp", "width": 2200, "height": 1375,
+      "caption": "The event card with its limit right now, $240 for Dinner with Acme until 9:00 PM, over a chart of Tuesday’s limit: $0 the rest of the day, $25 for the solo lunch, and $240 for dinner" },
+    { "file": "allot-match.webp", "width": 1980, "height": 1540,
+      "caption": "Transactions on the New York trip: $212.40 at a Midtown restaurant matched to Dinner with Acme, $18.50 at a SoHo deli matched to the solo lunch, and $90.00 at a lunch spot declined at the card. Below, Dinner with Acme with its budget closed and the memo, guests, receipt, and spend filled in." },
+    { "file": "allot-employee.webp", "width": 2200, "height": 1479,
+      "caption": "Two phone screens: Tuesday on the New York trip, with each event’s budget and the event card ready to tap to pay, and the $240 budget for Dinner with Acme with its spend window, guests, rate, receipt, and closing time" },
+    { "file": "allot-finance.webp", "width": 2200, "height": 950,
+      "caption": "Budgets by event for November across all teams: 12 open budgets, 86 closed this month, 81% spent of budgeted, and 0 unmatched charges, with each event’s team, budget, spend, and status" },
+    { "file": "allot-admin.webp", "width": 2200, "height": 1375,
+      "caption": "Event budget policies: $60 per guest for client meals, $25 per meal on the road, no budget when food is provided or for internal meetings, a spend window from event start to end, and team dinners a manager approves. A preview prices Dinner with Acme, 4 guests in New York, at $240 for 6–9 PM." },
+    { "file": "allot-math.webp", "width": 2200, "height": 764,
+      "caption": "Trips: 100 people × 12 trips a year, a team that travels monthly with one expense report per trip, makes 1,200 trips. Money: 1,200 trips × $117 saved = $140,400, or $140K a year. Time: 1,200 trips × 23 minutes = 27,600 minutes, 460 hours, about 57.5 eight-hour days, or 58 days back." }
+  ]
+}
