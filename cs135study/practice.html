@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>CS135 Practice Lab</title>
-<meta name="description" content="Generated and review problems for the CS135 midterm, graded in the browser in Beginning Student with List Abbreviations.">
+<meta name="description" content="Generated and review problems for the CS135 final, L01 to L23, graded in the browser in the course's own language levels.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -144,7 +144,7 @@ code,pre,textarea{font-variant-ligatures:none;font-feature-settings:"liga" 0,"ca
 .ed.tiny .ed-ta{min-height:0}
 .inp{width:100%;font:13.5px/1.5 var(--f-mono);background:var(--ed-bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical;min-height:40px}
 .inp:focus{border-color:var(--accent);outline:none}
-.part{border:1px solid var(--rule-2);border-radius:9px;padding:10px 12px;display:grid;gap:8px}
+.part{border:1px solid var(--rule-2);border-radius:9px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .part .lbl{font:600 11.5px var(--f-mono);color:var(--ink-2);letter-spacing:.04em}
 .part .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:start}
 .part .row label{font:600 12.5px var(--f-mono);color:var(--ink-2);padding-top:9px}
@@ -226,6 +226,11 @@ code,pre,textarea{font-variant-ligatures:none;font-feature-settings:"liga" 0,"ca
       <option value="10">L10 accumulators</option>
       <option value="11">L11 lists of lists</option>
       <option value="12">L12 strings &amp; dictionaries</option>
+      <option value="13">L13 binary trees</option>
+      <option value="14-15">L14–L15 general recursion &amp; nested lists</option>
+      <option value="16-18">L16–L18 local, lambda &amp; sort</option>
+      <option value="19">L19 abstract list functions</option>
+      <option value="20-21">L20–L21 graphs &amp; random</option>
     </select>
     <select id="g-kind" aria-label="Kind of problem">
       <option value="write">Write code</option>
@@ -235,7 +240,7 @@ code,pre,textarea{font-variant-ligatures:none;font-feature-settings:"liga" 0,"ca
     <button class="btn primary" id="g-go">Generate problem</button>
   </div>
   <div class="meta">
-    <span id="prog">0 / 50 review solved</span>
+    <span id="prog">0 / 85 review solved</span>
     <label class="toggle" title="Assignment style: check purpose, contract, Requires and tests. Exam style: only report them as notes."><input type="checkbox" id="recipe" checked> design recipe</label>
     <details class="menu"><summary class="btn">⋯</summary>
       <div class="pop">
@@ -253,21 +258,22 @@ code,pre,textarea{font-variant-ligatures:none;font-feature-settings:"liga" 0,"ca
       <h2><span>Generated</span><span id="gcount">0</span></h2>
       <ol id="glist"></ol>
       <p class="empty-note" id="gempty">Nothing generated yet.</p>
-      <h2><span>Review set</span><span>50</span></h2>
+      <h2><span>Review set</span><span>85</span></h2>
       <ol id="rlist"></ol>
     </div>
   </aside>
   <main class="feed" id="feed">
     <h2 class="sec" id="gen-sec">Generated problems</h2>
-    <p class="secnote">New problems in the style of the assignments and the sample midterm, mixing several lectures. Each one is saved here so you can come back to it.</p>
+    <p class="secnote">New problems in the style of the assignments, mixing several lectures. Each one is saved here so you can come back to it.</p>
     <div id="gfeed"></div>
     <h2 class="sec" id="rev-sec">Review set</h2>
-    <p class="secnote">50 problems covering L01–L12: writing functions, stepping, evaluating expressions, contracts, tests and efficiency. Code runs in Beginning Student with List Abbreviations; Submit checks it against hidden tests that cover the edge cases.</p>
+    <p class="secnote">85 problems covering L01–L23: writing functions, stepping, evaluating expressions, contracts, tests and efficiency. Code runs in the language level its lecture uses: Beginning Student with List Abbreviations up to L15, then Intermediate Student, with lambda from L17. Submit checks it against hidden tests that cover the edge cases.</p>
     <div id="rfeed"></div>
   </main>
 </div>
 <script>
-/* A Beginning Student (with List Abbreviations) interpreter for the CS135 practice lab.
+/* A Beginning Student (with List Abbreviations) interpreter for the CS135 practice lab, with an
+   Intermediate Student with lambda mode ({isl: true}) for the problems from L16 on.
    Exact rationals use BigInt. Error messages follow Racket 9.3's htdp/bsl+ wording. */
 (function (G) {
 'use strict';
@@ -295,7 +301,8 @@ class Sym { constructor(name) { this.name = name; } }
 class Char { constructor(c) { this.c = c; } }
 class Pair { constructor(car, cdr) { this.car = car; this.cdr = cdr; } }
 class Prim { constructor(name, min, max, fn) { this.name = name; this.min = min; this.max = max; this.fn = fn; } }
-class Closure { constructor(name, params, body, node) { this.name = name; this.params = params; this.body = body; this.node = node; } }
+class Closure { constructor(name, params, body, node, env) { this.name = name; this.params = params; this.body = body; this.node = node; this.env = env || null; } }
+const isFn = v => v instanceof Prim || v instanceof Closure;
 const EMPTY = Object.freeze({ empty: true });
 const symtab = new Map();
 function sym(name) { let s = symtab.get(name); if (!s) { s = new Sym(name); symtab.set(name, s); } return s; }
@@ -306,7 +313,7 @@ const isList = v => v === EMPTY || v instanceof Pair;
 function listToArray(v) { const out = []; while (v instanceof Pair) { out.push(v.car); v = v.cdr; } return out; }
 function arrayToList(a) { let v = EMPTY; for (let i = a.length - 1; i >= 0; i--) v = new Pair(a[i], v); return v; }
 const R = (n, d) => new Rat(BigInt(n), BigInt(d === undefined ? 1 : d));
-Object.assign(CS, { Rat, Flo, Sym, Char, Pair, Prim, Closure, EMPTY, sym, chr, isNum, isList, listToArray, arrayToList, R });
+Object.assign(CS, { isFn, Rat, Flo, Sym, Char, Pair, Prim, Closure, EMPTY, sym, chr, isNum, isList, listToArray, arrayToList, R });
 
 /* ---------------- numbers ---------------- */
 const toF = v => v instanceof Flo ? v.f : Number(v.n) / Number(v.d);
@@ -360,7 +367,8 @@ function show(v) {
   if (v instanceof Char) return '#\\' + ({ ' ': 'space', '\n': 'newline', '\t': 'tab' }[v.c] || v.c);
   if (v === EMPTY) return 'empty';
   if (v instanceof Pair) return '(list ' + listToArray(v).map(show).join(' ') + ')';
-  if (v instanceof Prim || v instanceof Closure) return v.name;
+  if (v instanceof Closure && !v.name) return '(lambda (' + v.params.join(' ') + ') ...)';
+  if (isFn(v)) return v.name;
   return String(v);
 }
 // how Racket itself would print it (used in error messages that quote values)
@@ -677,6 +685,66 @@ defprim('string-downcase', 1, 1, ([s]) => needStr('string-downcase', s).toLowerC
 defprim('number->string', 1, 1, ([x]) => fmtNum(needNum('number->string', x)));
 CS.PRIMS = PRIMS; CS.CONSTS = CONSTS;
 
+/* ---------------- Intermediate Student with lambda: functions that consume functions ---------------- */
+const ISL_PRIMS = new Map(PRIMS);
+function defisl(name, min, max, fn) { ISL_PRIMS.set(name, new Prim(name, min, max, fn)); }
+['+', '*'].forEach(n => defisl(n, 0, Infinity, PRIMS.get(n).fn));
+['-', '/'].forEach(n => defisl(n, 1, Infinity, PRIMS.get(n).fn));
+const COUNT = ['no arguments', 'one argument', 'two arguments', 'three arguments', 'four arguments'];
+const accepts = (f, n) => f instanceof Closure ? f.params.length === n : n >= f.min && n <= f.max;
+function needFn(name, which, f, n) { if (!isFn(f) || !accepts(f, n)) throw new BSLError(name + ': ' + which + ' argument must be a function that expects ' + (COUNT[n] || n + ' arguments') + ', given ' + rshow(f)); return f; }
+function needListAt(name, i, v) { if (!isList(v)) throw new BSLError(name + ': ' + ORD[i] + ' argument must be a list, given ' + rshow(v)); return listToArray(v); }
+function boolFrom(name, f, v) { if (typeof v !== 'boolean') throw new BSLError(name + ': expected a boolean from ' + rshow(f) + ' (the function given to ' + name + '), but received ' + rshow(v)); return v; }
+function sameSize(name, ls) { if (ls.some(l => l.length !== ls[0].length)) throw new BSLError(name + ': all lists must have same size'); }
+defisl('filter', 2, 2, ([f, l], I) => {
+  needFn('filter', 'first', f, 1);
+  return arrayToList(needListAt('filter', 1, l).filter(x => boolFrom('filter', f, I.applyValue(f, [x]))));
+});
+defisl('map', 2, Infinity, (a, I) => {
+  const f = needFn('map', 'first', a[0], a.length - 1), ls = a.slice(1).map((l, i) => needListAt('map', i + 1, l));
+  sameSize('map', ls);
+  return arrayToList(ls[0].map((x, k) => I.applyValue(f, ls.map(l => l[k]))));
+});
+function fold(name, right) {
+  defisl(name, 3, Infinity, (a, I) => {
+    const f = needFn(name, 'first', a[0], a.length - 1), ls = a.slice(2).map((l, i) => needListAt(name, i + 2, l));
+    sameSize(name, ls);
+    let acc = a[1];
+    const n = ls[0].length;
+    for (let j = 0; j < n; j++) { const k = right ? n - 1 - j : j; acc = I.applyValue(f, ls.map(l => l[k]).concat([acc])); }
+    return acc;
+  });
+}
+fold('foldr', true); fold('foldl', false);
+defisl('build-list', 2, 2, ([n, f], I) => {
+  if (!(n instanceof Rat) || n.d !== 1n || n.n < 0n) throw new BSLError('build-list: expects an exact-nonnegative-integer, given ' + rshow(n));
+  needFn('build-list', 'second', f, 1);
+  const out = [];
+  for (let k = 0n; k < n.n; k++) out.push(I.applyValue(f, [new Rat(k)]));
+  return arrayToList(out);
+});
+defisl('sort', 2, 2, ([l, f], I) => {
+  if (!isList(l)) throw new BSLError('sort: expected a list for the first argument, given ' + rshow(l));
+  needFn('sort', 'second', f, 2);
+  const less = (x, y) => boolFrom('sort', f, I.applyValue(f, [x, y]));
+  // a stable merge sort: on a tie the earlier element goes first
+  const go = a => {
+    if (a.length < 2) return a;
+    const m = a.length >> 1, p = go(a.slice(0, m)), q = go(a.slice(m)), out = [];
+    let i = 0, j = 0;
+    while (i < p.length && j < q.length) out.push(less(q[j], p[i]) ? q[j++] : p[i++]);
+    return out.concat(p.slice(i), q.slice(j));
+  };
+  return arrayToList(go(listToArray(l)));
+});
+defisl('random', 1, 1, ([k]) => {
+  if (!(k instanceof Rat) || k.d !== 1n || k.n < 1n) throw new BSLError('random: expected a positive integer; given ' + rshow(k));
+  return new Rat(BigInt(Math.floor(Math.random() * Number(k.n))));
+});
+// taken in DrRacket too, even though the course never uses them
+const ISL_TAKEN = new Set(['andmap', 'ormap', 'apply', 'argmax', 'argmin', 'assoc', 'assq', 'compose', 'eq?', 'explode', 'identity', 'implode', 'make-list', 'memf', 'memq', 'procedure?', 'quicksort', 'range', 'remove', 'remove-all', 'replicate', 'string', 'string-contains?', 'void']);
+CS.ISL_PRIMS = ISL_PRIMS;
+
 /* ---------------- equality ---------------- */
 function equalish(a, b) {
   for (;;) {
@@ -707,7 +775,8 @@ CS.equalish = equalish; CS.hasInexact = hasInexact; CS.within = within;
 const SPECIAL = new Set(['define', 'cond', 'else', 'and', 'or', 'if', 'quote', 'check-expect', 'check-within', 'check-error', 'local', 'lambda', 'λ', 'let', 'let*', 'letrec', 'begin', 'set!', 'define-struct', 'require']);
 const NOT_BSL = new Set(['local', 'lambda', 'λ', 'let', 'let*', 'letrec', 'begin', 'set!', 'define-struct', 'require']);
 
-function analyze(prog) {
+const ISL_FORMS = new Set(['local', 'lambda', 'λ']);
+function analyze(prog, isl) {
   // returns { globals: Map(name -> info), order: [...top-level items] } or throws BSLError(kind 'syntax')
   const globals = new Map();
   const items = [];
@@ -721,13 +790,15 @@ function analyze(prog) {
       if (hd.type === 'id') {
         if (parts.length < 3) throw S('define: expected an expression after the variable name ' + hd.name + ', but nothing\'s there', f);
         if (parts.length > 3) throw S('define: expected only one expression after the variable name ' + hd.name + ', but found ' + (parts.length - 3) + ' extra part' + (parts.length > 4 ? 's' : ''), parts[3]);
-        checkName(hd, globals, S);
-        const info = { kind: 'const', name: hd.name, node: f, expr: parts[2] };
+        checkName(hd, globals, S, isl);
+        const lam = isl ? lambdaParts(parts[2]) : null;   // (define f (lambda (x) ...)) is a function definition too
+        const info = lam ? { kind: 'fn', name: hd.name, node: f, params: lam.params, body: lam.body, arity: lam.params.length, lam: parts[2] }
+          : { kind: 'const', name: hd.name, node: f, expr: parts[2] };
         globals.set(hd.name, info); items.push({ kind: 'define', info });
       } else if (hd.type === 'list') {
         if (!hd.items.length || hd.items[0].type !== 'id') throw S('define: expected the name of the function, but found ' + describe(hd.items[0]), hd.items[0] || hd);
         const fn = hd.items[0];
-        checkName(fn, globals, S);
+        checkName(fn, globals, S, isl);
         const params = hd.items.slice(1);
         if (!params.length) throw S('define: expected at least one variable after the function name, but found none', hd);
         const seen = new Set();
@@ -750,27 +821,82 @@ function analyze(prog) {
     } else items.push({ kind: 'expr', node: f });
   }
   // pass 2: resolve expressions
-  const ctx = { globals, S };
+  const ctx = { globals, S, isl: !!isl, prims: isl ? ISL_PRIMS : PRIMS };
   for (const it of items) {
     if (it.kind === 'define') {
       if (it.info.kind === 'const') resolve(it.info.expr, null, ctx);
+      else if (it.info.lam) resolve(it.info.lam, null, ctx);
       else resolve(it.info.body, new Set(it.info.params), ctx);
     } else if (it.kind === 'test') it.node.items.slice(1).forEach(x => resolve(x, null, ctx));
     else resolve(it.node, null, ctx);
   }
-  return { globals, items };
+  return { globals, items, ctx };
 }
 function describe(n) {
   if (!n) return 'nothing';
   return { num: 'a number', str: 'a string', char: 'a character', bool: 'a boolean', id: 'a name', list: 'a part', quote: 'a quoted value' }[n.type] || 'something else';
 }
-function checkName(id, globals, S) {
+function checkName(id, globals, S, isl) {
   if (SPECIAL.has(id.name)) throw S('define: expected a variable name, but found a keyword', id);
-  if (PRIMS.has(id.name) || CONSTS.has(id.name)) throw S(id.name + ': this name was defined in the language or a required library and cannot be re-defined', id);
+  if ((isl ? ISL_PRIMS.has(id.name) || ISL_TAKEN.has(id.name) : PRIMS.has(id.name)) || CONSTS.has(id.name)) throw S(id.name + ': this name was defined in the language or a required library and cannot be re-defined', id);
   if (globals.has(id.name)) throw S(id.name + ': this name was defined previously and cannot be re-defined', id);
 }
+const plus = (params, names) => { const s = new Set(params || []); names.forEach(n => s.add(n)); return s; };
+function lambdaParts(n) {
+  if (!n || n.type !== 'list' || n.items.length !== 3 || n.items[0].type !== 'id' || (n.items[0].name !== 'lambda' && n.items[0].name !== 'λ')) return null;
+  const ps = n.items[1];
+  if (ps.type !== 'list' || ps.items.some(p => p.type !== 'id')) return null;
+  return { params: ps.items.map(p => p.name), body: n.items[2] };
+}
+function checkParams(who, ps, S) {
+  const seen = new Set();
+  for (const p of ps) {
+    if (p.type !== 'id') throw S(who + ': expected a variable, but found ' + describe(p), p);
+    if (SPECIAL.has(p.name)) throw S(who + ': expected a variable, but found a keyword', p);
+    if (seen.has(p.name)) throw S(who + ': found a variable that is used more than once: ' + p.name, p);
+    seen.add(p.name);
+  }
+  return ps.map(p => p.name);
+}
+function resolveLambda(node, params, ctx) {
+  const it = node.items, S = ctx.S;
+  if (it.length < 2 || it[1].type !== 'list') throw S('lambda: expected (lambda (variable more-variable ...) expression), but found something else', node);
+  if (it.length < 3) throw S('lambda: expected an expression for the function body, but nothing\'s there', node);
+  if (it.length > 3) throw S('lambda: expected only one expression for the function body, but found ' + (it.length - 3) + ' extra part' + (it.length > 4 ? 's' : ''), it[3]);
+  it[1].k = 'params';
+  node.k = 'lambda'; node.params = checkParams('lambda', it[1].items, S); node.body = it[2];
+  resolve(node.body, plus(params, node.params), ctx);
+}
+function resolveLocal(node, params, ctx) {
+  const it = node.items, S = ctx.S;
+  if (it.length < 2 || it[1].type !== 'list') throw S('local: expected at least one definition (in square brackets) after local, but found none', node);
+  const ds = it[1].items;
+  if (ds.length && ds[0].type === 'id' && ds[0].name === 'define') throw S('define: expected an open parenthesis before define, but found none', ds[0]);
+  const defs = [];
+  for (const f of ds) {
+    if (f.type !== 'list' || !f.items.length || f.items[0].type !== 'id' || f.items[0].name !== 'define') throw S('local: expected a definition, but found ' + describe(f), f);
+    const hd = f.items[1], what = hd && hd.type === 'list' ? 'for the function body' : 'after the variable name';
+    if (!hd || (hd.type !== 'id' && hd.type !== 'list')) throw S('define: expected a variable name, or a function name and its variables (in parentheses), but found ' + describe(hd), hd || f);
+    if (hd.type === 'list' && (!hd.items.length || hd.items[0].type !== 'id')) throw S('define: expected the name of the function, but found ' + describe(hd.items[0]), hd);
+    if (hd.type === 'list' && hd.items.length === 1) throw S('define: expected at least one variable after the function name, but found none', hd);
+    if (f.items.length < 3) throw S('define: expected an expression ' + what + ', but nothing\'s there', f);
+    if (f.items.length > 3) throw S('define: expected only one expression ' + what + ', but found ' + (f.items.length - 3) + ' extra part' + (f.items.length > 4 ? 's' : ''), f.items[3]);
+    const id = hd.type === 'id' ? hd : hd.items[0];
+    if (SPECIAL.has(id.name)) throw S('define: expected a variable name, but found a keyword', id);
+    if (defs.some(d => d.name === id.name)) throw S(id.name + ': this name was defined previously and cannot be re-defined', id);
+    f.k = 'ldef';
+    defs.push(hd.type === 'id' ? { name: id.name, expr: f.items[2], node: f } : { name: id.name, params: checkParams('define', hd.items.slice(1), S), body: f.items[2], node: f });
+  }
+  if (it.length < 3) throw S('local: expected an expression after the local definitions, but nothing\'s there', node);
+  if (it.length > 3) throw S('local: expected only one expression after the local definitions, but found ' + (it.length - 3) + ' extra part' + (it.length > 4 ? 's' : ''), it[3]);
+  const inner = plus(params, defs.map(d => d.name));
+  defs.forEach(d => resolve(d.params ? d.body : d.expr, d.params ? plus(inner, d.params) : inner, ctx));
+  it[1].k = 'defs';
+  node.k = 'local'; node.defs = defs; node.body = it[2];
+  resolve(node.body, inner, ctx);
+}
 function resolve(node, params, ctx) {
-  const { globals, S } = ctx;
+  const { globals, S, isl, prims } = ctx;
   switch (node.type) {
     case 'num': case 'str': case 'char': case 'bool': node.k = 'lit'; return;
     case 'quote': {
@@ -786,15 +912,16 @@ function resolve(node, params, ctx) {
       if (n === '...') { node.k = 'template'; return; }
       if (n === 'else') throw S('else: not allowed here, because this is not a question in a clause', node);
       if (SPECIAL.has(n)) {
-        if (NOT_BSL.has(n)) throw S(n + ': this variable is not defined', node);
+        if (NOT_BSL.has(n) && !(isl && ISL_FORMS.has(n))) throw S(n + ': this variable is not defined', node);
         throw S(n + ': expected an open parenthesis before ' + n + ', but found none', node);
       }
       if (globals.has(n)) {
         const g = globals.get(n);
-        if (g.kind === 'fn') throw S(n + ': expected a function call, but there is no open parenthesis before this function', node);
+        if (g.kind === 'fn' && !isl) throw S(n + ': expected a function call, but there is no open parenthesis before this function', node);
         node.k = 'global'; return;
       }
       if (CONSTS.has(n)) { node.k = 'const'; node.v = CONSTS.get(n); return; }
+      if (isl && prims.has(n)) { node.k = 'const'; node.v = prims.get(n); return; }
       if (PRIMS.has(n)) throw S(n + ': expected a function call, but there is no open parenthesis before this function', node);
       throw S(n + ': this variable is not defined', node);
     }
@@ -802,8 +929,10 @@ function resolve(node, params, ctx) {
       const it = node.items;
       if (!it.length) throw S('function call: expected a function after the open parenthesis, but nothing\'s there', node);
       const h = it[0];
+      if (isl && h.type === 'list') { it.forEach(x => resolve(x, params, ctx)); node.k = 'app'; return; }
       if (h.type !== 'id') throw S('function call: expected a function after the open parenthesis, but found ' + describe(h), h);
       const n = h.name;
+      if (isl && params && params.has(n)) { it.forEach(x => resolve(x, params, ctx)); node.k = 'app'; return; }
       if (params && params.has(n)) throw S('function call: expected a function after the open parenthesis, but found a variable', h);
       switch (n) {
         case 'define': throw S('define: found a definition that is not at the top level', node);
@@ -842,11 +971,14 @@ function resolve(node, params, ctx) {
           node.k = 'if'; return;
         }
       }
+      if (isl && n === 'local') return resolveLocal(node, params, ctx);
+      if (isl && ISL_FORMS.has(n)) return resolveLambda(node, params, ctx);
       if (n === 'lambda' || n === 'λ') throw S(n + ': found a lambda that is not a function definition', h);
       if (NOT_BSL.has(n)) throw S(n + ': this function is not defined', h);
       for (let i = 1; i < it.length; i++) resolve(it[i], params, ctx);
       if (globals.has(n)) {
         const g = globals.get(n);
+        if (isl && g.kind === 'const') { resolve(h, params, ctx); node.k = 'app'; return; }
         if (g.kind === 'const') throw S('function call: expected a function after the open parenthesis, but found a variable', h);
         const got = it.length - 1;
         if (got !== g.arity) {
@@ -854,7 +986,7 @@ function resolve(node, params, ctx) {
         }
         node.k = 'call'; return;
       }
-      if (PRIMS.has(n)) { node.k = 'prim'; node.prim = PRIMS.get(n); return; }
+      if (prims.has(n)) { node.k = 'prim'; node.prim = prims.get(n); return; }
       if (CONSTS.has(n)) throw S('function call: expected a function after the open parenthesis, but found ' + n, h);
       throw S(n + ': this function is not defined', h);
     }
@@ -863,9 +995,16 @@ function resolve(node, params, ctx) {
 CS.analyze = analyze;
 
 /* ---------------- evaluator ---------------- */
+const UNSET = Symbol('unset');   // a local name whose definition hasn't been reached
+function primArity(p, n, node) {
+  if (n >= p.min && n <= p.max) return;
+  const want = p.min === p.max ? (n > p.max ? 'only ' : '') + p.min : (n < p.min ? 'at least ' + p.min : 'at most ' + p.max);
+  throw new BSLError(p.name + ': expects ' + want + ' argument' + ((p.min === 1 && p.max === 1) ? '' : 's') + ', but found ' + (n === 0 ? 'none' : (n < p.min ? 'only ' : '') + n), node);
+}
 class Interp {
   constructor(opts) {
     opts = opts || {};
+    this.isl = !!opts.isl;
     this.stepLimit = opts.stepLimit || 3e6;
     this.maxDepth = opts.maxDepth || 2500;
     this.steps = 0; this.depth = 0;
@@ -877,7 +1016,7 @@ class Interp {
   }
   load(src) {
     const prog = read(src);
-    const an = analyze(prog);
+    const an = analyze(prog, this.isl);
     this.prog = prog; this.an = an;
     return prog;
   }
@@ -908,19 +1047,21 @@ class Interp {
       case 'lit': return node.v;
       case 'const': return node.v;
       case 'template': throw new BSLError('...: expected a finished expression, but found a template', node);
-      case 'param': return env[node.name];
+      case 'param': {
+        const v = env[node.name];
+        if (v === UNSET) throw new BSLError('local variable used before its definition: ' + node.name, node);
+        return v;
+      }
       case 'global': {
         if (this.pending.has(node.name)) throw new BSLError(node.name + ' is used here before its definition', node);
-        return this.vals.get(node.name);
+        if (this.fnPending.has(node.name)) throw new BSLError(node.name + ' is used here before its definition', node);
+        return this.fns.has(node.name) ? this.fns.get(node.name) : this.vals.get(node.name);
       }
       case 'prim': {
         const it = node.items, p = node.prim, n = it.length - 1;
         const args = new Array(n);
         for (let i = 0; i < n; i++) args[i] = this.ev(it[i + 1], env);
-        if (n < p.min || n > p.max) {
-          const want = p.min === p.max ? (n > p.max ? 'only ' : '') + p.min : (n < p.min ? 'at least ' + p.min : 'at most ' + p.max);
-          throw new BSLError(p.name + ': expects ' + want + ' argument' + ((p.min === 1 && p.max === 1) ? '' : 's') + ', but found ' + (n === 0 ? 'none' : (n < p.min ? 'only ' : '') + n), node);
-        }
+        primArity(p, n, node);
         try { return p.fn(args, this); } catch (e) { if (e instanceof BSLError && !e.node) e.node = node; throw e; }
       }
       case 'call': {
@@ -930,6 +1071,22 @@ class Interp {
         const args = new Array(n);
         for (let i = 0; i < n; i++) args[i] = this.ev(it[i + 1], env);
         return this.apply(fn, args, node);
+      }
+      case 'lambda': return new Closure('', node.params, node.body, node, env);
+      case 'local': {
+        const inner = Object.create(env || null);
+        node.defs.forEach(d => { inner[d.name] = UNSET; });
+        for (const d of node.defs) {
+          const v = d.params ? new Closure(d.name, d.params, d.body, d.node, inner) : this.ev(d.expr, inner);
+          inner[d.name] = v;
+        }
+        return this.ev(node.body, inner);
+      }
+      case 'app': {
+        const it = node.items, f = this.ev(it[0], env), args = [];
+        if (!isFn(f)) throw new BSLError('function call: expected a function after the open parenthesis, but received ' + rshow(f), it[0]);
+        for (let i = 1; i < it.length; i++) args.push(this.ev(it[i], env));
+        return this.applyValue(f, args, node);
       }
       case 'cond': {
         const it = node.items;
@@ -966,9 +1123,20 @@ class Interp {
       f.chosen.push({ cond: condNode, clause, idx });
     }
   }
+  // apply any function value: a built-in, a defined function or a lambda
+  applyValue(f, args, node) {
+    if (f instanceof Prim) {
+      primArity(f, args.length, node);
+      try { return f.fn(args, this); } catch (e) { if (e instanceof BSLError && !e.node) e.node = node; throw e; }
+    }
+    if (!isFn(f)) throw new BSLError('function call: expected a function after the open parenthesis, but received ' + rshow(f), node);
+    const n = args.length, want = f.params.length;
+    if (n !== want) throw new BSLError((f.name || 'lambda') + ': expects ' + (n > want ? 'only ' : '') + want + ' argument' + (want === 1 ? '' : 's') + ', but found ' + (n === 0 ? 'none' : (n < want ? 'only ' : '') + n), node);
+    return this.apply(f, args, node);
+  }
   apply(fn, args, node) {
     if (++this.depth > this.maxDepth) { this.depth = 0; throw new BSLError('the recursion went more than ' + this.maxDepth + ' calls deep, so it was stopped (does every recursive call get closer to a base case?)', node, 'depth'); }
-    const env = Object.create(null);
+    const env = Object.create(fn.env || null);
     for (let i = 0; i < fn.params.length; i++) env[fn.params[i]] = args[i];
     if (this.calls) this.calls.push({ fn: fn.name, args, depth: this.depth });
     let frame = null;
@@ -978,16 +1146,16 @@ class Interp {
   }
   // call a global function by name with JS values
   callByName(name, args) {
-    const fn = this.fns.get(name);
+    const fn = this.fns.get(name) || (isFn(this.vals.get(name)) ? this.vals.get(name) : null);
     if (!fn) throw new BSLError(name + ': this function is not defined');
-    if (fn.params.length !== args.length) throw new BSLError(name + ': expects ' + fn.params.length + ' arguments, but found ' + args.length);
+    if (fn instanceof Prim || fn.params.length !== args.length) { if (this.isl) return this.applyValue(fn, args, null); throw new BSLError(name + ': expects ' + fn.params.length + ' arguments, but found ' + args.length); }
     return this.apply(fn, args, fn.node);
   }
   // evaluate a source expression in this program's global environment
   evalSource(src) {
     const p = read(src);
     if (p.forms.length !== 1) throw new BSLError('expected exactly one expression', null, 'syntax');
-    resolve(p.forms[0], null, { globals: this.an.globals, S: (m, n) => new BSLError(m, n, 'syntax') });
+    resolve(p.forms[0], null, this.an.ctx);
     return this.ev(p.forms[0], null);
   }
   // run one queued test
@@ -1008,6 +1176,8 @@ class Interp {
         res.pass = within(actual, expected, toF(d));
         if (!res.pass) res.msg = 'Actual value ' + show(actual) + ' is not within ' + show(d) + ' of expected value ' + show(expected) + '.';
       } else {
+        const fnAt = isFn(actual) ? 0 : isFn(expected) ? 1 : -1;
+        if (fnAt >= 0) { res.pass = false; res.msg = 'check-expect: cannot compare functions, but the ' + (fnAt ? 'second' : 'first') + ' argument ' + show(fnAt ? expected : actual) + ' is a function.'; return res; }
         const inex = hasInexact(actual) || hasInexact(expected);
         if (inex) { res.pass = false; res.inexact = true; res.msg = 'check-expect can\'t compare inexact numbers (got ' + show(inex) + '). Use check-within instead.'; return res; }
         res.pass = equalish(actual, expected);
@@ -1316,10 +1486,12 @@ const LEVEL_ADDS = {
   3: 'check-expect check-within cond else symbol? symbol=? zero?',
   4: 'sub1', 5: 'cons cons? empty empty? first list? rest', 6: 'add1 length', 7: 'even? odd? second third',
   8: 'list', 9: 'append', 10: 'reverse', 11: '',
-  12: 'char? char=? char<? char<=? char>? char>=? string? string=? string<? string<=? string>? string>=? string->list list->string'
+  12: 'char? char=? char<? char<=? char>? char>=? string? string=? string<? string<=? string>? string>=? string->list list->string',
+  13: '', 14: '', 15: '', 16: 'local', 17: 'filter lambda', 18: 'sort', 19: 'build-list foldl foldr map string-append', 20: '', 21: 'random', 22: '', 23: ''
 };
+const LAST_LEVEL = 23;
 const FIRST_LEVEL = {};
-for (let l = 1; l <= 12; l++) for (const w of LEVEL_ADDS[l].split(/\s+/).filter(Boolean)) FIRST_LEVEL[w] = l;
+for (let l = 1; l <= LAST_LEVEL; l++) for (const w of LEVEL_ADDS[l].split(/\s+/).filter(Boolean)) FIRST_LEVEL[w] = l;
 function allowedSet(level, extra) {
   const s = new Set();
   for (let l = 1; l <= level; l++) for (const w of LEVEL_ADDS[l].split(/\s+/).filter(Boolean)) s.add(w);
@@ -1377,7 +1549,7 @@ const refCache = new Map();
 function refProgram(p) {
   const key = p.id + '|' + p.ref;
   if (refCache.has(key)) return refCache.get(key);
-  const r = loadProgram(p.ref);
+  const r = loadProgram(p.ref, { isl: p.isl });
   if (r.error) throw new Error('reference solution for ' + p.id + ' failed: ' + r.error.message);
   refCache.set(key, r.I);
   return r.I;
@@ -1391,7 +1563,7 @@ function expectedFor(p) {
 CS.refProgram = refProgram; CS.expectedFor = expectedFor;
 
 /* ---------------- types / contracts ---------------- */
-const BASE = new Set(['Nat', 'Int', 'Rat', 'Num', 'Bool', 'Sym', 'Str', 'Char', 'Any']);
+const BASE = new Set(['Nat', 'Int', 'Rat', 'Num', 'Bool', 'Sym', 'Str', 'Char', 'Any', 'Atom']);
 const ALIAS = { Number: 'Num', Natural: 'Nat', Integer: 'Int', Boolean: 'Bool', Symbol: 'Sym', String: 'Str', Character: 'Char', Real: 'Num', Rational: 'Rat', Float: 'Num', bool: 'Bool', num: 'Num', nat: 'Nat', int: 'Int', sym: 'Sym', str: 'Str', char: 'Char', any: 'Any' };
 function typeOf(node, named, notes, depth) {
   depth = depth || 0;
@@ -1409,6 +1581,11 @@ function typeOf(node, named, notes, depth) {
     case 'bool': return { k: 'lit', v: String(node.v) };
     case 'str': return { k: 'lit', v: JSON.stringify(node.v) };
     case 'list': {
+      const arrow = node.items.findIndex(x => x.type === 'id' && x.name === '->');
+      if (arrow >= 0) {
+        if (arrow !== node.items.length - 2) return { k: 'bad' };
+        return { k: 'fn', params: node.items.slice(0, arrow).map(x => typeOf(x, named, notes, depth + 1)), result: typeOf(node.items[arrow + 1], named, notes, depth + 1) };
+      }
       const h = node.items[0];
       if (!h || h.type !== 'id') return { k: 'bad' };
       const args = node.items.slice(1).map(x => typeOf(x, named, notes, depth + 1));
@@ -1436,6 +1613,7 @@ function canon(t) {
     case 'name': return t.name;
     case 'lit': return t.v;
     case 'listof': return '(listof ' + canon(t.t) + ')';
+    case 'fn': return '(' + t.params.concat([null]).map(x => x ? canon(x) : '->').join(' ') + ' ' + canon(t.result) + ')';
     case 'tuple': return '(list ' + t.items.map(canon).join(' ') + ')';
     case 'anyof': {
       const s = Array.from(new Set(t.items.map(canon))).sort();
@@ -1464,11 +1642,19 @@ function parseContract(str, named) {
   if (res.length !== 1) return { name, error: res.length ? 'There should be exactly one result type after `->` (use (anyof …) for several).' : 'Missing the result type after `->`.' };
   const result = typeOf(res[0], named, notes);
   const bad = params.concat([result]).find(t => t.k === 'bad');
-  if (bad) return { name, error: 'Unrecognized type' + (bad.head ? ' form `(' + bad.head + ' …)`' : '') + '. Use Nat Int Rat Num Bool Sym Str Char Any, (listof X), (anyof …), (list X Y …) or a data-definition name.' };
+  if (bad) return { name, error: 'Unrecognized type' + (bad.head ? ' form `(' + bad.head + ' …)`' : '') + '. Use Nat Int Rat Num Bool Sym Str Char Any, (listof X), (anyof …), (list X Y …), a function type such as (X -> Bool), or a data-definition name.' };
   return { name, params, result, notes, text: forms.map(f => s.slice(f.s, f.e)).join(' ') };
 }
 function attachSrc(n, s) { n._src = s; if (n.type === 'list') n.items.forEach(c => attachSrc(c, s)); if (n.type === 'quote') attachSrc(n.datum, s); }
-function contractCanon(c) { return c.params.map(canon).join(' ') + ' -> ' + canon(c.result); }
+function contractCanon(c) {
+  // type variables are the same up to renaming: (A -> B) matches (X -> Y)
+  const vars = new Map();
+  return (c.params.map(canon).join(' ') + ' -> ' + canon(c.result)).replace(/[^\s()]+/g, w => {
+    if (!/^[A-Z]$/.test(w)) return w;
+    if (!vars.has(w)) vars.set(w, '?' + vars.size);
+    return vars.get(w);
+  });
+}
 CS.parseContract = parseContract; CS.contractCanon = contractCanon;
 
 function compareContract(user, accepted, named, paramNames) {
@@ -1566,6 +1752,7 @@ CS.computeIndents = computeIndents; CS.reindent = reindent;
 function lintRecursion(src, an, p) {
   const issues = [];
   const rules = p.rules || 'v2';
+  if (rules === 'none' && p.isl) return lintNoRecursion(an);
   for (const g of fnNodes(an)) {
     const params = g.params;
     const calls = [];
@@ -1582,6 +1769,10 @@ function lintRecursion(src, an, p) {
         }
         return 'other';
       });
+      if (rules === 'any') {
+        if (kinds.every(k => k === 'same')) issues.push({ sev: 'error', cat: 'rules', line: c.line, msg: '`' + clip(text(src, c), 60) + '` calls `' + g.name + '` with exactly the same arguments, so it never stops.' });
+        continue;
+      }
       const smaller = kinds.filter(k => k === 'rest' || k === 'sub1').length;
       const other = kinds.map((k, i) => k === 'other' ? i : -1).filter(i => i >= 0);
       const where = 'In `' + clip(text(src, c), 60) + '`';
@@ -1602,6 +1793,7 @@ function lintRecursion(src, an, p) {
       else if ((rules === 'v1' || rules === 'v2') && smaller > 1) issues.push({ sev: 'error', cat: 'rules', line: c.line, msg: where + ': two arguments change at once. The second version of the Rules for Recursion allows only one; recursing on several arguments is L09\'s final version.' });
     }
     // termination tests
+    if (rules === 'any') { usesSub1 = new Set(); usesRest = new Set(); }
     const bodyText = text(src, g.body);
     const terminates = pn => new RegExp('\\(zero\\? ' + escRe(pn) + '\\)').test(bodyText) || new RegExp('\\((empty\\?|cons\\?) (\\(rest )?' + escRe(pn) + '\\)?\\)').test(bodyText);
     const anyOk = Array.from(usesSub1).concat(Array.from(usesRest)).some(terminates);
@@ -1611,16 +1803,30 @@ function lintRecursion(src, an, p) {
     // exponential: same recursive call evaluated twice in one call
     const callTexts = calls.map(c => text(src, c).replace(/\s+/g, ' '));
     const dup = callTexts.find((t, i) => callTexts.indexOf(t) !== i && twiceReachable(calls.filter((c, k) => callTexts[k] === t), g.body));
-    if (dup) issues.push({ sev: 'error', cat: 'efficiency', line: calls[callTexts.lastIndexOf(dup)].line, msg: '`' + clip(dup, 50) + '` can be evaluated twice in one call (e.g. once in a cond question and again in its answer). That makes the function exponential (L08). Compute it once: pass it to a helper, or use `max`/`min`.' });
+    if (dup) issues.push({ sev: 'error', cat: 'efficiency', line: calls[callTexts.lastIndexOf(dup)].line, msg: '`' + clip(dup, 50) + '` can be evaluated twice in one call (e.g. once in a cond question and again in its answer). That makes the function exponential (L08). Compute it once: ' + (p.isl ? 'give it a name with `local`.' : 'pass it to a helper, or use `max`/`min`.') });
     // costly built-ins in recursive bodies
     const costly = [];
-    walk(g.body, (n) => { if (n.type === 'list' && n.k === 'prim' && ['length', 'reverse', 'append'].includes(n.items[0].name)) costly.push(n); });
+    if (rules !== 'any') walk(g.body, (n) => { if (n.type === 'list' && n.k === 'prim' && ['length', 'reverse', 'append'].includes(n.items[0].name)) costly.push(n); });
     for (const n of costly) {
       const nm = n.items[0].name;
       if (nm === 'append' && n.items.length === 3 && n.items[2].type === 'list' && n.items[2].items[0].type === 'id' && n.items[2].items[0].name === 'list' && n.items[2].items.length === 2)
         issues.push({ sev: 'warn', cat: 'efficiency', line: n.line, msg: '`' + clip(text(src, n), 50) + '` inside a recursive function adds one element at the end each time, which makes it quadratic. Build the list with `cons` instead (reverse once in a wrapper if you need the other order).' });
       else issues.push({ sev: 'info', cat: 'efficiency', line: n.line, msg: '`' + nm + '` takes linear time, and here it runs on every recursive call of `' + g.name + '`, so the function is probably quadratic. That\'s fine unless the problem asks for linear time.' });
     }
+  }
+  return issues;
+}
+// "without recursion": no function, global or local, may reach itself
+function lintNoRecursion(an) {
+  const fns = new Map();   // name -> { line, uses }
+  const addFn = (name, body, line) => { const uses = new Set(); walk(body, n => { if (n.type === 'id') uses.add(n.name); }); fns.set(name, { line, uses }); };
+  const locals = root => walk(root, n => { if (n.k === 'local') n.defs.forEach(d => { if (d.params) addFn(d.name, d.body, d.node.line); else if (d.expr.k === 'lambda') addFn(d.name, d.expr.body, d.node.line); }); });
+  for (const [name, g] of an.globals) { if (g.kind === 'fn') { addFn(name, g.body, g.node.line); locals(g.body); } else locals(g.expr); }
+  const issues = [];
+  for (const [name, f] of fns) {
+    const seen = new Set(), todo = Array.from(f.uses);
+    while (todo.length) { const u = todo.pop(); if (seen.has(u) || !fns.has(u)) continue; seen.add(u); todo.push(...fns.get(u).uses); }
+    if (seen.has(name)) issues.push({ sev: 'error', cat: 'rules', line: f.line, msg: '`' + name + '` is recursive, but this problem allows no recursion. Use the abstract list functions instead.' });
   }
   return issues;
 }
@@ -1657,7 +1863,7 @@ function pathTo(root, target) {
 
 function lintRestrictions(src, an, p) {
   const issues = [];
-  const level = p.level || 12;
+  const level = p.level || (p.isl ? LAST_LEVEL : 12);
   const allowed = allowedSet(level, p.allow);
   (p.bans || []).forEach(b => allowed.delete(b));
   const seen = new Set();
@@ -1676,6 +1882,7 @@ function lintRestrictions(src, an, p) {
       if (n.type === 'list' && n.items[0] && n.items[0].type === 'id') {
         const h = n.items[0].name;
         if (n.k === 'prim' || n.k === 'cond' || n.k === 'and' || n.k === 'or' || n.k === 'if') check(h, n);
+        if (n.k === 'local' || n.k === 'lambda') check(n.k, n);
         if (h === 'check-expect' || h === 'check-within') check(h, n);
       }
       if (n.type === 'id' && n.k === 'const' && !['true', 'false'].includes(n.name)) check(n.name, n);
@@ -1694,9 +1901,16 @@ function lintRestrictions(src, an, p) {
     });
     if (!found) issues.push({ sev: 'error', cat: 'restriction', line: 1, msg: 'This problem asks for accumulative recursion: at least one helper should carry an accumulator argument that changes on each recursive call.' });
   }
+  if (p.oneDefine) {
+    for (const g of fnNodes(an)) if (!p.fns.some(f => f.name === g.name)) issues.push({ sev: 'error', cat: 'restriction', line: g.node.line, msg: 'Only `' + p.fns[0].name + '` uses the helper `' + g.name + '`, so define it inside a `local` in `' + p.fns[0].name + '`.' });
+  }
+  if (p.noHelpers) {
+    for (const g of fnNodes(an)) if (!p.fns.some(f => f.name === g.name)) issues.push({ sev: 'error', cat: 'restriction', line: g.node.line, msg: 'No named helper functions here: write `' + g.name + '` as a `lambda` where it is used.' });
+    for (const it of an.items) if (it.kind === 'define') walk(it.info.node, n => { if (n.k === 'local') flag('no-local', n, 'No `local` in this problem: use `lambda`.'); });
+  }
   for (const req of (p.mustCall || [])) {
     let used = false;
-    for (const g of fnNodes(an)) if (g.name !== req) walk(g.body, n => { if (n.type === 'list' && n.items[0] && n.items[0].type === 'id' && n.items[0].name === req) used = true; });
+    for (const g of fnNodes(an)) if (g.name !== req) walk(g.body, n => { if (n.type === 'id' && n.name === req) used = true; });
     if (!used) issues.push({ sev: 'error', cat: 'restriction', line: 1, msg: 'Your solution must use `' + req + '`.' });
   }
   return issues;
@@ -1724,6 +1938,12 @@ function lintStyle(src, prog, an, p) {
       if (n.k === 'prim' && n.items[0].name === 'append' && n.items.length === 3 && n.items[1].type === 'list' && n.items[1].items[0].type === 'id' && n.items[1].items[0].name === 'list' && n.items[1].items.length === 2)
         issues.push({ sev: 'info', cat: 'style', line: n.line, msg: '`' + clip(text(src, n), 50) + '` is just `(cons ' + clip(text(src, n.items[1].items[1]), 20) + ' …)`.' });
       if (n.k === 'prim' && n.items[0].name === '=' && n.items.some(x => x.type === 'bool')) issues.push({ sev: 'warn', cat: 'style', line: n.line, msg: 'Don\'t compare with true/false using `=`; use the Boolean directly.' });
+    });
+    if (p.isl) walk(g.body, (n) => {
+      if (n.k !== 'lambda') return;
+      const b = n.body;
+      if (b.type === 'list' && (b.k === 'prim' || b.k === 'call' || b.k === 'app') && b.items[0].type === 'id' && !n.params.includes(b.items[0].name) && b.items.length === n.params.length + 1 && n.params.length && b.items.slice(1).every((a, i) => a.type === 'id' && a.name === n.params[i]))
+        issues.push({ sev: 'info', cat: 'style', line: n.line, msg: '`' + clip(text(src, n), 50) + '` is just `' + b.items[0].name + '`.' });
     });
     if (/[A-Z_]/.test(g.name)) issues.push({ sev: 'info', cat: 'style', line: g.node.line, msg: 'Name functions with lowercase words joined by hyphens (`' + g.name + '`).' });
     g.params.forEach(pn => { if (pn === 'list') issues.push({ sev: 'info', cat: 'style', line: g.node.line, msg: 'A parameter named `list` hides the built-in `list` inside `' + g.name + '`; use `lst`.' }); });
@@ -1800,7 +2020,7 @@ function lintRecipe(src, prog, an, p, ownResults) {
 function mentions(node, name) { let f = false; walk(node, n => { if (n.type === 'id' && n.name === name) f = true; }); return f; }
 
 /* coverage: maximal unevaluated expressions in function bodies and constants */
-function uncovered(src, an, cov) {
+function uncovered(src, an, cov, given) {
   const out = [];
   function go(n, parentDone) {
     if (!n) return;
@@ -1808,9 +2028,13 @@ function uncovered(src, an, cov) {
     if (n.k === 'else') return;
     const done = cov.has(n.id);
     if (!done && parentDone) { out.push({ line: n.line, s: n.s, e: n.e, text: clip(text(src, n), 60) }); return; }
+    if (n.k === 'lambda') { go(n.body, done); return; }
+    if (n.k === 'local') { n.defs.forEach(d => go(d.params ? d.body : d.expr, done)); go(n.body, done); return; }
+    if (n.k === 'app' && n.items[0].type === 'list') go(n.items[0], done);
     if (n.type === 'list' && n.k !== 'lit') for (let i = 1; i < n.items.length; i++) go(n.items[i], done);
   }
   for (const g of fnNodes(an)) {
+    if (given && given.has(g.name)) continue;   // helpers the problem supplied
     // the body itself counts as "reached" only if the function was called
     go(g.body, true);
   }
@@ -1821,9 +2045,9 @@ CS.uncovered = uncovered;
 /* ---------------- mutants of the reference ---------------- */
 const FLIP = { '<': '<=', '<=': '<', '>': '>=', '>=': '>', 'string<?': 'string<=?', 'string<=?': 'string<?', 'string>?': 'string>=?', 'string>=?': 'string>?', 'char<?': 'char<=?', 'char<=?': 'char<?', 'char>?': 'char>=?', 'char>=?': 'char>?' };
 const REVERSE = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
-function mutantsOf(ref) {
+function mutantsOf(ref, isl) {
   let prog, an;
-  try { prog = read(ref); an = analyze(prog); } catch (e) { return []; }
+  try { prog = read(ref); an = analyze(prog, isl); } catch (e) { return []; }
   const out = [];
   const edit = (n, rep, desc, prio, s, e) => out.push({ s: s === undefined ? n.s : s, e: e === undefined ? n.e : e, rep, desc, prio, line: n.line });
   for (const g of fnNodes(an)) {
@@ -1875,10 +2099,10 @@ CS.mutantsOf = mutantsOf;
 
 function mutantOutputs(p, calls) {
   if (p._mutants) return p._mutants;
-  const ms = mutantsOf(p.ref);
+  const ms = mutantsOf(p.ref, p.isl);
   const res = [];
   for (const m of ms) {
-    const r = loadProgram(m.src);
+    const r = loadProgram(m.src, { isl: p.isl });
     if (r.error) continue;
     const outs = calls.map(c => evalIn(r.I, c, 3e5));
     res.push({ desc: m.desc, prio: m.prio, outs, I: r.I });
@@ -1888,8 +2112,10 @@ function mutantOutputs(p, calls) {
 }
 
 /* ---------------- shrinking to the smallest failing input ---------------- */
-function smaller(v) {
+function smaller(v, how) {
   const out = [];
+  // a binary tree gets smaller by taking one of its subtrees
+  if (how === 'bt') { const a = v instanceof Pair ? CS.listToArray(v) : []; return a.length === 3 && CS.isList(a[1]) && CS.isList(a[2]) ? [a[1], a[2]] : out; }
   if (v instanceof Pair) out.push(v.cdr);
   else if (typeof v === 'string' && v.length) out.push(Array.from(v).slice(1).join(''));
   else if (v instanceof Rat && v.d === 1n && v.n > 0n && v.n <= 100000n) out.push(new Rat(v.n - 1n));
@@ -1915,11 +2141,11 @@ function shrinkFailure(p, Iref, Iuser, call) {
     let moved = false;
     const cands = [];
     if (p.shrink === 'together') {
-      const allSm = cur.map(smaller);
+      const allSm = cur.map(v => smaller(v));
       if (allSm.every(s => s.length)) cands.push(allSm.map(s => s[0]));
     }
     const structural = cur.some(v => v instanceof Pair || typeof v === 'string');
-    cur.forEach((v, j) => { if (structural && !(v instanceof Pair || typeof v === 'string')) return; smaller(v).forEach(s => { const c = cur.slice(); c[j] = s; cands.push(c); }); });
+    cur.forEach((v, j) => { if (structural && !(v instanceof Pair || typeof v === 'string')) return; smaller(v, p.shrink).forEach(s => { const c = cur.slice(); c[j] = s; cands.push(c); }); });
     for (const c of cands) {
       const e = callIn(Iref, av.fname, c);
       if (e instanceof Error) continue;
@@ -1949,7 +2175,7 @@ function isBaseInput(args) { return args.some(v => v === EMPTY || v === '' || (v
 function gradeWrite(p, src, opts) {
   opts = opts || {};
   const R = { kind: 'write', issues: [], tests: [], own: null, marks: [] };
-  const L = loadProgram(src, { coverage: true });
+  const L = loadProgram(src, { coverage: true, isl: p.isl });
   if (L.error) {
     const e = L.error;
     R.verdict = e.kind === 'read' || e.kind === 'syntax' ? 'syntax' : 'error';
@@ -1961,7 +2187,7 @@ function gradeWrite(p, src, opts) {
   const I = L.I, an = I.an, prog = I.prog;
   // own tests (with coverage)
   const own = L.tests.map(t => { I.resetBudget(2e6); return I.runTest(t); });
-  const unc = uncovered(src, an, I.cov);
+  const unc = uncovered(src, an, I.cov, p.prelude ? new Set(Array.from(p.prelude.matchAll(/\(define \(([^\s)]+)/g), m => m[1])) : null);
   I.cov = null;
   R.own = { total: own.length, passed: own.filter(t => t.pass).length, results: own.map(t => ({ line: t.line, pass: t.pass, msg: t.msg, src: clip(text(src, t.node), 90) })), uncovered: unc };
   unc.forEach(u => R.marks.push({ kind: 'uncovered', s: u.s, e: u.e, line: u.line }));
@@ -1971,6 +2197,7 @@ function gradeWrite(p, src, opts) {
     const g = an.globals.get(spec.name);
     const want = refProgram(p).an.globals.get(spec.name);
     if (!g) missing.push('Define a function named `' + spec.name + '`' + (want ? ' that consumes ' + want.arity + ' argument' + (want.arity === 1 ? '' : 's') : '') + '.');
+    else if (g.kind !== 'fn' && CS.isFn(I.vals.get(spec.name))) continue;   // defined as the result of a function that produces functions
     else if (g.kind !== 'fn') missing.push('`' + spec.name + '` should be a function, not a constant.');
     else if (want && g.arity !== want.arity) missing.push('`' + spec.name + '` should consume ' + want.arity + ' argument' + (want.arity === 1 ? '' : 's') + ', but yours consumes ' + g.arity + '.');
   }
@@ -2027,7 +2254,7 @@ function checkOwnTestAgainstRef(p, Iref, src, t) {
   const names = new Set();
   walk(actualNode, n => { if (n.type === 'id' && n.k !== 'param') names.add(n.name); });
   // only check tests built from built-ins and the required functions
-  for (const n of names) if (!CS.PRIMS.has(n) && !CS.CONSTS.has(n) && !p.fns.some(f => f.name === n)) return null;
+  for (const n of names) if (!(p.isl ? CS.ISL_PRIMS : CS.PRIMS).has(n) && !CS.CONSTS.has(n) && !p.fns.some(f => f.name === n)) return null;
   const truth = evalIn(Iref, text(src, actualNode));
   if (truth instanceof Error) return null;
   if (!sameResult(truth, t.expected)) return { sev: 'warn', cat: 'tests', line: t.line, msg: 'Your test on line ' + t.line + ' expects `' + clip(show(t.expected), 50) + '`, but `' + clip(text(src, actualNode), 50) + '` should produce `' + clip(show(truth), 50) + '`. Your test and your code agree with each other, but both are wrong here.' };
@@ -2089,6 +2316,14 @@ function errorHint(msg) {
     [/char.*: expects a char/, 'Character functions need characters: `(string->list s)` turns a string into a list of characters.'],
     [/too many steps/, 'Your code ran far longer than it should. Look for a recursive call that is evaluated twice (exponential blow-up, L08), or one that never reaches a base case.'],
     [/recursion went/, 'Your recursion never reaches a base case. Every recursive call must move closer to it: `(rest lst)` or `(sub1 n)`, tested with `empty?` or `zero?`.'],
+    [/local variable used before its definition/, 'Inside a `local`, a constant can only use the definitions above it.'],
+    [/^(map|filter|foldr|foldl|sort|build-list): (first|second) argument must be a function/, 'The abstract list functions need a function in that spot: a name such as `add1`, or a `lambda`. Check the order of the arguments, and how many parameters the function takes (`foldr` and `foldl` need two, `map` and `filter` one).'],
+    [/^(map|foldr|foldl|filter|sort): .*(argument must be a list|expected a list)/, 'The list is in the wrong place. The order is `(map f lst)`, `(filter p? lst)`, `(foldr f base lst)` and `(sort lst less?)`.'],
+    [/expected a boolean from/, 'That function must be a predicate: it has to produce `true` or `false` for every element.'],
+    [/^random: expected a positive integer/, '`(random n)` needs n to be at least 1. It produces one of n values, from 0 to n − 1.'],
+    [/cannot compare functions/, 'A test can\'t compare functions. Apply the function you produced to something and test the result: `((make-adder 3) 4)`.'],
+    [/expected a function after the open parenthesis, but received/, 'The first thing inside the brackets must be a function. An extra pair of brackets around a value makes Racket try to call it.'],
+    [/^local: expected|^define: expected an open parenthesis before define/, 'The shape is `(local [(define …) (define …)] body)`: square brackets around all the definitions, then exactly one body expression.'],
     [/used here before its definition/, 'Racket runs definitions top to bottom; move this definition below the one it depends on.'],
     [/division by zero/, 'Something divided by zero; check for an empty list or a zero count before dividing.'],
     [/cannot be re-defined/, 'That name is already taken (by the language or by your own earlier definition). Pick another name.'],
@@ -2110,8 +2345,8 @@ function isValueForm(n) {
   }
   return false;
 }
-function partExpected(defs, expr) {
-  const r = loadProgram((defs || '') + '\n');
+function partExpected(defs, expr, isl) {
+  const r = loadProgram((defs || '') + '\n', { isl });
   if (r.error) throw new Error('bad defs: ' + r.error.message);
   const v = evalIn(r.I, expr);
   return { I: r.I, v };
@@ -2123,13 +2358,16 @@ function breakdown(I, expr) {
   let stop = false;
   function go(n) {
     if (stop || n.type !== 'list') return;
-    for (const c of n.items.slice(1)) go(c);
+    const hd = n.items[0] && n.items[0].type === 'id' ? n.items[0].name : null;
+    if (hd === 'lambda' || hd === 'λ') return;
+    if (hd !== 'local' && hd !== 'cond') for (const c of I.isl ? n.items : n.items.slice(1)) go(c);
     if (stop) return;
     const t = expr.slice(n.s, n.e);
     if (isValueForm(n) || seen.has(t)) return;
     seen.add(t);
     const v = evalIn(I, t);
     if (v instanceof Error) { rows.push({ expr: t, value: 'ERROR: ' + v.message }); stop = true; return; }
+    if (CS.isFn(v)) return;
     rows.push({ expr: t, value: show(v) });
   }
   if (p) go(p);
@@ -2137,7 +2375,7 @@ function breakdown(I, expr) {
 }
 function gradeValue(p, answers) {
   const parts = p.parts.map((pt, i) => {
-    const { I, v } = partExpected(p.defs, pt.expr);
+    const { I, v } = partExpected(p.defs, pt.expr, p.isl);
     const want = v instanceof Error ? 'ERROR' : show(v);
     const ans = (answers[i] || '').trim();
     const out = { want, given: ans };
@@ -2237,7 +2475,7 @@ function gradeTests(p, src) {
   if (nonTests.length) R.issues.push({ sev: 'info', cat: 'tests', line: nonTests[0].line, msg: 'Only check-expect / check-within forms are needed here.' });
   const tcount = prog.forms.length - nonTests.length;
   if (!tcount) return { kind: 'tests', verdict: 'wrong', summary: 'Write some check-expect tests for `' + p.fname + '`.', issues: [], marks: [] };
-  const L = loadProgram(full, { coverage: true });
+  const L = loadProgram(full, { coverage: true, isl: p.isl });
   if (L.error) {
     const e = L.error;
     const line = e.node ? lineIn(full, e.node.s) - lineIn(full, offset) + 1 : null;
@@ -2251,10 +2489,10 @@ function gradeTests(p, src) {
   const unc = uncovered(full, I.an, I.cov).filter(u => u.s < p.code.length);
   R.uncovered = unc;
   // mutants
-  const ms = mutantsOf(p.code);
+  const ms = mutantsOf(p.code, p.isl);
   const alive = [];
   for (const m of ms) {
-    const r = loadProgram(m.src + '\n' + src);
+    const r = loadProgram(m.src + '\n' + src, { isl: p.isl });
     if (r.error) continue;
     const killed = r.tests.some(t => { r.I.resetBudget(3e5); return !r.I.runTest(t).pass; });
     if (!killed) alive.push({ prio: m.prio, desc: m.desc.replace(/^Your answers match a solution/, 'A version').replace(/the model uses/g, 'the code uses').replace(/^Your answers are off by one compared to the model solution: it uses (\S+) where yours behaves like (\S+) \(on line (\d+) of the model\)\./, 'A version with $2 in place of $1 (line $3).') });
@@ -2282,7 +2520,7 @@ CS.grade = { gradeWrite, gradeValue, gradeStep, gradeContract, gradeTests, grade
 
 </script>
 <script>
-/* The fixed review set: 50 original problems across L01-L12, in the style of the assignments and the sample midterm. */
+/* The fixed review set: original problems across L01-L23, in the style of the assignments and the sample midterm. */
 (function (G) {
 'use strict';
 const CS = G.CS;
@@ -3100,6 +3338,607 @@ add({ id: 'r50', kind: 'write', title: 'Alphabetical order', lec: [7, 12], group
                    (alphabetical? (rest words)))]))`,
   tests: [t('(alphabetical? empty)', 'empty', true), t('(alphabetical? (list "pear"))', 'one word'), t('(alphabetical? (list "apple" "banana" "cherry"))', 'sorted', true), t('(alphabetical? (list "apple" "apple"))', 'equal words'), t('(alphabetical? (list "banana" "apple"))', 'out of order'), t('(alphabetical? (list "a" "b" "d" "c"))', 'wrong at the end'), t('(alphabetical? (list "a" "c" "b"))', 'wrong in positions 2 and 3'), t('(alphabetical? (list "Zoo" "apple"))', 'capitals first')],
   notes: 'Compare neighbours with `(second words)`, but recur on `(rest words)`. Every capital letter comes before every lower-case letter.' });
+
+/* ======================= L13: binary trees ======================= */
+const q = s => s.replace(/~/g, '`');     // ~code~ in the problem texts below means `code`
+const BT_HELPERS = `(define (mk-node label left right) (list label left right))
+(define (get-label bt) (first bt))
+(define (get-left bt) (second bt))
+(define (get-right bt) (third bt))`;
+const BT_DATA = q(`~~~
+;; A binary tree (BT) is one of:
+;; * empty
+;; * (list Any BT BT)       ; label, left, right
+~~~`);
+
+add({ id: 'r51', kind: 'choice', title: 'Reading a tree', lec: [13], group: 'L13',
+  text: q(`~~~
+          12
+        /    \\
+       5      20
+      / \\    /
+     2   9  15
+          \\
+           10
+~~~`),
+  parts: [
+    { q: 'How many **leaves** does the tree have?', options: ['2', '3', '4', '7'], answer: 1, why: 'A leaf has no children: 2, 10 and 15.' },
+    { q: 'Which nodes are **siblings**?', options: ['9 and 15', '2 and 9', '5 and 2', '9 and 10'], answer: 1, why: 'Siblings share a parent. 2 and 9 are both children of 5; 9 and 15 have different parents.' },
+    { q: 'Is it a binary search tree?', options: ['Yes', 'No, because 9 has only one child', 'No, because 10 is below 9'], answer: 0, why: 'At every node, everything to the left is smaller and everything to the right is larger. A node may have one child.' },
+    { q: 'Change the label 10 to 13. Is it still a binary search tree?', options: ['Yes: 13 is larger than 9', 'No: 13 is in the left subtree of 12', 'No: 13 is larger than 5'], answer: 1, why: 'The ordering property is about **whole subtrees**. Everything to the left of 12 must be smaller than 12, however deep it is.' },
+    { q: 'You search the original tree for 16 using the ordering property. Which labels is 16 compared with?', options: ['12, 20, 15', '12, 5, 20, 15', 'all seven', '12, 20'], answer: 0, why: '16 > 12, so go right; 16 < 20, so go left; 16 > 15, so go right, which is `empty`. It isn\'t there.' }
+  ] });
+
+add({ id: 'r52', kind: 'write', title: 'Nodes with one child', lec: [13], group: 'L13', rules: 'any', shrink: 'bt', prelude: BT_HELPERS,
+  text: BT_DATA + q(`
+Write ~count-one-child~, which consumes a BT and produces how many of its nodes have **exactly one** child.
+
+{{examples}}`),
+  fns: [{ name: 'count-one-child', contract: 'BT -> Nat' }],
+  ref: BT_HELPERS + `
+
+;; Count the nodes in bt that have exactly one child.
+;; count-one-child: BT -> Nat
+(define (count-one-child bt)
+  (cond [(empty? bt) 0]
+        [(and (empty? (get-left bt)) (cons? (get-right bt)))
+         (add1 (count-one-child (get-right bt)))]
+        [(and (cons? (get-left bt)) (empty? (get-right bt)))
+         (add1 (count-one-child (get-left bt)))]
+        [else (+ (count-one-child (get-left bt))
+                 (count-one-child (get-right bt)))]))`,
+  tests: [t('(count-one-child empty)', 'empty tree', true), t("(count-one-child (list 'a empty empty))", 'a single leaf: no children'), t("(count-one-child (list 'a (list 'b empty empty) empty))", 'only a left child', true), t("(count-one-child (list 'a empty (list 'b empty empty)))", 'only a right child'), t("(count-one-child (list 'a (list 'b empty empty) (list 'c empty empty)))", 'two children'), t("(count-one-child (list 'a (list 'b (list 'c empty empty) empty) empty))", 'a chain of three'), t('(count-one-child (list 5 (list 1 empty (list 3 empty empty)) (list 8 (list 6 empty (list 7 empty empty)) (list 9 empty empty))))', 'one-child nodes deep in both subtrees')],
+  notes: 'The BT template, with the "one child" question asked at each node. A node with a missing child can skip the empty side, because an empty subtree has no nodes to count. Counting it anyway is fine too: `(count-one-child empty)` is 0.' });
+
+add({ id: 'r53', kind: 'write', title: 'A range of a search tree', lec: [13], group: 'L13', rules: 'any', shrink: 'bt', prelude: BT_HELPERS,
+  text: q(`~~~
+;; A binary search tree (BST) is one of:
+;; * empty
+;; * (list Nat BST BST)     ; label, left, right
+;; Requires: every label in left is less than label, and every label in right is greater
+~~~
+Write ~bst-range~, which consumes Nats ~lo~ and ~hi~ (with ~lo~ at most ~hi~) and a BST, and produces the labels from ~lo~ to ~hi~, both included, in **increasing order**. Use the ordering property: don't search a subtree that can't contain any of them.
+
+{{examples}}`),
+  fns: [{ name: 'bst-range', contract: 'Nat Nat BST -> (listof Nat)', requires: 'lo <= hi' }],
+  ref: BT_HELPERS + `
+
+;; Produce the labels of bst between lo and hi in increasing order.
+;; bst-range: Nat Nat BST -> (listof Nat)
+;; Requires: lo <= hi
+(define (bst-range lo hi bst)
+  (cond [(empty? bst) empty]
+        [(< (get-label bst) lo) (bst-range lo hi (get-right bst))]
+        [(> (get-label bst) hi) (bst-range lo hi (get-left bst))]
+        [else (append (bst-range lo hi (get-left bst))
+                      (cons (get-label bst)
+                            (bst-range lo hi (get-right bst))))]))`,
+  tests: (() => { const T = '(list 8 (list 3 (list 1 empty empty) (list 6 (list 4 empty empty) empty)) (list 10 empty (list 14 (list 13 empty empty) empty)))'; return [t('(bst-range 2 9 empty)', 'empty tree'), t('(bst-range 4 10 (list 7 (list 2 empty empty) (list 9 empty empty)))', 'three nodes', true), t(`(bst-range 4 10 ${T})`, 'both ends are labels', true), t(`(bst-range 0 99 ${T})`, 'everything'), t(`(bst-range 9 9 ${T})`, 'between two labels: nothing'), t(`(bst-range 6 6 ${T})`, 'exactly one label'), t(`(bst-range 11 20 ${T})`, 'only in the right subtree'), t(`(bst-range 0 2 ${T})`, 'only in the left subtree')]; })(),
+  notes: 'If the label is below `lo`, so is everything to its left, and only the right subtree can help. If it\'s above `hi`, only the left can. Otherwise the answer is left, label, right, which is already in order: no sorting needed.' });
+
+add({ id: 'r54', kind: 'value', title: 'Walking around a tree', lec: [13], group: 'L13',
+  text: 'Give the **final value** of each expression, or `ERROR`.',
+  defs: BT_HELPERS + `
+
+(define T
+  (mk-node 8 (mk-node 3 (mk-node 1 empty empty) empty)
+             (mk-node 10 empty (mk-node 14 (mk-node 13 empty empty) empty))))
+
+(define (f bt)
+  (cond [(empty? bt) 0]
+        [else (add1 (f (get-right bt)))]))
+
+(define (g bt)
+  (cond [(empty? bt) empty]
+        [else (cons (get-label bt) (g (get-left bt)))]))`,
+  parts: [{ expr: '(get-label (get-right T))' }, { expr: '(get-left (get-left (get-left T)))' }, { expr: '(f T)' }, { expr: '(g T)' }, { expr: '(get-label (get-right (get-left T)))' }, { expr: '(get-right (get-right T))' }],
+  notes: 'A tree is only nested lists, so each subtree is written out in full. 3 has no right child: `(get-right (get-left T))` is `empty`, and an empty tree has no label.' });
+
+/* ======================= L14: general recursion ======================= */
+add({ id: 'r55', kind: 'write', title: 'Digital root', lec: [14], group: 'L14', rules: 'any',
+  text: q(`Add up the digits of a natural number. If the result has more than one digit, add up **its** digits, and keep going until one digit is left. That is the number's digital root: 493 gives 4 + 9 + 3 = 16, then 1 + 6 = 7.
+
+Write ~digital-root~. Use ~quotient~ and ~remainder~ to take a number apart, and a helper function.
+
+{{examples}}`),
+  fns: [{ name: 'digital-root', contract: 'Nat -> Nat' }],
+  ref: `;; Add the digits of n.
+;; digit-sum: Nat -> Nat
+(define (digit-sum n)
+  (cond [(< n 10) n]
+        [else (+ (remainder n 10) (digit-sum (quotient n 10)))]))
+
+;; Add the digits of n repeatedly, until one digit is left.
+;; digital-root: Nat -> Nat
+(define (digital-root n)
+  (cond [(< n 10) n]
+        [else (digital-root (digit-sum n))]))`,
+  tests: [t('(digital-root 0)', 'zero'), t('(digital-root 7)', 'already one digit', true), t('(digital-root 10)', 'smallest two-digit number'), t('(digital-root 35)', 'one round'), t('(digital-root 493)', 'two rounds', true), t('(digital-root 199)', 'three rounds'), t('(digital-root 9)', 'boundary: 9'), t('(digital-root 999999)', 'all nines')],
+  notes: 'Neither function is structural: `(quotient n 10)` and `(digit-sum n)` aren\'t `(sub1 n)`. Both terminate because for n ≥ 10 they are always smaller than n, and never negative.' });
+
+add({ id: 'r56', kind: 'write', title: 'Redacted', lec: [14], group: 'L14', rules: 'any',
+  text: q(`A list of symbols contains secret sections. Each starts with the symbol ~'open~ and runs up to the next ~'close~. Sections don't nest, and the last one may never be closed, in which case it runs to the end of the list.
+
+Write ~visible~, which produces the list with every secret section removed, **including** its ~'open~ and ~'close~. Use **mutual recursion**: one function for when you're outside a section, one for inside.
+
+{{examples}}`),
+  valid: a => { let open = false; for (const s of CS.listToArray(a[0])) { if (s.name === 'open') { if (open) return false; open = true; } else if (s.name === 'close') { if (!open) return false; open = false; } } return true; },
+  fns: [{ name: 'visible', contract: '(listof Sym) -> (listof Sym)' }],
+  ref: `;; Produce the symbols of los outside the secret sections.
+;; visible: (listof Sym) -> (listof Sym)
+;; Requires: los starts outside a section
+(define (visible los)
+  (cond [(empty? los) empty]
+        [(symbol=? (first los) 'open) (hidden (rest los))]
+        [else (cons (first los) (visible (rest los)))]))
+
+;; The same, but los starts inside a section.
+;; hidden: (listof Sym) -> (listof Sym)
+(define (hidden los)
+  (cond [(empty? los) empty]
+        [(symbol=? (first los) 'close) (visible (rest los))]
+        [else (hidden (rest los))]))`,
+  tests: [t('(visible empty)', 'empty list'), t("(visible (list 'a 'b))", 'nothing secret'), t("(visible (list 'the 'code 'open 'is 'blue 'close 'ok))", 'one section', true), t("(visible (list 'open 'x 'close 'y))", 'section at the front'), t("(visible (list 'a 'open 'x 'close 'b 'open 'y 'z 'close 'c))", 'two sections', true), t("(visible (list 'a 'open 'close 'b))", 'an empty section'), t("(visible (list 'a 'open 'x 'y))", 'never closed'), t("(visible (list 'open 'x 'close 'open 'y 'close))", 'one right after another')],
+  notes: 'Which function is running is how the program remembers whether it\'s inside a section: no extra parameter is needed. Each function calls the other when it sees the symbol that switches sides.' });
+
+add({ id: 'r57', kind: 'choice', title: 'Structural? Terminating?', lec: [4, 13, 14], group: 'L14',
+  text: 'Each function consumes natural numbers, or a list. Which describes it?',
+  parts: [
+    ['(define (f n)\n  (cond [(<= n 1) 0]\n        [else (add1 (f (quotient n 3)))]))', 1, 'Dividing isn\'t `sub1`, so it isn\'t structural. `(quotient n 3)` is always smaller and never negative, so it reaches 0 or 1.'],
+    ['(define (f n)\n  (cond [(zero? n) 0]\n        [else (add1 (f (- n 3)))]))', 2, 'It stops only if n hits 0 exactly. From 4 it goes 1, −2, −5, … and never does.'],
+    ['(define (f lst acc)\n  (cond [(empty? lst) acc]\n        [else (f (rest lst) (cons (first lst) acc))]))', 0, 'It recurs on `(rest lst)`, as the list definition says. Carrying an accumulator doesn\'t change that.'],
+    ['(define (f n)\n  (cond [(> n 50) n]\n        [else (f (* 2 n))]))', 2, 'Doubling gets past 50 from any n ≥ 1, but twice 0 is 0, so `(f 0)` never stops.'],
+    ['(define (f lo hi)\n  (cond [(> lo hi) empty]\n        [else (cons lo (f (add1 lo) hi))]))', 1, 'Counting up isn\'t structural on a Nat. It terminates because the gap between `lo` and `hi` shrinks every time.']
+  ].map(([code, answer, why]) => ({ q: '```\n' + code + '\n```', options: ['Structural recursion', 'Not structural, but it always terminates', 'Not structural, and for some input it never terminates'], answer, why })) });
+
+/* ======================= L15: nested lists ======================= */
+add({ id: 'r58', kind: 'write', title: 'Every string, however deep', lec: [12, 15], group: 'L15', rules: 'any',
+  text: q(`Write ~total-length~, which consumes a ~(listof Any)~ and produces the total number of **characters** in all the strings in it, including strings inside lists inside lists. Everything that isn't a string or a list counts for nothing.
+
+{{examples}}`),
+  fns: [{ name: 'total-length', contract: '(listof Any) -> Nat' }],
+  ref: `;; Count the characters in all the strings in lst, at any depth.
+;; total-length: (listof Any) -> Nat
+(define (total-length lst)
+  (cond [(empty? lst) 0]
+        [(list? (first lst))
+         (+ (total-length (first lst)) (total-length (rest lst)))]
+        [(string? (first lst))
+         (+ (length (string->list (first lst))) (total-length (rest lst)))]
+        [else (total-length (rest lst))]))`,
+  tests: [t('(total-length empty)', 'empty list'), t('(total-length (list "cat" "do"))', 'flat list of strings', true), t("(total-length (list 1 'a true #\\b))", 'no strings'), t('(total-length (list "a" (list "bc" (list "def")) 4))', 'three levels deep', true), t('(total-length (list empty (list empty) "x"))', 'empty lists inside'), t('(total-length (list "" (list "")))', 'empty strings'), t("(total-length (list (list (list \"deep\")) 'x))", 'first element is a list')],
+  notes: 'The `(listof Any)` template: is the first thing a list? Then recur on it **and** on the rest. Otherwise deal with the atom and recur on the rest. Check `list?` before anything that assumes an atom.' });
+
+add({ id: 'r59', kind: 'write', title: 'A new operator for eval', lec: [15], group: 'L15', rules: 'any', shrink: 'off',
+  text: q(`~~~
+;; An arithmetic expression (AExp) is one of:
+;; * Num
+;; * (cons '+ (listof AExp))
+;; * (cons 'max (listof AExp))       ; at least one expression after 'max
+~~~
+Write ~eval-exp~, which consumes an AExp and produces its value. The value of ~(list '+)~ is 0, and ~'max~ produces the largest of its arguments.
+
+{{examples}}`),
+  fns: [{ name: 'eval-exp', contract: 'AExp -> Num' }],
+  ref: `;; Produce the value of exp.
+;; eval-exp: AExp -> Num
+(define (eval-exp exp)
+  (cond [(number? exp) exp]
+        [(symbol=? (first exp) '+) (add-all (rest exp))]
+        [else (largest (rest exp))]))
+
+;; Add the values of the expressions in el.
+;; add-all: (listof AExp) -> Num
+(define (add-all el)
+  (cond [(empty? el) 0]
+        [else (+ (eval-exp (first el)) (add-all (rest el)))]))
+
+;; Produce the largest value of the expressions in el.
+;; largest: (listof AExp) -> Num
+;; Requires: el is non-empty
+(define (largest el)
+  (cond [(empty? (rest el)) (eval-exp (first el))]
+        [else (max (eval-exp (first el)) (largest (rest el)))]))`,
+  tests: [t('(eval-exp 7)', 'just a number', true), t("(eval-exp '(+ 1 2 3))", 'addition'), t("(eval-exp '(+))", 'no arguments'), t("(eval-exp '(max 4))", 'max of one'), t("(eval-exp '(+ 1 (max 2 8 3) 4))", 'max inside +', true), t("(eval-exp '(max (+ 2 2) (+ 1 1 1) 0))", '+ inside max'), t("(eval-exp '(max -5 (max -9 -2)))", 'all negative: no 0 base case'), t("(eval-exp '(+ (+ (+ (+ 1)))))", 'deeply nested')],
+  notes: 'One function for an expression, and one for each way of combining a list of expressions. They call each other: `eval-exp` hands a list to a helper, and the helper evaluates each element with `eval-exp`. `largest` can\'t start from 0, or an all-negative `max` comes out wrong.' });
+
+add({ id: 'r60', kind: 'value', title: 'Quoted lists', lec: [15], group: 'L15',
+  text: 'Give the **final value** of each expression, or `ERROR`. Write your answers with `list`.',
+  defs: "(define Q '(a (b c) () ((d)) 5))",
+  parts: [{ expr: '(second Q)' }, { expr: "(first (rest '(x (y z))))" }, { expr: "(length '((1 2) () (3)))" }, { expr: "'(1 (+ 2 3))" }, { expr: "(+ 1 (second '(one 2)))" }, { expr: "(+ 1 (first '(one 2)))" }, { expr: "(list 'p '(q) (first (fourth-of Q)))".replace('(fourth-of Q)', '(first (rest (rest (rest Q))))') }, { expr: '(rest (third Q))' }],
+  notes: 'Inside a quote nothing is evaluated: `\'(1 (+ 2 3))` is a list of 1 and a three-element list whose first element is the symbol `\'+`. `()` inside a quote is `empty`.' });
+
+/* ======================= L16: local ======================= */
+add({ id: 'r61', kind: 'value', title: 'Which x?', lec: [16], group: 'L16', isl: true, level: 16,
+  text: 'These run in Intermediate Student. Give the **final value** of each expression, or `ERROR`.',
+  defs: `(define x 10)
+
+(define (f x)
+  (local [(define y (* 2 x))]
+    (+ x y)))
+
+(define (g n)
+  (local [(define x (add1 n))
+          (define (h y) (+ x y))]
+    (h x)))
+
+(define (k z)
+  (local [(define z 1)]
+    (+ x z)))`,
+  parts: [{ expr: '(f 3)' }, { expr: '(+ x (g 4))' }, { expr: '(k 5)' }, { expr: '(local [(define x 2)] (f (add1 x)))' }, { expr: '(local [(define a (add1 b)) (define b 2)] (* a b))' }, { expr: '(local [(define (x y) (* y y))] (x 3))' }],
+  notes: 'A name means the innermost definition around it. Inside `g`, both `x`s are the local one, including the one in the body of `h`. In (e), `a` needs `b` before `b` has a value: local constants are evaluated in order.' });
+
+add({ id: 'r62', kind: 'write', title: 'Smallest and largest', lec: [8, 16], group: 'L16', isl: true, level: 16, rules: 'any', mustCall: ['local'],
+  text: q(`Write ~min-and-max~, which consumes a **non-empty** list of numbers and produces a two-element list: the smallest, then the largest.
+
+Make **one** recursive call for each element. Use a ~local~ constant to hold its result, so that you can use both parts of it without computing it twice.
+
+{{examples}}`),
+  fns: [{ name: 'min-and-max', contract: '(listof Num) -> (list Num Num)', alts: ['(listof Num) -> (listof Num)'], requires: 'lon is non-empty' }],
+  ref: `;; Produce the smallest and the largest number in lon.
+;; min-and-max: (listof Num) -> (list Num Num)
+;; Requires: lon is non-empty
+(define (min-and-max lon)
+  (cond [(empty? (rest lon)) (list (first lon) (first lon))]
+        [else (local [(define others (min-and-max (rest lon)))]
+                (list (min (first lon) (first others))
+                      (max (first lon) (second others))))]))`,
+  tests: [t('(min-and-max (list 5))', 'one element', true), t('(min-and-max (list 3 8))', 'two elements'), t('(min-and-max (list 4 9 -2 7))', 'both in the middle', true), t('(min-and-max (list 1 2 3 4))', 'increasing'), t('(min-and-max (list 4 3 2 1))', 'decreasing'), t('(min-and-max (list -5 -1 -9))', 'all negative'), t('(min-and-max (list 6 6 6))', 'all equal')],
+  perf: { call: '(min-and-max (list ' + Array.from({ length: 24 }, (_, i) => (i * 7) % 25).join(' ') + '))', limit: 4e5, why: 'A recursive call is being evaluated twice. Give its result a name with `local`, inside the `else`.' },
+  notes: 'Writing `(first (min-and-max (rest lon)))` and `(second (min-and-max (rest lon)))` makes two identical calls at every level: exponential. The `local` goes inside the `else`, because in the base case there\'s nothing to recur on.' });
+
+add({ id: 'r63', kind: 'write', title: 'All the positions', lec: [10, 16], group: 'L16', isl: true, level: 16, rules: 'any', oneDefine: true,
+  text: q(`Write ~positions~, which consumes a symbol and a list of symbols and produces the positions at which the symbol appears, counting from 0, in increasing order.
+
+Define **only** ~positions~ at the top level: any helper goes inside a ~local~. The helper can use ~positions~' own parameters, so it shouldn't need the symbol as an argument.
+
+{{examples}}`),
+  fns: [{ name: 'positions', contract: 'Sym (listof Sym) -> (listof Nat)' }],
+  ref: `;; Produce the positions of s in los, counting from 0.
+;; positions: Sym (listof Sym) -> (listof Nat)
+(define (positions s los)
+  (local [;; Positions of s in lst, if (first lst) is at position i.
+          ;; find-from: (listof Sym) Nat -> (listof Nat)
+          (define (find-from lst i)
+            (cond [(empty? lst) empty]
+                  [(symbol=? s (first lst))
+                   (cons i (find-from (rest lst) (add1 i)))]
+                  [else (find-from (rest lst) (add1 i))]))]
+    (find-from los 0)))`,
+  tests: [t("(positions 'a empty)", 'empty list'), t("(positions 'a (list 'a))", 'at position 0', true), t("(positions 'a (list 'b 'a 'c 'a))", 'twice', true), t("(positions 'z (list 'a 'b))", 'not there'), t("(positions 'a (list 'a 'a 'a))", 'everywhere'), t("(positions 'd (list 'a 'b 'c 'd))", 'at the end')],
+  notes: 'The counter is an accumulator, so it has to be a helper\'s parameter. `s` never changes, so the local helper just uses it. Develop the helper at the top level first, where `check-expect` can reach it, then move it inside.' });
+
+/* ======================= L17: lambda and filter ======================= */
+add({ id: 'r64', kind: 'value', title: 'Functions as values', lec: [17], group: 'L17', isl: true,
+  text: 'These run in Intermediate Student with lambda. Give the **final value** of each expression, or `ERROR`.',
+  defs: `(define k 100)
+
+(define (make-scale k)
+  (lambda (x) (* k x)))
+
+(define (twice f)
+  (lambda (x) (f (f x))))`,
+  parts: [{ expr: '((lambda (a b) (- b a)) 3 10)' }, { expr: '((make-scale 3) 5)' }, { expr: '((twice (make-scale 3)) 2)' }, { expr: '((twice rest) (list 1 2 3 4))' }, { expr: "(filter (lambda (p) (> (second p) k)) (list (list 'a 99) (list 'b 101)))" }, { expr: '((first (list sqr add1)) 6)' }, { expr: '(make-scale 2 5)' }],
+  notes: '`(make-scale 3)` produces the function `(lambda (x) (* 3 x))`: the `k` inside it is the parameter, not the constant 100. `make-scale` takes one argument, so (g) is an error: to use the function it produces, you need `((make-scale 2) 5)`.' });
+
+add({ id: 'r65', kind: 'write', title: 'A function that makes filters', lec: [17], group: 'L17', isl: true, rules: 'none', shrink: 'off', mustCall: ['lambda'],
+  text: q(`Write ~make-cutoff~, which consumes a number ~k~ and **produces a function**. That function consumes a list of numbers and produces the ones that are at least ~k~, in their original order.
+
+{{examples}}`),
+  fns: [{ name: 'make-cutoff', contract: 'Num -> ((listof Num) -> (listof Num))' }],
+  ref: `;; Produce a function that keeps the numbers in a list that are at least k.
+;; make-cutoff: Num -> ((listof Num) -> (listof Num))
+(define (make-cutoff k)
+  (lambda (lon)
+    (filter (lambda (x) (>= x k)) lon)))`,
+  tests: [t('((make-cutoff 5) empty)', 'empty list'), t('((make-cutoff 5) (list 3 5 8))', 'some kept, boundary included', true), t('((make-cutoff 0) (list -1 0 1))', 'cutoff 0', true), t('((make-cutoff 10) (list 1 2 3))', 'none kept'), t('((make-cutoff -5) (list 1 2 3))', 'all kept'), t('((make-cutoff 2) ((make-cutoff 4) (list 1 3 5)))', 'two of them together')],
+  notes: 'Two lambdas: the outer one is the function being produced, and the inner one is the predicate `filter` needs. The inner one has to be a `lambda`, because it uses `k`. Test it by applying what it produces: `((make-cutoff 5) …)`.' });
+
+add({ id: 'r66', kind: 'write', title: 'The first match', lec: [17], group: 'L17', isl: true, rules: 'any',
+  text: q(`Write ~first-match~, which consumes a predicate and a list and produces the **first** element for which the predicate is true, or ~empty~ if there isn't one.
+
+{{examples}}`),
+  fns: [{ name: 'first-match', contract: '(X -> Bool) (listof X) -> (anyof X empty)', alts: ['(Any -> Bool) (listof Any) -> Any', '(Any -> Bool) (listof Any) -> (anyof Any empty)'] }],
+  ref: `;; Produce the first x in lst for which (pred? x) is true, or empty.
+;; first-match: (X -> Bool) (listof X) -> (anyof X empty)
+(define (first-match pred? lst)
+  (cond [(empty? lst) empty]
+        [(pred? (first lst)) (first lst)]
+        [else (first-match pred? (rest lst))]))`,
+  tests: [t('(first-match even? empty)', 'empty list'), t('(first-match even? (list 1 4 6))', 'a built-in predicate', true), t('(first-match even? (list 1 3 5))', 'no match', true), t('(first-match symbol? (list 1 "a" \'b \'c))', 'mixed list'), t('(first-match (lambda (x) (> x 10)) (list 4 11 12))', 'a lambda', true), t('(first-match cons? (list empty (list 2)))', 'a list of lists'), t('(first-match even? (list 1 3 8))', 'match at the very end')],
+  notes: '`pred?` is a parameter, so `(pred? (first lst))` applies whatever function was passed in. `X` in the contract says that the predicate has to accept the same kind of thing that\'s in the list.' });
+
+add({ id: 'r67', kind: 'contract', title: 'A contract with functions in it', lec: [17], group: 'L17',
+  text: 'Give the most precise contract for `m` that still covers every use of it. Use `X` and `Y` for types that could be anything.',
+  code: '(define (m p? f x)\n  (cond [(p? x) (f x)]\n        [else x]))',
+  fname: 'm', paramNames: ['p?', 'f', 'x'],
+  accept: ['(X -> Bool) (X -> Y) X -> (anyof X Y)'],
+  notes: 'Call the type of `x` X. `p?` is asked about `x` and answers a `cond` question, so it is `(X -> Bool)`. `f` also consumes an X, but nothing says what it produces: call that Y. The result is either what `f` produced or `x` itself.' });
+
+add({ id: 'r68', kind: 'write', title: 'Near enough', lec: [17], group: 'L17', isl: true, rules: 'none', noHelpers: true, mustCall: ['filter', 'lambda'],
+  text: q(`Write ~near~, which consumes a number ~x~, a distance ~d~ and a list of numbers, and produces the numbers in the list that are within ~d~ of ~x~ (exactly ~d~ away counts). Use ~filter~ and ~lambda~, without recursion.
+
+{{examples}}`),
+  fns: [{ name: 'near', contract: 'Num Num (listof Num) -> (listof Num)' }],
+  ref: `;; Produce the numbers in lon that are within d of x.
+;; near: Num Num (listof Num) -> (listof Num)
+(define (near x d lon)
+  (filter (lambda (n) (<= (abs (- n x)) d)) lon))`,
+  tests: [t('(near 10 2 empty)', 'empty list'), t('(near 10 2 (list 7 8 10 12 13))', 'both boundaries', true), t('(near 0 5 (list -6 -5 0 5 6))', 'around zero', true), t('(near 4 0 (list 3 4 5 4))', 'distance 0'), t('(near 100 1 (list 1 2 3))', 'nothing close'), t('(near 1/2 1/4 (list 1/4 1/2 1))', 'fractions')],
+  notes: 'The predicate needs `x` and `d`, which is exactly why it\'s a `lambda` written on the spot: a top-level helper couldn\'t see them.' });
+
+/* ======================= L18: sort ======================= */
+add({ id: 'r69', kind: 'value', title: 'Sorting', lec: [17, 18], group: 'L18', isl: true,
+  text: 'The built-in `sort` is **stable**. Give the **final value** of each expression, or `ERROR`.',
+  defs: `(define words (list "fig" "apple" "kiwi" "date" "pear"))
+(define recs (list (list 'a 3) (list 'b 1) (list 'c 3) (list 'd 2)))
+
+(define (shorter? s t)
+  (< (length (string->list s)) (length (string->list t))))`,
+  parts: [{ expr: '(sort (list 3 10 -2) >)' }, { expr: '(sort words shorter?)' }, { expr: '(sort recs (lambda (x y) (> (second x) (second y))))' }, { expr: '(sort (sort words string<?) shorter?)' }, { expr: '(sort < (list 3 1 2))' }],
+  notes: 'Stable means ties keep their original order: kiwi, date and pear are all four letters. Sorting alphabetically **first** and by length **second** gives length order with ties in alphabetical order. `sort` takes the list first.' });
+
+add({ id: 'r70', kind: 'write', title: 'Short words first', lec: [12, 17, 18], group: 'L18', isl: true, rules: 'none', mustCall: ['sort'],
+  text: q(`Write ~by-length~, which consumes a list of strings and produces them from shortest to longest. Strings of the same length should be in ~string<?~ order. Use ~sort~, without recursion.
+
+{{examples}}`),
+  fns: [{ name: 'by-length', contract: '(listof Str) -> (listof Str)' }],
+  ref: `;; Sort words by length, and alphabetically within each length.
+;; by-length: (listof Str) -> (listof Str)
+(define (by-length words)
+  (local [;; len: Str -> Nat
+          (define (len s) (length (string->list s)))]
+    (sort (sort words string<?)
+          (lambda (s t) (< (len s) (len t))))))`,
+  tests: [t('(by-length empty)', 'empty list'), t('(by-length (list "pear" "fig" "apple"))', 'all different lengths', true), t('(by-length (list "kiwi" "date" "fig" "pear"))', 'ties', true), t('(by-length (list "b" "a"))', 'only ties'), t('(by-length (list "aa" "b" ""))', 'empty string'), t('(by-length (list "zoo" "ant" "bee" "ox"))', 'several ties'), t('(by-length (list "a" "a"))', 'duplicates')],
+  notes: 'Two ways. Sort on the **secondary** key first and the primary key last, relying on stability. Or use one comparison that settles ties itself: shorter, **or** the same length and `string<?`.' });
+
+add({ id: 'r71', kind: 'write', title: 'A pipeline of functions', lec: [17, 18], group: 'L18', isl: true, rules: 'any', shrink: 'off',
+  text: q(`Write ~pipeline~, which consumes a list of one-argument functions and a value. It applies the first function to the value, the second function to the result, and so on, and produces the final result.
+
+{{examples}}`),
+  fns: [{ name: 'pipeline', contract: '(listof (X -> X)) X -> X', alts: ['(listof (Any -> Any)) Any -> Any'] }],
+  ref: `;; Apply each function in fs in turn, starting from x.
+;; pipeline: (listof (X -> X)) X -> X
+(define (pipeline fs x)
+  (cond [(empty? fs) x]
+        [else (pipeline (rest fs) ((first fs) x))]))`,
+  tests: [t('(pipeline empty 7)', 'no functions'), t('(pipeline (list sqr) 4)', 'one function'), t('(pipeline (list add1 sqr) 3)', 'add1 first', true), t('(pipeline (list sqr add1) 3)', 'the order matters', true), t('(pipeline (list rest rest) (list 1 2 3))', 'list functions'), t('(pipeline (list (lambda (x) (* 2 x)) sub1 sub1) 10)', 'with a lambda')],
+  notes: '`((first fs) x)`: the first thing in the brackets is an expression that produces a function. `x` is an accumulator holding the result so far. Recurring first, with `((first fs) (pipeline (rest fs) x))`, applies them back to front.' });
+
+/* ======================= L19: abstract list functions ======================= */
+add({ id: 'r72', kind: 'value', title: 'What does it produce?', lec: [17, 19], group: 'L19', isl: true,
+  text: 'Give the **final value** of each expression, or `ERROR`.',
+  parts: [{ expr: '(map (lambda (x) (* x x)) (filter odd? (list 1 2 3 4 5)))' }, { expr: '(build-list 5 (lambda (i) (- 5 i)))' }, { expr: '(foldr (lambda (x r) (cons x (cons 0 r))) empty (list 7 8))' }, { expr: '(foldr (lambda (x r) (- x r)) 0 (list 10 3))' }, { expr: '(foldl (lambda (x acc) (- x acc)) 0 (list 10 3))' }, { expr: "(map list (list 'a 'b) (list 1 2))" }, { expr: '(foldr append empty (list (list 1) empty (list 2 3)))' }, { expr: '(map first (list (list 1 2) empty))' }],
+  notes: '`foldr` starts from the **right**: for (d), first 3 − 0, then 10 − 3. `foldl` starts from the **left**: for (e), first 10 − 0, then 3 − 10. In both, the element comes first and the result so far second.' });
+
+add({ id: 'r73', kind: 'choice', title: 'Pick the right tool', lec: [17, 19], group: 'L19',
+  text: 'Which **one** abstract list function does each job on its own?',
+  parts: [
+    { q: 'From a list of prices, the list of prices with tax added.', options: ['map', 'filter', 'foldr', 'build-list'], answer: 0, why: 'One result for each element, in the same order: `map`.' },
+    { q: 'How many symbols in a list are `\'yes`.', options: ['map', 'filter', 'foldr', 'build-list'], answer: 2, why: 'A whole list turned into one number: `foldr`, adding 1 or 0 for each element. `filter` alone gives you a list, which you\'d still have to count.' },
+    { q: 'The list 0, 3, 6, …, 27.', options: ['map', 'filter', 'foldr', 'build-list'], answer: 3, why: 'There\'s no list to start from, only positions: `(build-list 10 (lambda (i) (* 3 i)))`.' },
+    { q: 'From a list of strings, the ones longer than four characters.', options: ['map', 'filter', 'foldl', 'build-list'], answer: 1, why: 'Some of the elements, unchanged: `filter`. (`foldr` could build it too, but `filter` says what you mean.)' },
+    { q: 'The elements of a list in reverse order, in linear time.', options: ['map', 'filter', 'foldl', 'build-list'], answer: 2, why: '`(foldl cons empty lst)`: going from the left, each element is consed onto the front of what came before it.' },
+    { q: 'The list of numbers `lon` with each number doubled, but the negative ones left out.', options: ['map', 'filter', 'foldr', 'build-list'], answer: 2, why: '`map` can\'t leave anything out and `filter` can\'t change anything. `foldr` can do both at once. (`map` after `filter` also works, but that\'s two functions.)' }
+  ] });
+
+add({ id: 'r74', kind: 'write', title: 'Order total', lec: [11, 19], group: 'L19', isl: true, rules: 'none', noHelpers: true,
+  text: q(`~~~
+;; An Item is a (list Sym Nat Nat)      ; name, price, quantity
+~~~
+Write ~order-total~, which consumes a ~(listof Item)~ and produces the total cost of the order. An item costs its price times its quantity, but at a quantity of **10 or more** it's half price.
+
+Use abstract list functions and ~lambda~. No recursion, and no named helpers.
+
+{{examples}}`),
+  fns: [{ name: 'order-total', contract: '(listof Item) -> Num', alts: ['(listof Item) -> Rat', '(listof (list Sym Nat Nat)) -> Num', '(listof (list Sym Nat Nat)) -> Rat'] }],
+  types: { Item: '(list Sym Nat Nat)' },
+  ref: `;; Produce the total cost of items.
+;; order-total: (listof Item) -> Num
+(define (order-total items)
+  (foldr (lambda (item total)
+           (+ total
+              (cond [(>= (third item) 10)
+                     (* 1/2 (second item) (third item))]
+                    [else (* (second item) (third item))])))
+         0
+         items))`,
+  tests: [t('(order-total empty)', 'empty order'), t("(order-total (list (list 'pen 3 2)))", 'one item'), t("(order-total (list (list 'pen 3 2) (list 'cup 5 10)))", 'one at half price', true), t("(order-total (list (list 'cup 5 9)))", 'just under 10', true), t("(order-total (list (list 'nut 1 11)))", 'half of an odd total'), t("(order-total (list (list 'pen 3 0) (list 'cup 0 4)))", 'nothing to pay'), t("(order-total (list (list 'a 2 20) (list 'b 4 1) (list 'c 6 10)))", 'several')],
+  notes: 'A list turned into one number is a `foldr` with base 0. The `lambda`\'s first parameter is one **item**, and its second is the total for the rest. `(foldr + 0 (map (lambda (item) …) items))` is just as good.' });
+
+add({ id: 'r75', kind: 'write', title: 'Acronyms', lec: [12, 17, 19], group: 'L19', isl: true, rules: 'none', noHelpers: true,
+  text: q(`Write ~acronym~, which consumes a list of strings and produces the string made of their first characters. Skip any empty strings.
+
+Use abstract list functions and ~lambda~. No recursion, and no named helpers.
+
+{{examples}}`),
+  fns: [{ name: 'acronym', contract: '(listof Str) -> Str' }],
+  ref: `;; Produce the first characters of the non-empty strings in words.
+;; acronym: (listof Str) -> Str
+(define (acronym words)
+  (list->string
+   (map (lambda (s) (first (string->list s)))
+        (filter (lambda (s) (not (string=? s ""))) words))))`,
+  tests: [t('(acronym empty)', 'no words'), t('(acronym (list "As" "Soon" "As" "Possible"))', 'four words', true), t('(acronym (list "" "x" ""))', 'empty strings', true), t('(acronym (list "a"))', 'one letter'), t('(acronym (list "" ""))', 'only empty strings'), t('(acronym (list "be" "right" "back"))', 'lower case')],
+  notes: 'Read it from the inside out: `filter` drops the empty strings, `map` takes the first character of each one left, and `list->string` joins the characters. Filter **before** mapping, or `first` crashes on the empty string.' });
+
+add({ id: 'r76', kind: 'write', title: 'Checkerboard', lec: [11, 19], group: 'L19', isl: true, rules: 'none', noHelpers: true, mustCall: ['build-list'],
+  text: q(`Write ~checkerboard~, which consumes a Nat ~n~ and produces an n × n table of 0s and 1s in a checkerboard pattern, with 0 in the top left. Use ~build-list~ and ~lambda~, without recursion.
+
+{{examples}}`),
+  fns: [{ name: 'checkerboard', contract: 'Nat -> (listof (listof Nat))', alts: ['Nat -> (listof (listof (anyof 0 1)))'] }],
+  ref: `;; Produce an n by n checkerboard of 0s and 1s.
+;; checkerboard: Nat -> (listof (listof Nat))
+(define (checkerboard n)
+  (build-list n
+              (lambda (row)
+                (build-list n
+                            (lambda (col) (remainder (+ row col) 2))))))`,
+  tests: [t('(checkerboard 0)', 'no rows'), t('(checkerboard 1)', 'one square'), t('(checkerboard 2)', 'two by two', true), t('(checkerboard 3)', 'odd size', true), t('(checkerboard 4)', 'even size')],
+  notes: 'A table is a list of rows, so the outer `build-list` makes rows and the inner one makes the cells of a row. The inner `lambda` can see both `row` and `col`: the square is 1 exactly when their sum is odd.' });
+
+add({ id: 'r77', kind: 'write', title: 'Longest streak', lec: [10, 17, 19], group: 'L19', isl: true, rules: 'none', mustCall: ['foldl'],
+  text: q(`Write ~longest-streak~, which consumes a symbol and a list of symbols and produces the length of the longest run of that symbol in a row. Use ~foldl~, without recursion. You may define helper functions.
+
+{{examples}}`),
+  fns: [{ name: 'longest-streak', contract: 'Sym (listof Sym) -> Nat' }],
+  ref: `;; Produce the length of the longest run of s in los.
+;; longest-streak: Sym (listof Sym) -> Nat
+(define (longest-streak s los)
+  (local [;; Update (list current best) for one more symbol.
+          ;; step: Sym (list Nat Nat) -> (list Nat Nat)
+          (define (step x acc)
+            (cond [(symbol=? x s)
+                   (list (add1 (first acc))
+                         (max (add1 (first acc)) (second acc)))]
+                  [else (list 0 (second acc))]))]
+    (second (foldl step (list 0 0) los))))`,
+  tests: [t("(longest-streak 'w empty)", 'empty list'), t("(longest-streak 'w (list 'w))", 'just one'), t("(longest-streak 'w (list 'w 'w 'l 'w))", 'longest at the start', true), t("(longest-streak 'w (list 'w 'l 'w 'w 'w))", 'longest at the end', true), t("(longest-streak 'w (list 'l 'l))", 'never'), t("(longest-streak 'w (list 'l 'w 'w 'l 'w 'l))", 'longest in the middle'), t("(longest-streak 'w (list 'w 'w 'w 'w))", 'all of them')],
+  notes: 'The accumulator has to remember two things: the streak that\'s running now, and the best one so far. So make it a two-element list, start it at `(list 0 0)`, and take the `second` at the end.' });
+
+/* ======================= L20: graphs ======================= */
+const GRAPH_DATA = q(`~~~
+;; A Graph is a (listof (list Sym (listof Sym)))
+;; (each node with its out-neighbours)
+~~~`);
+const NEIGHBOURS = `;; Look up the out-neighbours of v in g.
+;; neighbours: Sym Graph -> (listof Sym)
+(define (neighbours v g)
+  (cond [(empty? g) empty]
+        [(symbol=? v (first (first g))) (second (first g))]
+        [else (neighbours v (rest g))]))`;
+const G1 = "'((A (B C)) (B (D)) (C (D E)) (D ()) (E (B)) (F (A)))";
+
+add({ id: 'r78', kind: 'choice', title: 'Reading a graph', lec: [20], group: 'L20',
+  text: q(`~~~
+(define g '((A (B C))
+            (B (D))
+            (C (D E))
+            (D ())
+            (E (B))
+            (F (A))))
+~~~`),
+  parts: [
+    { q: 'How many edges does it have?', options: ['5', '6', '7', '8'], answer: 2, why: 'Count the symbols in all the neighbour lists: 2 + 1 + 2 + 0 + 1 + 1.' },
+    { q: 'Which nodes are **in-neighbours** of `B`?', options: ['D only', 'A and E', 'A, E and D', 'A only'], answer: 1, why: 'The in-neighbours of B are the nodes with B in their list: A and E. D is its out-neighbour.' },
+    { q: 'Is it a DAG?', options: ['Yes', 'No: D can be reached by more than one path', 'No: there is a cycle'], answer: 0, why: 'You can\'t follow the arrows from any node back to itself. Two paths to the same node is fine.' },
+    { q: 'What does the lecture\'s `(find-path \'A \'E g)` produce?', options: ["'(A B D E)", "'(A C E)", "'(A C D E)", "'()"], answer: 1, why: 'It tries B first, then D, which is a dead end, so it backs up to A and tries C. D is a dead end again, then E is the destination.' },
+    { q: 'Adding which edge would create a cycle?', options: ['A to D', 'C to B', 'D to A', 'F to E'], answer: 2, why: 'From A you can already reach D, so an edge back from D to A closes a loop: A, B, D, A.' }
+  ] });
+
+add({ id: 'r79', kind: 'write', title: 'No way in', lec: [17, 19, 20], group: 'L20', isl: true, rules: 'any', shrink: 'off',
+  text: GRAPH_DATA + q(`
+Write ~sources~, which consumes a Graph and produces the nodes that have **no in-neighbours**, in the order they're listed. Those are the nodes you can only start from.
+
+{{examples}}`),
+  fns: [{ name: 'sources', contract: 'Graph -> (listof Sym)' }],
+  ref: `;; Produce the nodes of g that have no in-neighbours.
+;; sources: Graph -> (listof Sym)
+(define (sources g)
+  (local [;; in?: Sym (listof Sym) -> Bool
+          (define (in? s los)
+            (cons? (filter (lambda (x) (symbol=? x s)) los)))]
+    (filter (lambda (v)
+              (empty? (filter (lambda (entry) (in? v (second entry))) g)))
+            (map first g))))`,
+  tests: [t('(sources empty)', 'empty graph'), t("(sources '((A ())))", 'one node, no edges'), t("(sources '((A (B)) (B ())))", 'one edge', true), t(`(sources ${G1})`, 'a bigger DAG', true), t("(sources '((A (B)) (B (A))))", 'a cycle: none'), t("(sources '((A (C)) (B (C)) (C ())))", 'two sources'), t("(sources '((A (A)) (B ())))", 'an edge to itself')],
+  notes: 'A node is a source if no neighbour list contains it. So for each node, look through **every** entry: `filter` the entries whose list has the node in it, and ask whether that\'s `empty`.' });
+
+add({ id: 'r80', kind: 'write', title: 'Can you get there?', lec: [20], group: 'L20', isl: true, rules: 'any', shrink: 'off', prelude: NEIGHBOURS,
+  text: GRAPH_DATA + q(`
+Write ~reachable?~, which consumes two nodes and a Graph **with no cycles** (a DAG), and produces ~true~ if you can get from the first node to the second by following edges. Every node can reach itself. The function ~neighbours~ from lecture is already in the editor.
+
+{{examples}}`),
+  fns: [{ name: 'reachable?', contract: 'Sym Sym DAG -> Bool', alts: ['Sym Sym Graph -> Bool'] }],
+  ref: NEIGHBOURS + `
+
+;; Is there a path from orig to dest in g?
+;; reachable?: Sym Sym DAG -> Bool
+(define (reachable? orig dest g)
+  (or (symbol=? orig dest)
+      (any-reaches? (neighbours orig g) dest g)))
+
+;; Is there a path to dest from any node in los?
+;; any-reaches?: (listof Sym) Sym DAG -> Bool
+(define (any-reaches? los dest g)
+  (cond [(empty? los) false]
+        [else (or (reachable? (first los) dest g)
+                  (any-reaches? (rest los) dest g))]))`,
+  tests: [t(`(reachable? 'A 'A ${G1})`, 'from a node to itself'), t(`(reachable? 'A 'B ${G1})`, 'one edge'), t(`(reachable? 'A 'E ${G1})`, 'the first neighbour is a dead end', true), t(`(reachable? 'F 'D ${G1})`, 'several edges'), t(`(reachable? 'D 'A ${G1})`, 'edges only go one way', true), t(`(reachable? 'B 'E ${G1})`, 'no path'), t(`(reachable? 'D 'F ${G1})`, 'no edges out'), t("(reachable? 'X 'Z '((X (Y)) (Y (Z)) (Z ())))", 'a chain')],
+  notes: 'The shape of `find-path`, one function for a node and one for a list of nodes, but simpler because the answer is only true or false. `or` does the backtracking: if the first neighbour fails, it tries the rest. With a cycle it could run forever.' });
+
+add({ id: 'r81', kind: 'write', title: 'Exact change', lec: [16, 20], group: 'L20', isl: true, rules: 'any', shrink: 'off',
+  text: q(`You can use as many of each coin as you like, and you need to make exactly ~n~ cents. Write ~make-change~, which consumes ~n~ and a list of positive coin values, and produces a list of coins that add up to ~n~, or ~false~ if it can't be done.
+
+Search by **backtracking**: try to use the first coin in the list. If that leads nowhere, give up on that coin and try the rest of the list. Always try using a coin before giving up on it.
+
+{{examples}}`),
+  fns: [{ name: 'make-change', contract: 'Nat (listof Nat) -> (anyof (listof Nat) false)', alts: ['Nat (listof Nat) -> (anyof (listof Nat) Bool)'] }],
+  ref: `;; Produce coins that add up to n, or false if that's impossible.
+;; make-change: Nat (listof Nat) -> (anyof (listof Nat) false)
+;; Requires: every coin is at least 1
+(define (make-change n coins)
+  (cond [(zero? n) empty]
+        [(empty? coins) false]
+        [(< n (first coins)) (make-change n (rest coins))]
+        [else (local [(define attempt (make-change (- n (first coins)) coins))]
+                (cond [(list? attempt) (cons (first coins) attempt)]
+                      [else (make-change n (rest coins))]))]))`,
+  tests: [t('(make-change 0 (list 5 3))', 'nothing to make: no coins'), t('(make-change 7 empty)', 'no coins to use'), t('(make-change 10 (list 5 3))', 'the first coin works', true), t('(make-change 9 (list 5 3))', 'has to give up on the first coin', true), t('(make-change 4 (list 5 3))', 'impossible', true), t('(make-change 11 (list 5 3))', 'uses both'), t('(make-change 12 (list 7 5 4))', 'backtracks, then mixes'), t('(make-change 6 (list 4 3))', 'greedy gets stuck'), t('(make-change 3 (list 3))', 'one coin exactly')],
+  perf: { call: '(make-change 41 (list 10 4 2))', limit: 4e5, why: 'You may be computing the same attempt twice: once to ask whether it worked, and again to use it. Keep it in a `local`.' },
+  notes: 'An implicit graph: each node is "n cents left to make, with these coins still allowed". `empty` here means **success with no coins**, so failure needs a different value, `false`. Keep the attempt in a `local`, or asking about it and then using it doubles the work at every level.' });
+
+/* ======================= L21-L23 ======================= */
+add({ id: 'r82', kind: 'write', title: 'Random in a range', lec: [21], group: 'L21–L23', isl: true, rules: 'none', shrink: 'off',
+  text: q(`Write ~random-between~, which consumes two integers ~lo~ and ~hi~ (with ~lo~ at most ~hi~) and produces a random integer from ~lo~ to ~hi~, **both included**, each equally likely.
+
+You can't predict the value, so test its properties: is it in range? What happens when ~lo~ and ~hi~ are equal?
+
+{{examples}}`),
+  fns: [{ name: 'random-between', contract: 'Int Int -> Int', requires: 'lo <= hi' }],
+  ref: `;; Produce a random integer from lo to hi, both included.
+;; random-between: Int Int -> Int
+;; Requires: lo <= hi
+(define (random-between lo hi)
+  (+ lo (random (add1 (- hi lo)))))`,
+  tests: [t('(random-between 4 4)', 'only one possibility', true), t('(<= 1 (random-between 1 6) 6)', 'in range', true), t('(filter (lambda (x) (or (< x 1) (> x 6))) (build-list 300 (lambda (i) (random-between 1 6))))', 'never out of range in 300 tries'), t('(foldr min 99 (build-list 400 (lambda (i) (random-between 1 6))))', 'reaches the bottom'), t('(foldr max 0 (build-list 400 (lambda (i) (random-between 1 6))))', 'reaches the top'), t('(filter (lambda (x) (or (< x -2) (> x 1))) (build-list 300 (lambda (i) (random-between -2 1))))', 'negative numbers')],
+  notes: 'There are hi − lo + 1 whole numbers from lo to hi. `(random k)` produces 0 to k − 1, so ask for that many and shift up by `lo`.' });
+
+add({ id: 'r83', kind: 'choice', title: 'Chance', lec: [21], group: 'L21–L23',
+  text: 'Assume `random` is perfectly fair.',
+  parts: [
+    { q: 'Which values can `(+ 3 (random 4))` produce?', options: ['3, 4, 5, 6', '3, 4, 5, 6, 7', '4, 5, 6, 7', '0, 1, 2, 3'], answer: 0, why: '`(random 4)` is 0, 1, 2 or 3.' },
+    { q: 'Which one is a fair simulation of the **total of two dice**?', options: ['(+ 2 (random 11))', '(* 2 (add1 (random 6)))', '(+ (add1 (random 6)) (add1 (random 6)))', '(add1 (random 12))'], answer: 2, why: 'Each call to `random` is a separate roll. `(+ 2 (random 11))` has the right range, but makes 2 as likely as 7.' },
+    { q: 'Which symbol does this produce most often?\n```\n(define (pick x)\n  (cond [(= 0 (random 3)) \'red]\n        [(= 1 (random 3)) \'green]\n        [else \'blue]))\n```', options: ['\'red', '\'green', '\'blue', 'all equally often'], answer: 2, why: 'The second question rolls **again**. Red is 1/3, green is 2/3 · 1/3 = 2/9, and blue is what\'s left, 4/9. Roll once and keep it in a `local`.' },
+    { q: 'After `(define die (add1 (random 6)))`, what is `(- die die)`?', options: ['always 0', 'anything from -5 to 5', 'an error'], answer: 0, why: 'A constant is evaluated once. `die` is the same number from then on.' },
+    { q: 'You give a pseudorandom number generator the same seed twice. What happens?', options: ['Two different sequences', 'The same sequence both times', 'It depends on the time of day'], answer: 1, why: 'Each number is computed from the state before it, so the seed decides everything.' }
+  ] });
+
+add({ id: 'r84', kind: 'choice', title: 'Who was it?', lec: [22], group: 'L21–L23',
+  text: 'You only need to recognise the names.',
+  parts: [
+    { q: 'Built the lambda calculus, and proved that mathematics isn\'t decidable.', options: ['Alonzo Church', 'David Hilbert', 'John Backus', 'Charles Babbage'], answer: 0, why: 'Church in 1936. Turing proved the same thing a few months later, a different way.' },
+    { q: 'Showed that mathematics can\'t be both consistent and complete.', options: ['Alan Turing', 'Kurt Gödel', 'Stephen Kleene', 'John von Neumann'], answer: 1, why: 'Gödel answered Hilbert\'s first two questions. Church and Turing answered the third.' },
+    { q: 'Created Lisp, the ancestor of Racket.', options: ['Grace Hopper', 'John McCarthy', 'John Backus', 'Guy Steele'], answer: 1, why: 'McCarthy\'s Lisp was based on the lambda calculus. Sussman and Steele\'s Scheme came from Lisp, and Racket came from Scheme.' },
+    { q: 'Wrote one of the first compilers; COBOL grew out of the same ideas.', options: ['Ada Lovelace', 'Katherine Johnson', 'Grace Hopper', 'John Backus'], answer: 2, why: 'Hopper. Backus led FORTRAN.' },
+    { q: 'Described a computer that keeps its program in memory, as data.', options: ['John von Neumann', 'Charles Babbage', 'Liu Hui', 'Geoffrey Hinton'], answer: 0, why: 'The stored program, in the EDVAC report. It\'s still called the von Neumann architecture.' },
+    { q: 'What does it mean for a system to be **consistent**?', options: ['Every true statement can be proved', 'You can never prove both a statement and its opposite', 'A procedure can always tell whether a statement can be proved'], answer: 1, why: 'The first one is complete, and the third is decidable.' }
+  ] });
+
+add({ id: 'r85', kind: 'choice', title: 'Turing machines', lec: [23], group: 'L21–L23',
+  text: q(`The tape holds all 0s. The machine starts in state **A**.
+- **A**, reading 0: write 1, move right, go to B
+- **A**, reading 1: write 1, move right, halt
+- **B**, reading 0: write 1, move left, go to A
+- **B**, reading 1: write 0, move left, go to A`),
+  parts: [
+    { q: 'How many steps does it take to halt? Count the last one.', options: ['2', '3', '4', 'it never halts'], answer: 1, why: 'A reads 0: write 1, right, B. B reads 0: write 1, left, A. A reads the 1 it wrote first: write 1, right, halt. Three steps.' },
+    { q: 'How many 1s are on the tape when it halts?', options: ['1', '2', '3'], answer: 1, why: 'The first step and the second step each write one. The third writes a 1 over a 1.' },
+    { q: 'A machine has run for a billion steps without halting. What do you know?', options: ['It will never halt', 'It will halt eventually', 'Neither: you can\'t tell from that alone'], answer: 2, why: 'It might halt on the next step. Running it only ever gives you an answer if it stops.' },
+    { q: 'The halting problem is **undecidable**. That means…', options: ['nobody has solved it yet', 'it would take too long on today\'s computers', 'no program can answer it correctly for every machine', 'we can never tell whether any machine halts'], answer: 2, why: 'It has been proved impossible. You can still prove it for **particular** machines: what can\'t exist is one procedure that\'s always right.' },
+    { q: 'Which lecture\'s language was the first to be Turing complete?', options: ['L04: numbers, cond and recursion', 'L05: lists', 'L17: lambda', 'L20: graphs'], answer: 0, why: 'Everything after L04 made programs easier to write, but didn\'t make anything new computable.' }
+  ] });
 
 CS.REVIEW = P;
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -4193,6 +5032,304 @@ def({ id: 'tests-gen', title: 'Write covering tests', lec: [3, 6, 7], kind: 'tes
   return { title: 'Tests for ' + fname, text: 'Write `check-expect` tests for `' + fname + '` that give **full coverage** and test every boundary.', code, fname };
 } });
 
+/* ===== L13 to L21 ===== */
+const BT_HELPERS = `(define (mk-node label left right) (list label left right))
+(define (get-label bt) (first bt))
+(define (get-left bt) (second bt))
+(define (get-right bt) (third bt))`;
+const BT_DATA = '```\n;; A binary tree (BT) is one of:\n;; * empty\n;; * (list Nat BT BT)       ; label, left, right\n```\n';
+function distinct(R, n, lo, hi) { const a = []; while (a.length < n) { const x = R.int(lo, hi); if (!a.includes(x)) a.push(x); } return a; }
+function btSrc(R, labels) {
+  if (!labels.length) return 'empty';
+  const k = R.int(0, labels.length - 1), rest = labels.slice(1);
+  return '(list ' + labels[0] + ' ' + btSrc(R, rest.slice(0, k)) + ' ' + btSrc(R, rest.slice(k)) + ')';
+}
+
+/* ===== 30. functions on binary trees ===== */
+def({ id: 'bt-fn', title: 'A binary tree function', lec: [13], kind: 'write', gen(R) {
+  const op = R.pick(Object.keys(OPS)), labels = distinct(R, 7, 1, 20), k = labels[R.int(1, 5)];
+  const v = R.pick([
+    { name: 'count-labels', out: 'Nat', does: `how many of its labels are **${OPS[op]}** \`k\``, purpose: `Count the labels in bt that are ${OPS[op]} k.`, base: '0',
+      yes: f => `(add1 (+ (${f} k (get-left bt))\n                  (${f} k (get-right bt))))`, no: f => `(+ (${f} k (get-left bt))\n                 (${f} k (get-right bt)))` },
+    { name: 'sum-labels', out: 'Nat', does: `the sum of its labels that are **${OPS[op]}** \`k\``, purpose: `Add the labels in bt that are ${OPS[op]} k.`, base: '0',
+      yes: f => `(+ (get-label bt)\n            (${f} k (get-left bt))\n            (${f} k (get-right bt)))`, no: f => `(+ (${f} k (get-left bt))\n                 (${f} k (get-right bt)))` },
+    { name: 'list-labels', out: '(listof Nat)', does: `the list of its labels that are **${OPS[op]}** \`k\`, from left to right (a node's label comes after everything in its left subtree)`, purpose: `List the labels in bt that are ${OPS[op]} k, left to right.`, base: 'empty',
+      yes: f => `(append (${f} k (get-left bt))\n                 (cons (get-label bt) (${f} k (get-right bt))))`, no: f => `(append (${f} k (get-left bt))\n                      (${f} k (get-right bt)))` },
+    { name: 'zero-labels', out: 'BT', does: `the same tree with every label that is **${OPS[op]}** \`k\` replaced by 0`, purpose: `Replace the labels in bt that are ${OPS[op]} k with 0.`, base: 'empty',
+      yes: f => `(mk-node 0\n                  (${f} k (get-left bt))\n                  (${f} k (get-right bt)))`, no: f => `(mk-node (get-label bt)\n                       (${f} k (get-left bt))\n                       (${f} k (get-right bt)))` }
+  ]);
+  const f = v.name;
+  const T = btSrc(R, labels), chain = `(list ${labels[0]} empty (list ${k} empty (list ${labels[6]} empty empty)))`;
+  return {
+    title: cap(f.replace('-', ' ')) + ' of a tree', rules: 'any', shrink: 'bt', prelude: BT_HELPERS,
+    text: BT_DATA + `Write \`${f}\`, which consumes a Nat \`k\` and a BT and produces ${v.does}.\n\n{{examples}}`,
+    fns: [{ name: f, contract: `Nat BT -> ${v.out}`, alts: [`Num BT -> ${v.out === 'Nat' ? 'Num' : v.out}`] }],
+    ref: BT_HELPERS + `\n\n;; ${v.purpose}\n;; ${f}: Nat BT -> ${v.out}\n(define (${f} k bt)\n  (cond [(empty? bt) ${v.base}]\n        [(${op} (get-label bt) k)\n         ${v.yes(f)}]\n        [else ${v.no(f)}]))`,
+    tests: [t(`(${f} ${k} empty)`, 'empty tree'), t(`(${f} ${k} (list ${k} empty empty))`, 'one node, label equal to k'), t(`(${f} ${k} ${T})`, 'a whole tree', true), t(`(${f} 0 ${T})`, 'k is 0'), t(`(${f} 99 ${T})`, 'k above every label'), t(`(${f} ${k} ${chain})`, 'a chain to the right'), t(`(${f} ${labels[2]} (list ${labels[1]} (list ${labels[2]} empty empty) (list ${labels[3]} empty empty)))`, 'two children', true)]
+  };
+} });
+
+/* ===== 31. binary search trees by hand ===== */
+def({ id: 'bst-value', title: 'Binary search trees by hand', lec: [13], kind: 'value', gen(R) {
+  const ls = distinct(R, 6, 1, 30), miss = (() => { let x; do x = R.int(1, 30); while (ls.includes(x)); return x; })();
+  const T = ls.reduce((acc, x) => `(bst-add ${x} ${acc})`, 'empty');
+  return { title: 'Build and search a BST', text: `\`T\` is the tree you get by adding **${ls.join(', ')}**, in that order, to an empty binary search tree. \`path\` lists the labels that a search looks at. Draw \`T\`, then give the **final value** of each expression, or \`ERROR\`.`,
+    defs: BT_HELPERS + `
+
+(define (bst-add k bst)
+  (cond [(empty? bst) (mk-node k empty empty)]
+        [(< k (get-label bst))
+         (mk-node (get-label bst) (bst-add k (get-left bst)) (get-right bst))]
+        [else
+         (mk-node (get-label bst) (get-left bst) (bst-add k (get-right bst)))]))
+
+(define (path k bst)
+  (cond [(empty? bst) empty]
+        [(= k (get-label bst)) (list k)]
+        [(< k (get-label bst)) (cons (get-label bst) (path k (get-left bst)))]
+        [else (cons (get-label bst) (path k (get-right bst)))]))
+
+(define T
+  ${T})`,
+    parts: [{ expr: `(path ${ls[5]} T)` }, { expr: `(path ${miss} T)` }, { expr: `(get-label (get-${R.pick(['left', 'right'])} T))` }, { expr: `(get-${R.pick(['left', 'right'])} (get-${R.pick(['left', 'right'])} T))` }],
+    notes: 'Each number starts at the root and goes left if it\'s smaller, right if it\'s larger, until there\'s nowhere left to go. If a node has no child on that side, the subtree there is `empty`, and `get-label` of it is an error.' };
+} });
+
+/* ===== 32. general recursion: evaluate ===== */
+def({ id: 'general-value', title: 'General recursion by hand', lec: [14], kind: 'value', gen(R) {
+  const b = R.pick([2, 3, 5]), step = R.int(2, 4), lo = R.int(1, 5), m = R.int(2, 6) * R.int(2, 4);
+  const all = [
+    { def: `(define (f n)\n  (cond [(zero? n) empty]\n        [else (cons (remainder n ${b}) (f (quotient n ${b})))]))`, expr: `(f ${R.int(b * b, b * b * b * 2)})` },
+    { def: '(define (g a b)\n  (cond [(zero? b) a]\n        [else (g b (remainder a b))]))', expr: `(g ${m * R.int(2, 5)} ${m * R.int(1, 4)})` },
+    { def: `(define (h lo hi)\n  (cond [(> lo hi) empty]\n        [else (cons lo (h (+ lo ${step}) hi))]))`, expr: `(h ${lo} ${lo + step * 3 + R.int(0, step - 1)})` },
+    { def: '(define (p lst)\n  (cond [(empty? lst) 0]\n        [else (+ (first lst) (r (rest lst)))]))\n\n(define (r lst)\n  (cond [(empty? lst) 0]\n        [else (p (rest lst))]))', expr: `(p ${lst(ints(R, R.int(4, 6), 1, 9))})` },
+    { def: '(define (c n)\n  (cond [(= n 1) 0]\n        [(even? n) (add1 (c (/ n 2)))]\n        [else (add1 (c (add1 (* 3 n))))]))', expr: `(c ${R.pick([3, 5, 6, 8, 10, 12])})` }
+  ];
+  const ch = R.sample(all, 3);
+  return { title: 'Evaluate general recursion', text: 'Give the **final value** of each expression.', defs: ch.map(x => x.def).join('\n\n'), parts: ch.map(x => ({ expr: x.expr })) };
+} });
+
+/* ===== 33. general recursion: write ===== */
+def({ id: 'general-write', title: 'Write general recursion', lec: [14], kind: 'write', gen(R) {
+  const v = R.pick(['digits', 'shrink', 'up']);
+  if (v === 'digits') {
+    const d = R.int(0, 9), n = [R.int(100, 999), d, R.int(10, 99), d, R.int(1, 9)].join('');
+    return { title: `How many ${d}s?`, rules: 'any',
+      text: `Write \`count-digit\`, which consumes a Nat **at least 1** and produces how many of its digits are ${d}. Use \`quotient\` and \`remainder\`.\n\n{{examples}}`,
+      fns: [{ name: 'count-digit', contract: 'Nat -> Nat', requires: 'n >= 1' }],
+      ref: `;; Count how many digits of n are ${d}.\n;; count-digit: Nat -> Nat\n;; Requires: n >= 1\n(define (count-digit n)\n  (cond [(zero? n) 0]\n        [(= (remainder n 10) ${d}) (add1 (count-digit (quotient n 10)))]\n        [else (count-digit (quotient n 10))]))`,
+      valid: a => a[0].n >= 1n,
+      tests: [t(`(count-digit ${n})`, 'two or more', true), t(`(count-digit ${d === 4 ? 777 : 444})`, 'none', true), t(`(count-digit ${d || 1}${d})`, 'two digits'), t(`(count-digit 1${d}${d}${d})`, 'several in a row'), t(`(count-digit ${d || 5})`, 'a single digit'), t(`(count-digit 1${d}2${d}3)`, 'spread out')] };
+  }
+  if (v === 'shrink') {
+    const c = R.int(2, 5), k = R.int(1, 9);
+    return { title: 'How many times?', rules: 'any',
+      text: `Write \`halvings\`, which consumes a Nat \`n\` and counts how many times you have to replace it with \`(quotient n ${c})\` before it is **less than ${k + 1}**.\n\n{{examples}}`,
+      fns: [{ name: 'halvings', contract: 'Nat -> Nat' }],
+      ref: `;; Count the divisions by ${c} needed to bring n below ${k + 1}.\n;; halvings: Nat -> Nat\n(define (halvings n)\n  (cond [(< n ${k + 1}) 0]\n        [else (add1 (halvings (quotient n ${c})))]))`,
+      tests: [t('(halvings 0)', 'zero'), t(`(halvings ${k})`, 'already below', true), t(`(halvings ${k + 1})`, 'exactly on the boundary'), t(`(halvings ${(k + 1) * c})`, 'two divisions'), t(`(halvings ${(k + 1) * c - 1})`, 'one division, just'), t('(halvings 1000)', 'a big number', true)] };
+  }
+  const s = R.int(2, 5), a = R.int(1, 8);
+  return { title: 'Counting up in steps', rules: 'any',
+    text: `Write \`every\`, which consumes Nats \`lo\` and \`hi\` and produces the list lo, lo + ${s}, lo + ${s * 2}, …, stopping **before** it would go past \`hi\`.\n\n{{examples}}`,
+    fns: [{ name: 'every', contract: 'Nat Nat -> (listof Nat)' }],
+    ref: `;; List the numbers from lo up to hi in steps of ${s}.\n;; every: Nat Nat -> (listof Nat)\n(define (every lo hi)\n  (cond [(> lo hi) empty]\n        [else (cons lo (every (+ lo ${s}) hi))]))`,
+    shrink: 'off',
+    tests: [t(`(every ${a} ${a + 3 * s})`, 'lands exactly on hi', true), t(`(every ${a} ${a + 3 * s - 1})`, 'just misses hi', true), t(`(every ${a} ${a})`, 'lo equals hi'), t(`(every ${a + 1} ${a})`, 'lo above hi'), t(`(every 0 ${s})`, 'from zero')] };
+} });
+
+/* ===== 34. nested lists ===== */
+def({ id: 'nested-write', title: 'Nested lists', lec: [15], kind: 'write', gen(R) {
+  const s = R.pick(['x', 'red', 'go', 'cat']), o = R.pick(['a', 'b', 'c']), k = R.int(3, 9), op = R.pick(Object.keys(OPS));
+  const v = R.pick([
+    { f: 'count-nums', does: `how many numbers in it are **${OPS[op]}** ${k}`, out: 'Nat', purpose: `Count the numbers in lst that are ${OPS[op]} ${k}, at any depth.`, base: '0', deep: '+', clauses: f => `[(and (number? (first lst)) (${op} (first lst) ${k}))\n         (add1 (${f} (rest lst)))]\n        [else (${f} (rest lst))]` },
+    { f: 'add-nums', does: 'the sum of all the numbers in it', out: 'Num', purpose: 'Add all the numbers in lst, at any depth.', base: '0', deep: '+', clauses: f => `[(number? (first lst))\n         (+ (first lst) (${f} (rest lst)))]\n        [else (${f} (rest lst))]` },
+    { f: 'list-syms', does: 'a flat list of all the symbols in it, in order', out: '(listof Sym)', purpose: 'List the symbols in lst, at any depth, in order.', base: 'empty', deep: 'append', clauses: f => `[(symbol? (first lst))\n         (cons (first lst) (${f} (rest lst)))]\n        [else (${f} (rest lst))]` },
+    { f: 'double-nums', does: 'the same nested list with every number doubled and everything else left alone', out: '(listof Any)', purpose: 'Double every number in lst, at any depth.', base: 'empty', deep: 'cons', clauses: f => `[(number? (first lst))\n         (cons (* 2 (first lst)) (${f} (rest lst)))]\n        [else (cons (first lst) (${f} (rest lst)))]` }
+  ]);
+  const f = v.f;
+  const big = `(list ${sy(s)} (list ${k} ${sy(o)} (list ${k + 2} "hi" ${k - 1})) ${k - 2} (list (list ${sy(s)})))`;
+  return { title: cap(f.replace('-', ' ')) + ' in a nested list', rules: 'any',
+    text: `Write \`${f}\`, which consumes a \`(listof Any)\`, which may contain lists inside lists, and produces ${v.does}.\n\n{{examples}}`,
+    fns: [{ name: f, contract: `(listof Any) -> ${v.out}` }],
+    ref: `;; ${v.purpose}\n;; ${f}: (listof Any) -> ${v.out}\n(define (${f} lst)\n  (cond [(empty? lst) ${v.base}]\n        [(list? (first lst))\n         (${v.deep} (${f} (first lst)) (${f} (rest lst)))]\n        ${v.clauses(f)}))`,
+    tests: [t(`(${f} empty)`, 'empty list'), t(`(${f} (list ${k} ${sy(s)} ${k + 1}))`, 'a flat list', true), t(`(${f} ${big})`, 'lists inside lists', true), t(`(${f} (list (list (list ${k - 1}) ${sy(o)})))`, 'only a nested list'), t(`(${f} (list empty (list empty) ${k + 5}))`, 'empty lists inside'), t(`(${f} (list "a" true #\\b))`, 'no numbers or symbols'), t(`(${f} (list ${k} (list ${k} (list ${k}))))`, 'the same number at three depths')] };
+} });
+
+/* ===== 35. local ===== */
+def({ id: 'local-value', title: 'local by hand', lec: [16], kind: 'value', gen(R) {
+  const a = R.int(2, 9), b = R.int(2, 6), c = R.int(1, 5);
+  const defs = `(define a ${a})
+
+(define (f x)
+  (local [(define a (* x ${b}))
+          (define (g y) (+ a y))]
+    (g x)))
+
+(define (h x)
+  (local [(define b (f x))]
+    (cond [(even? b) (- b a)]
+          [else (+ b a)])))`;
+  const parts = R.sample([`(f ${c})`, `(h ${c})`, `(+ a (f ${c + 1}))`, `(local [(define a ${c})] (f a))`, `(local [(define a ${c}) (define b (* a a))] (- b a))`, '(local [(define p (add1 q)) (define q 1)] p)', `(local [(define (k n) (cond [(zero? n) a] [else (add1 (k (sub1 n)))]))] (k ${c + 2}))`], 4);
+  return { title: 'Evaluate expressions with local', isl: true, text: 'These run in Intermediate Student. Give the **final value** of each expression, or `ERROR`.', defs, parts: parts.map(expr => ({ expr })), notes: 'A name refers to the innermost definition around it. Local definitions are evaluated from top to bottom.' };
+} });
+
+/* ===== 36. lambda ===== */
+def({ id: 'lambda-value', title: 'lambda by hand', lec: [17], kind: 'value', gen(R) {
+  const a = R.int(2, 5), b = R.int(2, 9), xs = ints(R, 5, 1, 12), k = xs[R.int(0, 4)];
+  const defs = `(define (make-f m n)
+  (lambda (x) (+ (* m x) n)))
+
+(define (compose-two f g)
+  (lambda (x) (f (g x))))
+
+(define (use f x y)
+  (f (f x y) y))`;
+  const parts = R.sample([
+    `((lambda (x y) (- (* ${a} x) y)) ${b} ${a})`, `((make-f ${a} ${b}) ${R.int(2, 6)})`, `((compose-two sqr (make-f ${a} 1)) ${R.int(1, 3)})`, `((compose-two (make-f ${a} 1) sqr) ${R.int(1, 3)})`,
+    `(use - ${b + 10} ${a})`, `(use (lambda (p q) (* p q)) ${a} 3)`, `(filter (lambda (x) (>= x ${k})) ${lst(xs)})`, `(filter (lambda (x) (not (even? x))) ${lst(xs)})`, `(make-f ${a} ${b} 3)`, `((first (list (make-f ${a} 0) sqr)) ${b})`, `((compose-two first rest) ${lst(xs)})`], 5);
+  return { title: 'Functions as values', isl: true, text: 'These run in Intermediate Student with lambda. Give the **final value** of each expression, or `ERROR`.', defs, parts: parts.map(expr => ({ expr })), notes: 'In `((make-f 2 3) 10)`, the inner brackets make a function and the outer ones apply it. Work from the inside out.' };
+} });
+
+/* ===== 37. filter with lambda ===== */
+def({ id: 'filter-lambda', title: 'filter and lambda', lec: [17], kind: 'write', gen(R) {
+  const C = R.pick(RECS), recs = makeRecs(R, C, 5), o1 = R.pick(['<', '<=', '>', '>=']), o2 = R.pick(['<', '<=', '>', '>=']), how = R.pick(['and', 'or']);
+  const k1 = recs[R.int(0, 4)][1], k2 = recs[R.int(0, 4)][2], f = 'choose-' + C.plural;
+  const cond = `(${how} (${o1} (second rec) lim1) (${o2} (third rec) lim2))`;
+  return { title: cap(C.plural) + ' that qualify', isl: true, rules: 'none', noHelpers: true, mustCall: ['filter', 'lambda'],
+    text: `\`\`\`
+;; A ${C.rec} is a (list Sym Nat Nat)   ; ${C.fields.join(', ')}
+\`\`\`
+Write \`${f}\`, which consumes two Nats \`lim1\` and \`lim2\` and a \`(listof ${C.rec})\`, and produces the ${C.plural} whose ${C.fields[1]} is **${OPS[o1]}** \`lim1\` **${how}** whose ${C.fields[2]} is **${OPS[o2]}** \`lim2\`, in their original order. Use \`filter\` and \`lambda\`, without recursion.
+
+{{examples}}`,
+    fns: [{ name: f, contract: `Nat Nat (listof ${C.rec}) -> (listof ${C.rec})`, alts: [`Num Num (listof ${C.rec}) -> (listof ${C.rec})`, 'Nat Nat (listof (list Sym Nat Nat)) -> (listof (list Sym Nat Nat))'] }],
+    types: { [C.rec]: '(list Sym Nat Nat)' },
+    ref: `;; Keep the ${C.plural} whose ${C.fields[1]} is ${OPS[o1]} lim1 ${how} whose ${C.fields[2]} is ${OPS[o2]} lim2.\n;; ${f}: Nat Nat (listof ${C.rec}) -> (listof ${C.rec})\n(define (${f} lim1 lim2 recs)\n  (filter (lambda (rec)\n            ${cond})\n          recs))`,
+    tests: [t(`(${f} ${k1} ${k2} empty)`, 'empty list'), t(`(${f} ${k1} ${k2} ${lst(recs.map(recSrc))})`, 'limits equal to some of the values', true), t(`(${f} 0 0 ${lst(recs.map(recSrc))})`, 'limits of 0'), t(`(${f} 99999 99999 ${lst(recs.map(recSrc))})`, 'huge limits'), t(`(${f} ${recs[0][1]} ${recs[0][2]} ${lst([recSrc(recs[0])])})`, 'one, exactly on both limits', true), t(`(${f} 0 99999 ${lst(recs.slice(1).map(recSrc))})`, 'one low, one high'), t(`(${f} 99999 0 ${lst(recs.slice(1).map(recSrc))})`, 'one high, one low')] };
+} });
+
+/* ===== 38. sort on two keys ===== */
+def({ id: 'sort-records', title: 'Sort on two keys', lec: [18], kind: 'write', gen(R) {
+  const C = R.pick(RECS), first = R.int(1, 2), other = 3 - first, up1 = R.chance(0.5), up2 = R.chance(0.5);
+  const ACC = [null, 'second', 'third'], f = 'sort-' + C.plural, recs = makeRecs(R, C, 5);
+  recs[3][first] = recs[0][first]; recs[4][first] = recs[0][first];       // make ties
+  if (recs[3][other] === recs[0][other]) recs[3][other] += 1;
+  const w = up => up ? 'smallest first' : 'largest first', o = up => up ? '<' : '>';
+  return { title: 'Sort ' + C.plural + ' on two keys', isl: true, rules: 'none', mustCall: ['sort'],
+    text: `\`\`\`
+;; A ${C.rec} is a (list Sym Nat Nat)   ; ${C.fields.join(', ')}
+\`\`\`
+Write \`${f}\`, which consumes a \`(listof ${C.rec})\` and sorts it by **${C.fields[first]}**, ${w(up1)}. Where those are equal, sort by **${C.fields[other]}**, ${w(up2)}. Use the built-in \`sort\`, without recursion.
+
+{{examples}}`,
+    fns: [{ name: f, contract: `(listof ${C.rec}) -> (listof ${C.rec})`, alts: ['(listof (list Sym Nat Nat)) -> (listof (list Sym Nat Nat))'] }],
+    types: { [C.rec]: '(list Sym Nat Nat)' },
+    ref: `;; Sort recs by ${C.fields[first]}, ${w(up1)}, then by ${C.fields[other]}, ${w(up2)}.\n;; ${f}: (listof ${C.rec}) -> (listof ${C.rec})\n(define (${f} recs)\n  (sort (sort recs (lambda (x y) (${o(up2)} (${ACC[other]} x) (${ACC[other]} y))))\n        (lambda (x y) (${o(up1)} (${ACC[first]} x) (${ACC[first]} y)))))`,
+    notes: '`sort` is stable, so sort on the **secondary** key first and the primary key last.',
+    tests: [t(`(${f} empty)`, 'empty list'), t(`(${f} ${lst([recSrc(recs[1])])})`, 'one'), t(`(${f} ${lst(recs.slice(0, 3).map(recSrc))})`, 'three', true), t(`(${f} ${lst(recs.map(recSrc))})`, 'with ties', true), t(`(${f} ${lst([recs[3], recs[0]].map(recSrc))})`, 'a tie'), t(`(${f} ${lst([recs[0], recs[3]].map(recSrc))})`, 'the same tie, the other way round'), t(`(${f} ${lst(recs.slice().reverse().map(recSrc))})`, 'in reverse')] };
+} });
+
+/* ===== 39. abstract list functions: evaluate ===== */
+def({ id: 'alf-value', title: 'Abstract list functions by hand', lec: [19], kind: 'value', gen(R) {
+  const n = () => R.int(1, 9), L = k => lst(ints(R, k, 1, 9)), a = n(), n2 = R.int(3, 5);
+  const syms = R.sample(['a', 'b', 'c', 'd'], 3).map(sy);
+  const parts = R.sample([
+    `(map (lambda (x) (- ${a + 5} x)) ${L(3)})`, `(build-list ${n2} (lambda (i) (* i ${a})))`, `(build-list ${n2} (lambda (i) (- ${n2} i)))`, `(foldr + ${a} ${L(3)})`,
+    `(foldr (lambda (x r) (- x r)) 0 ${L(4)})`, `(foldl (lambda (x acc) (- x acc)) 0 ${L(4)})`, `(foldl cons empty ${lst(syms)})`, `(foldr cons (list 0) ${L(2)})`,
+    `(foldr (lambda (x r) (cond [(> x ${a}) (cons x r)] [else r])) empty ${L(5)})`, `(map list ${lst(syms)} ${L(3)})`, `(foldr max 0 (map length (list ${L(2)} empty ${L(4)})))`, `(map first (filter cons? (list ${L(2)} empty ${L(1)})))`,
+    `(foldl (lambda (x acc) (+ (* 10 acc) x)) 0 ${L(3)})`, `(foldr string-append "" (list "${R.pick(['ab', 'x', 'no'])}" "" "${R.pick(['cd', 'y', 'ok'])}"))`, `(map (lambda (i) (build-list i add1)) (list 1 ${R.int(2, 3)}))`, `(foldr (lambda (x r) (add1 r)) 0 ${L(R.int(2, 5))})`, `(map add1 (list ${a} 'x))`, `(filter (lambda (x) (- x ${a})) ${L(2)})`], 5);
+  return { title: 'Evaluate map, filter, foldr and friends', isl: true, text: 'Give the **final value** of each expression, or `ERROR`.', parts: parts.map(expr => ({ expr })), notes: '`foldr` works from the right end and `foldl` from the left. In both, the function\'s first argument is an element and its second is the result so far.' };
+} });
+
+/* ===== 40. abstract list functions: write ===== */
+def({ id: 'alf-write', title: 'Without recursion', lec: [19], kind: 'write', gen(R) {
+  const C = R.pick(RECS), fi = R.int(1, 2), oi = 3 - fi, op = R.pick(Object.keys(OPS)), recs = makeRecs(R, C, 5), k = recs[R.int(0, 4)][oi];
+  const ACC = [null, 'second', 'third'], A = ACC[fi], B = ACC[oi], test = `(${op} (${B} rec) k)`;
+  const v = R.pick([
+    { f: 'total-' + C.fields[fi], does: `the total ${C.fields[fi]} of the ${C.plural} whose ${C.fields[oi]} is **${OPS[op]}** \`k\``, purpose: `Add the ${C.fields[fi]} of the ${C.plural} whose ${C.fields[oi]} is ${OPS[op]} k.`, out: 'Nat', body: `(foldr (lambda (rec total)\n           (cond [${test} (+ (${A} rec) total)]\n                 [else total]))\n         0\n         recs)` },
+    { f: 'count-' + C.plural, does: `how many of the ${C.plural} have a ${C.fields[oi]} that is **${OPS[op]}** \`k\``, purpose: `Count the ${C.plural} whose ${C.fields[oi]} is ${OPS[op]} k.`, out: 'Nat', body: `(length (filter (lambda (rec) ${test}) recs))` },
+    { f: C.plural + '-named', does: `the ${C.fields[0]}s of the ${C.plural} whose ${C.fields[oi]} is **${OPS[op]}** \`k\`, in their original order`, purpose: `List the ${C.fields[0]}s of the ${C.plural} whose ${C.fields[oi]} is ${OPS[op]} k.`, out: '(listof Sym)', body: `(map first\n       (filter (lambda (rec) ${test}) recs))` },
+    { f: 'best-' + C.fields[fi], does: `the largest ${C.fields[fi]} among the ${C.plural} whose ${C.fields[oi]} is **${OPS[op]}** \`k\`, or 0 if there are none`, purpose: `Find the largest ${C.fields[fi]} where ${C.fields[oi]} is ${OPS[op]} k, or 0.`, out: 'Nat', body: `(foldr (lambda (rec best) (max (${A} rec) best))\n         0\n         (filter (lambda (rec) ${test}) recs))` }
+  ]);
+  const f = v.f, all = lst(recs.map(recSrc));
+  return { title: cap(f.replace(/-/g, ' ')), isl: true, rules: 'none', noHelpers: true,
+    text: `\`\`\`
+;; A ${C.rec} is a (list Sym Nat Nat)   ; ${C.fields.join(', ')}
+\`\`\`
+Write \`${f}\`, which consumes a Nat \`k\` and a \`(listof ${C.rec})\` and produces ${v.does}. Use abstract list functions and \`lambda\`: no recursion, and no named helpers.
+
+{{examples}}`,
+    fns: [{ name: f, contract: `Nat (listof ${C.rec}) -> ${v.out}`, alts: [`Num (listof ${C.rec}) -> ${v.out}`, `Nat (listof (list Sym Nat Nat)) -> ${v.out}`, `Num (listof (list Sym Nat Nat)) -> ${v.out}`] }],
+    types: { [C.rec]: '(list Sym Nat Nat)' },
+    ref: `;; ${v.purpose}\n;; ${f}: Nat (listof ${C.rec}) -> ${v.out}\n(define (${f} k recs)\n  ${v.body})`,
+    tests: [t(`(${f} ${k} empty)`, 'empty list'), t(`(${f} ${k} ${all})`, 'threshold equals one of them', true), t(`(${f} 0 ${all})`, 'threshold 0'), t(`(${f} 99999 ${all})`, 'huge threshold'), t(`(${f} ${recs[2][oi]} ${lst([recSrc(recs[2])])})`, 'one, exactly on the threshold'), t(`(${f} ${recs[1][oi]} ${lst(recs.slice(0, 3).map(recSrc))})`, 'three', true)] };
+} });
+
+/* ===== 41 and 42. graphs ===== */
+const NEIGHBOURS = `;; Look up the out-neighbours of v in g.
+;; neighbours: Sym Graph -> (listof Sym)
+(define (neighbours v g)
+  (cond [(empty? g) empty]
+        [(symbol=? v (first (first g))) (second (first g))]
+        [else (neighbours v (rest g))]))`;
+function dag(R, n) {
+  // edges only go from earlier to later in a hidden order, so there are no cycles
+  const names = 'ABCDEFGH'.slice(0, n).split(''), order = R.shuffle(names), out = {};
+  order.forEach((v, i) => { const later = order.slice(i + 1); out[v] = R.sample(later, Math.min(later.length, R.int(0, 2) + (i < 2 ? 1 : 0))).sort(); });
+  return { names, order, out };
+}
+const graphSrc = g => "'(" + g.names.map(v => `(${v} (${g.out[v].join(' ')}))`).join(' ') + ')';
+const GRAPH_DATA = '```\n;; A Graph is a (listof (list Sym (listof Sym)))\n;; (each node with its out-neighbours)\n```\n';
+def({ id: 'graph-fn', title: 'A graph function', lec: [20], kind: 'write', gen(R) {
+  const g = dag(R, 6), src = graphSrc(g), busy = g.names.slice().sort((a, b) => g.out[b].length - g.out[a].length)[0];
+  const v = R.pick(['indeg', 'fan', 'edges']);
+  const cyc = "'((A (B)) (B (A C)) (C (A)))";
+  if (v === 'indeg') {
+    const target = g.order[5];
+    return { title: 'In-degree', isl: true, rules: 'any', shrink: 'off',
+      text: GRAPH_DATA + 'Write `in-degree`, which consumes a node and a Graph and produces how many edges lead **into** that node.\n\n{{examples}}',
+      fns: [{ name: 'in-degree', contract: 'Sym Graph -> Nat' }],
+      ref: `;; Count the edges of g that lead into v.\n;; in-degree: Sym Graph -> Nat\n(define (in-degree v g)\n  (foldr (lambda (entry total)\n           (+ total\n              (length (filter (lambda (x) (symbol=? x v)) (second entry)))))\n         0\n         g))`,
+      tests: [t("(in-degree 'A empty)", 'empty graph'), t(`(in-degree '${target} ${src})`, 'the end of the line', true), t(`(in-degree '${g.order[0]} ${src})`, 'the start'), t(`(in-degree 'A ${cyc})`, 'a graph with cycles', true), t("(in-degree 'A '((A ())))", 'no edges at all'), t(`(in-degree '${g.order[3]} ${src})`, 'in the middle')] };
+  }
+  if (v === 'fan') {
+    const k = R.int(1, 2);
+    return { title: 'Busy nodes', isl: true, rules: 'none', shrink: 'off',
+      text: GRAPH_DATA + `Write \`busy-nodes\`, which consumes a Nat \`k\` and a Graph and produces the nodes with **at least** \`k\` out-neighbours, in the order they're listed. Don't use recursion.\n\n{{examples}}`,
+      fns: [{ name: 'busy-nodes', contract: 'Nat Graph -> (listof Sym)' }],
+      ref: ';; List the nodes of g with at least k out-neighbours.\n;; busy-nodes: Nat Graph -> (listof Sym)\n(define (busy-nodes k g)\n  (map first\n       (filter (lambda (entry) (>= (length (second entry)) k)) g)))',
+      tests: [t(`(busy-nodes ${k} empty)`, 'empty graph'), t(`(busy-nodes ${k} ${src})`, 'some of them', true), t(`(busy-nodes 0 ${src})`, 'all of them'), t(`(busy-nodes 9 ${src})`, 'none of them'), t(`(busy-nodes ${g.out[busy].length} ${src})`, 'exactly k'), t(`(busy-nodes 2 ${cyc})`, 'a graph with cycles', true)] };
+  }
+  return { title: 'List the edges', isl: true, rules: 'any', shrink: 'off',
+    text: GRAPH_DATA + 'Write `edges`, which consumes a Graph and produces a list of its edges. Each edge is a two-element list: the node it leaves and the node it enters. Keep the order: first all the edges out of the first node, and so on.\n\n{{examples}}',
+    fns: [{ name: 'edges', contract: 'Graph -> (listof (list Sym Sym))' }],
+    ref: ';; List the edges of g as (list from to).\n;; edges: Graph -> (listof (list Sym Sym))\n(define (edges g)\n  (foldr (lambda (entry others)\n           (append (map (lambda (to) (list (first entry) to)) (second entry))\n                   others))\n         empty\n         g))',
+    tests: [t('(edges empty)', 'empty graph'), t("(edges '((A (B C)) (B ()) (C (B))))", 'three edges', true), t(`(edges ${src})`, 'a DAG', true), t("(edges '((A ()) (B ())))", 'no edges'), t(`(edges ${cyc})`, 'a graph with cycles')] };
+} });
+def({ id: 'graph-value', title: 'find-path by hand', lec: [20], kind: 'value', gen(R) {
+  const g = dag(R, 7), o = g.order;
+  return { title: 'Search a graph by hand', isl: true, text: 'This is `find-path` from lecture. Draw the graph, then give the **final value** of each expression.',
+    defs: `(define g
+  '(${g.names.map(v => `(${v} (${g.out[v].join(' ')}))`).join('\n    ')}))
+
+` + NEIGHBOURS.replace(/^;;.*\n/gm, '') + `
+
+(define (find-path orig dest g)
+  (cond [(symbol=? orig dest) (list dest)]
+        [else (local [(define path (find-path/list (neighbours orig g) dest g))]
+                (cond [(empty? path) empty]
+                      [else (cons orig path)]))]))
+
+(define (find-path/list nbrs dest g)
+  (cond [(empty? nbrs) empty]
+        [else (local [(define path (find-path (first nbrs) dest g))]
+                (cond [(empty? path) (find-path/list (rest nbrs) dest g)]
+                      [else path]))]))`,
+    parts: [{ expr: `(neighbours '${o[0]} g)` }, { expr: `(find-path '${o[0]} '${o[6]} g)` }, { expr: `(find-path '${o[1]} '${o[4]} g)` }, { expr: `(find-path '${o[5]} '${o[0]} g)` }],
+    notes: 'Try the neighbours in the order they\'re listed, and follow each one as deep as it goes before backing up. `empty` means there\'s no path.' };
+} });
+
 CS.GENERATORS = T;
 CS.genProblem = function (tid, seed) {
   const tp = T.find(x => x.id === tid);
@@ -4280,7 +5417,7 @@ function examplesHTML(p) {
 }
 
 /* ---------------- syntax colouring ---------------- */
-const KW = new Set(['define', 'cond', 'else', 'check-expect', 'check-within', 'and', 'or', 'if']);
+const KW = new Set(['define', 'cond', 'else', 'check-expect', 'check-within', 'and', 'or', 'if', 'local', 'lambda']);
 const LIT = new Set(['true', 'false', 'empty', '#true', '#false']);
 const TOK = /(;[^\n]*)|("(?:[^"\\]|\\.)*"?)|(#\\(?:space|newline|tab|[^\s()\[\]]))|(#i[-+]?[0-9.\/]+(?:e[-+]?\d+)?)|('[^\s()\[\]"]+)|([^\s()\[\]";]+)/g;
 function tokenClasses(src) {
@@ -4500,7 +5637,8 @@ function genProb(g) {
   return genCache.get(key);
 }
 const KIND_LABEL = { write: 'Write code', value: 'Evaluate', step: 'Stepping', contract: 'Contract', tests: 'Write tests', choice: 'Multiple choice' };
-const RULES_LABEL = { v1: 'Rules for Recursion v1', v2: 'Rules for Recursion v2 (L06)', final: 'Final Rules for Recursion (L09)', acc: 'Accumulative recursion allowed (L10)', none: 'No recursion' };
+const RULES_LABEL = { v1: 'Rules for Recursion v1', v2: 'Rules for Recursion v2 (L06)', final: 'Final Rules for Recursion (L09)', acc: 'Accumulative recursion allowed (L10)', any: 'Any recursion (L14)', none: 'No recursion' };
+const LANG_LABEL = p => !p.isl ? 'BSL with list abbreviations' : p.level === 16 ? 'Intermediate Student' : 'Intermediate Student with lambda';
 const statusOf = id => (S.work[id] && S.work[id].status) || 'new';
 const lecChip = l => 'L' + String(l).padStart(2, '0');
 
@@ -4534,6 +5672,9 @@ function panel(p) {
     if (p.noCond) rules.append(el('span', { text: 'no cond in the body' }));
     (p.bans || []).forEach(b => rules.append(el('span', { text: 'no ' + b })));
     if (p.mustAcc) rules.append(el('span', { text: 'must use an accumulator' }));
+    if (p.oneDefine) rules.append(el('span', { text: 'helpers inside local' }));
+    if (p.noHelpers) rules.append(el('span', { text: 'no named helpers, no local' }));
+    if (p.isl) (p.mustCall || []).forEach(b => rules.append(el('span', { text: 'must use ' + b })));
     rules.append(el('span', { text: (p.tests || []).length + ' hidden tests' }));
     desc.append(rules);
   }
@@ -4559,7 +5700,7 @@ function cssId(id) { return id.replace(/[^a-zA-Z0-9_-]/g, '-'); }
 function starterFor(p) {
   if (p.kind === 'tests') return ';; Tests for ' + p.fname + '\n(check-expect (' + p.fname + ' ...) ...)\n';
   const I = CS.refProgram(p);
-  return p.fns.map(f => { const g = I.an.globals.get(f.name); return '(define (' + f.name + ' ' + g.params.join(' ') + ')\n  ...)'; }).join('\n\n') + '\n';
+  return (p.prelude ? p.prelude + '\n\n' : '') + p.fns.map(f => { const g = I.an.globals.get(f.name); return '(define (' + f.name + ' ' + g.params.join(' ') + ')\n  ...)'; }).join('\n\n') + '\n';
 }
 function buildCodeWork(P) {
   const p = P.p, w = W(p.id);
@@ -4568,7 +5709,7 @@ function buildCodeWork(P) {
   P.submitBtn = sub;
   const re = el('button', { class: 'btn', text: 'Reindent', title: 'Indent everything the way DrRacket does (Ctrl/Cmd+I)' });
   const reset = el('button', { class: 'btn', text: 'Reset' });
-  bar.append(sub, re, reset, el('span', { class: 'sp' }), el('span', { class: 'kbd', text: p.kind === 'tests' ? 'tests only' : 'BSL with list abbreviations' }));
+  bar.append(sub, re, reset, el('span', { class: 'sp' }), el('span', { class: 'kbd', text: p.kind === 'tests' ? 'tests only' : LANG_LABEL(p) }));
   const host = el('div');
   P.work.append(host, bar);
   P.res = el('div', { class: 'res', 'aria-live': 'polite' });
@@ -4658,7 +5799,7 @@ function buildChoiceWork(P) {
 function addCheck(P, note) {
   const bar = el('div', { class: 'bar' });
   P.submitBtn = el('button', { class: 'btn primary', text: submitLabel(P.p.id), onclick: () => submit(P) });
-  bar.append(P.submitBtn, el('span', { class: 'sp' }), note ? el('span', { class: 'kbd', text: note }) : null);
+  bar.append(P.submitBtn, el('span', { class: 'sp' }), note ? el('span', { class: 'kbd', text: note }) : '');
   P.work.append(bar);
   P.res = el('div', { class: 'res', 'aria-live': 'polite' });
   P.work.append(P.res);
@@ -4680,7 +5821,7 @@ function updateStatus(id) {
 function updateProgress() {
   const n = REVIEW.filter(p => statusOf(p.id) === 'solved').length;
   const g = S.generated.filter(x => statusOf(genId(x)) === 'solved').length;
-  $('#prog').textContent = n + ' / 50 review solved' + (S.generated.length ? ' · ' + g + ' / ' + S.generated.length + ' generated' : '');
+  $('#prog').textContent = n + ' / ' + REVIEW.length + ' review solved' + (S.generated.length ? ' · ' + g + ' / ' + S.generated.length + ' generated' : '');
 }
 function busy(P, on) { P.el.querySelectorAll('.bar .btn').forEach(b => b.disabled = on); }
 function later(fn) { setTimeout(fn, 20); }
@@ -4852,7 +5993,7 @@ function showSolution(P, box) {
   box.append(el('h4', { text: 'Model solution' }));
   try {
     if (p.kind === 'write') box.append(el('pre', { class: 'code', html: hl(p.ref) }));
-    if (p.kind === 'value') { const t = el('table', { class: 'tests' }); p.parts.forEach((pt, i) => { const { v } = CS.grade.partExpected(p.defs, pt.expr); t.append(el('tr', null, el('td', { text: String.fromCharCode(97 + i) + ')' }), el('td', { class: 'mono', text: v instanceof Error ? 'ERROR (' + v.message + ')' : CS.show(v) }))); }); box.append(t); }
+    if (p.kind === 'value') { const t = el('table', { class: 'tests' }); p.parts.forEach((pt, i) => { const { v } = CS.grade.partExpected(p.defs, pt.expr, p.isl); t.append(el('tr', null, el('td', { text: String.fromCharCode(97 + i) + ')' }), el('td', { class: 'mono', text: v instanceof Error ? 'ERROR (' + v.message + ')' : CS.show(v) }))); }); box.append(t); }
     if (p.kind === 'step') p.parts.forEach(pt => { const tr = CS.grade.stepTrace(p, pt); box.append(el('pre', { class: 'code', html: tr.map((s, k) => esc((k ? '⇒ ' : '  ') + (s.error ? 'ERROR: ' + s.error : s.text))).join('\n') })); });
     if (p.kind === 'contract') box.append(el('pre', { class: 'code', html: hl(';; ' + p.fname + ': ' + p.accept[0]) }));
     if (p.kind === 'choice') p.parts.forEach((pt, i) => box.append(el('p', null, el('b', { text: String.fromCharCode(97 + i) + ') ' + pt.options[pt.answer] + '. ' }), rich(pt.why))));
