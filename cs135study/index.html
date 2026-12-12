@@ -103,15 +103,19 @@ section.lec{padding-top:44px}
 .know li::marker{color:var(--accent)}
 
 article.item{border-top:1px solid var(--rule);padding-block:24px 6px}
-.item-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
-.item-head input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin-top:5px;border:2px solid var(--ink-2);border-radius:5px;cursor:pointer;display:grid;place-content:center;background:var(--panel)}
-.item-head input:checked{background:var(--tip);border-color:var(--tip)}
-.item-head input:checked::after{content:"";width:9px;height:5px;border:2.5px solid var(--panel);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-.item-head label{cursor:pointer}
+.item-head{margin-bottom:8px}
 .item-head h3{font:600 20px/1.3 var(--f-display);margin:0;text-wrap:balance}
 .item-head .k{display:block;font:600 11px/1 var(--f-mono);letter-spacing:.08em;color:var(--ink-2);margin-bottom:6px}
-article.item.done .item-head h3{color:var(--ink-2)}
 .item p,.item li{max-width:68ch}
+
+/* one box at the end of each section */
+.sec-done{display:flex;gap:12px;align-items:center;margin-top:26px;padding:14px 16px;border:1px solid var(--rule);border-radius:10px;background:var(--panel);font-weight:600;cursor:pointer}
+.sec-done:hover{border-color:var(--ink-2)}
+.sec-done input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;border:2px solid var(--ink-2);border-radius:5px;cursor:pointer;display:grid;place-content:center;background:var(--panel)}
+.sec-done input:checked,.toc .cnt.done{background:var(--tip);border-color:var(--tip)}
+.sec-done input:checked::after{content:"";width:9px;height:5px;border:2.5px solid var(--panel);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.toc .cnt.done{flex:none;align-self:center;width:14px;height:14px;border-radius:4px;display:grid;place-content:center}
+.toc .cnt.done::after{content:"";width:6px;height:3px;border:2px solid var(--panel);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
 .item h4{font:600 15px/1.3 var(--f-body);margin:20px 0 6px}
 .item ul,.item ol{padding-left:22px}
 .item li{margin-bottom:4px}
@@ -221,7 +225,8 @@ details[open] summary{margin-bottom:6px}
   summary{background:none;padding:0;font-size:0;break-after:avoid}
   details summary::before,details[open] summary::before{content:none}
   summary::after{content:"Solution";font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--tip)}
-  .item-head input{border-color:#8a90a8}
+  .sec-done{break-inside:avoid;break-before:avoid;margin-top:8px;padding:0;border:0;font-size:13px}
+  .sec-done input{border-color:#8a90a8}
 }
 </style>
 <style>
@@ -264,11 +269,11 @@ details[open] summary{margin-bottom:6px}
     <li><a href="practice.html" class="lablink"><span class="n">&#9654;</span>Practice lab<span class="cnt">&#8599;</span></a></li>
     <li><a href="exam.html" class="lablink"><span class="n">&#9654;</span>Practice final<span class="cnt">&#8599;</span></a></li>
     <li><a href="#recipe"><span class="n">;;</span>Design recipe &amp; style<span class="cnt" data-cnt="recipe"></span></a></li>
-    <li><a href="#patterns"><span class="n">&#955;</span>Pattern library</a></li>
-    <li><a href="#stepping"><span class="n">&#8658;</span>Stepping rules</a></li>
-    <li><a href="#traps"><span class="n">!</span>Traps &amp; mistakes</a></li>
-    <li><a href="#practice"><span class="n">?</span>Practice problems</a></li>
-    <li><a href="#allowed"><span class="n">&#10003;</span>Allowed constructs</a></li>
+    <li><a href="#patterns"><span class="n">&#955;</span>Pattern library<span class="cnt" data-cnt="patterns"></span></a></li>
+    <li><a href="#stepping"><span class="n">&#8658;</span>Stepping rules<span class="cnt" data-cnt="stepping"></span></a></li>
+    <li><a href="#traps"><span class="n">!</span>Traps &amp; mistakes<span class="cnt" data-cnt="traps"></span></a></li>
+    <li><a href="#practice"><span class="n">?</span>Practice problems<span class="cnt" data-cnt="practice"></span></a></li>
+    <li><a href="#allowed"><span class="n">&#10003;</span>Allowed constructs<span class="cnt" data-cnt="allowed"></span></a></li>
   </ol>
 </nav>
 
@@ -276,10 +281,10 @@ details[open] summary{margin-bottom:6px}
 <header class="mast">
   <p class="eyebrow">;; CS 135 · Fall 2026 · Lectures L01–L23</p>
   <h1><span class="paren">(</span>final study-guide<span class="paren">)</span></h1>
-  <p class="lede">Every "You should know" point from the end of each lecture, explained in full: the steps for things you have to do, the reasoning for things you have to understand, plus the recurring problem shapes, shortcuts and traps. Tick a topic once you can do it without notes.</p>
+  <p class="lede">Every "You should know" point from the end of each lecture, explained in full: the steps for things you have to do, the reasoning for things you have to understand, plus the recurring problem shapes, shortcuts and traps. Tick the box at the end of a section once you can do it without notes.</p>
   <div class="tools">
     <label class="search" for="q"><span>(filter</span><input id="q" type="search" placeholder="accumulator, foldr, local, backtracking…" autocomplete="off"><span>)</span></label>
-    <div class="progress"><div class="bar"><i id="barfill"></i></div><span id="progtext">0 / 0 topics</span></div>
+    <div class="progress"><div class="bar"><i id="barfill"></i></div><span id="progtext">0 / 29 sections</span></div>
     <a class="pdf-link" href="cs135-study-guide.pdf" download>Download PDF</a>
   </div>
   <a class="labcta" href="exam.html"><span class="labcta-k">;; new</span><span class="labcta-t">Practice final: the Fall 2026 self-check exam, timed and marked, with the topics to study next</span><span class="labcta-a">&#8594;</span></a>
@@ -306,8 +311,8 @@ details[open] summary{margin-bottom:6px}
   <li><code>&lt; &gt; = &lt;= &gt;=</code> and Bool expressions with <code>true false and or not</code></li>
 </ul></div>
 
-<article class="item" data-id="l01-1">
-  <div class="item-head"><input type="checkbox" id="c-l01-1"><h3><label for="c-l01-1"><span class="k">L01 · 1</span>Exact numbers: Nat, Int, Rat and subtypes</label></h3></div>
+<article class="item" id="c-l01-1" data-id="l01-1">
+  <div class="item-head"><h3><span class="k">L01 · 1</span>Exact numbers: Nat, Int, Rat and subtypes</h3></div>
   <ul>
     <li><b>Nat</b> (natural numbers): 0, 1, 2, 3, … <b>0 is a Nat</b> in this course. Defined recursively: 0 is a Nat; if n is a Nat then n + 1 is a Nat. (That definition is exactly why the recursion template in L04 works.)</li>
     <li><b>Int</b>: …, −2, −1, 0, 1, 2, …</li>
@@ -320,8 +325,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Dividing Nats does not give a Nat. <code>(/ 7 2)</code> is <code>7/2</code>. So the contract for an average is <code>-&gt; Num</code> (or Rat), never <code>-&gt; Nat</code>. Classic quiz question: "Is −3 a Nat? Is 4 a Rat? Is 3/2 an Int?" (No, yes, no.)</p></div>
 </article>
 
-<article class="item" data-id="l01-2">
-  <div class="item-head"><input type="checkbox" id="c-l01-2"><h3><label for="c-l01-2"><span class="k">L01 · 2</span>Writing maths in prefix notation</label></h3></div>
+<article class="item" id="c-l01-2" data-id="l01-2">
+  <div class="item-head"><h3><span class="k">L01 · 2</span>Writing maths in prefix notation</h3></div>
   <p>Racket puts the operator first and wraps every application in parentheses: infix <code>(6 / 2) · (1 + 2)</code> becomes <code>(* (/ 6 2) (+ 1 2))</code>. Prefix needs no order-of-operations rules because the parentheses say everything.</p>
   <div class="note steps"><span class="lbl">Steps: infix to prefix</span><ol>
     <li>Fully bracket the infix expression using BEDMAS so each pair of brackets holds exactly one operator. Implicit multiplication like <code>2(1+2)</code> becomes an explicit ·.</li>
@@ -343,8 +348,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>An open parenthesis always means "apply the thing after me". <code>(5)</code> and <code>((+ 1 2))</code> are errors: "expected a function after the open parenthesis". Never add brackets "for safety" the way you might in maths.</p></div>
 </article>
 
-<article class="item" data-id="l01-3">
-  <div class="item-head"><input type="checkbox" id="c-l01-3"><h3><label for="c-l01-3"><span class="k">L01 · 3</span>Substitution steps</label></h3></div>
+<article class="item" id="c-l01-3" data-id="l01-3">
+  <div class="item-head"><h3><span class="k">L01 · 3</span>Substitution steps</h3></div>
   <p>Evaluation is rewriting. Each step (written ⇒) replaces <b>one</b> subexpression with its value, and the result is always a valid, simpler program. You stop when you reach a value.</p>
   <div class="note steps"><span class="lbl">Steps: one substitution step</span><ol>
     <li>Scan from the left for the first subexpression that has <b>no parentheses inside it</b>, so every argument is already a value.</li>
@@ -361,8 +366,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>Values never step: numbers, <code>true</code>/<code>false</code>, symbols, characters, strings, <code>empty</code>, and lists made only of values like <code>(cons 1 empty)</code> or <code>(list 1 2)</code>.</p></div>
 </article>
 
-<article class="item" data-id="l01-4">
-  <div class="item-head"><input type="checkbox" id="c-l01-4"><h3><label for="c-l01-4"><span class="k">L01 · 4</span>Defining constants with <code>define</code></label></h3></div>
+<article class="item" id="c-l01-4" data-id="l01-4">
+  <div class="item-head"><h3><span class="k">L01 · 4</span>Defining constants with <code>define</code></h3></div>
   <pre class="code" data-run>(define hours-in-day 24)
 (define minutes-in-day (* hours-in-day 60))   ; evaluated once: 1440</pre>
   <ul>
@@ -374,8 +379,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l01-5">
-  <div class="item-head"><input type="checkbox" id="c-l01-5"><h3><label for="c-l01-5"><span class="k">L01 · 5</span>Arithmetic operators, <code>quotient</code>, <code>remainder</code>, <code>sqr</code>, <code>expt</code>, <code>max</code>, <code>min</code></label></h3></div>
+<article class="item" id="c-l01-5" data-id="l01-5">
+  <div class="item-head"><h3><span class="k">L01 · 5</span>Arithmetic operators, <code>quotient</code>, <code>remainder</code>, <code>sqr</code>, <code>expt</code>, <code>max</code>, <code>min</code></h3></div>
   <div class="tbl"><table>
     <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
     <tr><td><code>quotient</code></td><td>Integer division, drops the fractional part (toward zero). Ints only.</td><td><code>(quotient 43 7)</code> ⇒ 6, <code>(quotient -7 2)</code> ⇒ -3</td></tr>
@@ -394,8 +399,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>You may <i>compute</i> with <code>(quotient n 10)</code>, but you may not <i>recurse</i> on it. The Rules for Recursion only allow <code>(sub1 n)</code> for a Nat (see L04).</p></div>
 </article>
 
-<article class="item" data-id="l01-6">
-  <div class="item-head"><input type="checkbox" id="c-l01-6"><h3><label for="c-l01-6"><span class="k">L01 · 6</span>Comparisons and Bool expressions</label></h3></div>
+<article class="item" id="c-l01-6" data-id="l01-6">
+  <div class="item-head"><h3><span class="k">L01 · 6</span>Comparisons and Bool expressions</h3></div>
   <ul>
     <li><code>(&lt; x 5)</code> is a <b>question</b> ("is x less than 5?") that evaluates to <code>true</code> or <code>false</code>. It does not state a fact about x like it does in maths.</li>
     <li><code>&lt; &gt; = &lt;= &gt;=</code> compare <b>numbers only</b>. <code>(= 'a 'a)</code> is an error. Each type has its own equality: <code>symbol=?</code> (L03), <code>char=?</code> and <code>string=?</code> (L12).</li>
@@ -420,6 +425,7 @@ details[open] summary{margin-bottom:6px}
   <div class="note exam"><span class="lbl">On the exam</span><p>Simplify <code>(not (or (&lt; x 3) (&gt; x 9)))</code> → <code>(and (&gt;= x 3) (&lt;= x 9))</code>. Or show each substitution step of a Bool expression, stopping exactly where short-circuiting kicks in.</p></div>
   <div class="note tip"><span class="lbl">Shortcut</span><p>Comparisons accept more than two arguments: <code>(&lt;= 0 x 10)</code> means 0 ≤ x ≤ 10. The slides only show the two-argument form, so <code>(and (&lt;= 0 x) (&lt;= x 10))</code> is the safe way to write it on an exam.</p></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l01"><span>Finished L01: Values and expressions</span></label>
 </section>
 
 <!-- ===================== L02 ===================== -->
@@ -438,8 +444,8 @@ details[open] summary{margin-bottom:6px}
   <li>How to format an assignment submission</li>
 </ul></div>
 
-<article class="item" data-id="l02-1">
-  <div class="item-head"><input type="checkbox" id="c-l02-1"><h3><label for="c-l02-1"><span class="k">L02 · 1</span>Defining functions</label></h3></div>
+<article class="item" id="c-l02-1" data-id="l02-1">
+  <div class="item-head"><h3><span class="k">L02 · 1</span>Defining functions</h3></div>
   <pre class="code" data-run>;; f(x) = x² + 3x + 4
 (define (f x) (+ (* x x) (* 3 x) 4))
 ;; g(x, y) = x² + 6xy + y² + 9x − 3y − 100
@@ -456,8 +462,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Calling with the wrong number of arguments is an error. A function name without parentheses around it is not a call; in our language, using a function name on its own is an error.</p></div>
 </article>
 
-<article class="item" data-id="l02-2">
-  <div class="item-head"><input type="checkbox" id="c-l02-2"><h3><label for="c-l02-2"><span class="k">L02 · 2</span>Applying user-defined functions</label></h3></div>
+<article class="item" id="c-l02-2" data-id="l02-2">
+  <div class="item-head"><h3><span class="k">L02 · 2</span>Applying user-defined functions</h3></div>
   <div class="note steps"><span class="lbl">Steps</span><ol>
     <li>Evaluate the arguments, left to right, until <b>every</b> argument is a value. Don't touch the function yet.</li>
     <li>In one step, replace the whole application with the function's body, substituting each argument value for <b>every</b> occurrence of its parameter.</li>
@@ -471,8 +477,8 @@ details[open] summary{margin-bottom:6px}
   <p>When several applications are ready, pick the <b>leftmost</b>, and only apply a user-defined function once all its arguments are simple values.</p>
 </article>
 
-<article class="item" data-id="l02-3">
-  <div class="item-head"><input type="checkbox" id="c-l02-3"><h3><label for="c-l02-3"><span class="k">L02 · 3</span>Predicates and the <code>?</code> convention</label></h3></div>
+<article class="item" id="c-l02-3" data-id="l02-3">
+  <div class="item-head"><h3><span class="k">L02 · 3</span>Predicates and the <code>?</code> convention</h3></div>
   <p>A <b>predicate</b> is a function that produces a Bool. By convention its name ends in <code>?</code>. Predicates are often built from other predicates.</p>
   <pre class="code" data-run>(define (cold? t) (&lt; t 8))
 (define (cool? t) (and (&lt; t 16) (not (cold? t))))
@@ -490,8 +496,8 @@ details[open] summary{margin-bottom:6px}
   <p>Built-in predicates by the midterm: <code>zero? number? boolean? inexact? symbol? empty? cons? list? even? odd? char? string?</code>.</p>
 </article>
 
-<article class="item" data-id="l02-4">
-  <div class="item-head"><input type="checkbox" id="c-l02-4"><h3><label for="c-l02-4"><span class="k">L02 · 4</span>The formal substitution rules</label></h3></div>
+<article class="item" id="c-l02-4" data-id="l02-4">
+  <div class="item-head"><h3><span class="k">L02 · 4</span>The formal substitution rules</h3></div>
   <p>These rules are the <b>semantics</b> (meaning) of a program. <b>Syntax</b> is only its form: <code>(+ 5 2</code> is a syntax error; <code>(+ 5 2) ⇒ 7</code> is semantics.</p>
   <div class="tbl"><table>
     <tr><th>Rule</th><th>Pattern</th><th>Condition</th></tr>
@@ -522,8 +528,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note exam"><span class="lbl">On the exam</span><p>"Show the substitution steps" or "write the next step". Label each step with its rule if asked. The common slips: doing two rewrites in one step, applying a function before its arguments are values, or forgetting that replacing a constant's name is a step.</p></div>
 </article>
 
-<article class="item" data-id="l02-5">
-  <div class="item-head"><input type="checkbox" id="c-l02-5"><h3><label for="c-l02-5"><span class="k">L02 · 5</span>Inexact numbers, Num, and the math library</label></h3></div>
+<article class="item" id="c-l02-5" data-id="l02-5">
+  <div class="item-head"><h3><span class="k">L02 · 5</span>Inexact numbers, Num, and the math library</h3></div>
   <ul>
     <li>Irrational numbers can't be stored exactly, so Racket uses hardware <b>floating point</b>, shown with a <code>#i</code> prefix: <code>(sqrt 2)</code> ⇒ <code>#i1.4142135623730951</code>. About 16 significant digits; range roughly ±10<sup>308</sup>.</li>
     <li><b>Num</b> means any number: Nat, Int, Rat or inexact. Nat ⊆ Int ⊆ Rat ⊆ Num.</li>
@@ -544,8 +550,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap: never test inexact numbers for equality</span><p><code>(sin pi)</code> ⇒ <code>#i1.2246467991473532e-16</code>, so <code>(= (sin pi) 0)</code> is <code>false</code>. Compare with a tolerance instead: <code>(&lt; (abs (- x y)) 0.0001)</code>. In tests, <code>check-expect</code> with an inexact result is an <b>error</b> ("cannot be an inexact number"); use <code>check-within</code>.</p></div>
 </article>
 
-<article class="item" data-id="l02-6">
-  <div class="item-head"><input type="checkbox" id="c-l02-6"><h3><label for="c-l02-6"><span class="k">L02 · 6</span>Comments and submission format</label></h3></div>
+<article class="item" id="c-l02-6" data-id="l02-6">
+  <div class="item-head"><h3><span class="k">L02 · 6</span>Comments and submission format</h3></div>
   <ul>
     <li><code>;</code> starts a comment to the end of the line. Convention: <code>;;</code> for a whole-line comment, <code>;</code> after code on the same line.</li>
     <li>File header comment: name, student ID, term, assignment and problem number. Label each part (<code>;; Question 4. Part a.</code>) in assignment order.</li>
@@ -554,6 +560,7 @@ details[open] summary{margin-bottom:6px}
     <li>To comment out a block: Racket → Comment Out with Semicolons, or <code>#| … |#</code>. <b>Never</b> "Comment Out with a Box": it can't be marked.</li>
   </ul>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l02"><span>Finished L02: Functions</span></label>
 </section>
 
 <!-- ===================== L03 ===================== -->
@@ -572,8 +579,8 @@ details[open] summary{margin-bottom:6px}
   <li>What an assignment submission must include</li>
 </ul></div>
 
-<article class="item" data-id="l03-1">
-  <div class="item-head"><input type="checkbox" id="c-l03-1"><h3><label for="c-l03-1"><span class="k">L03 · 1</span>Question/answer pairs with <code>cond</code> and <code>else</code></label></h3></div>
+<article class="item" id="c-l03-1" data-id="l03-1">
+  <div class="item-head"><h3><span class="k">L03 · 1</span>Question/answer pairs with <code>cond</code> and <code>else</code></h3></div>
   <pre class="code" data-run>;; Choose outerwear for a temperature in degrees C.
 ;; what-to-wear: Num -&gt; (anyof 'jacket 'sweater 'shirt)
 (define (what-to-wear t)
@@ -603,8 +610,8 @@ details[open] summary{margin-bottom:6px}
     </table></div></div>
 </article>
 
-<article class="item" data-id="l03-2">
-  <div class="item-head"><input type="checkbox" id="c-l03-2"><h3><label for="c-l03-2"><span class="k">L03 · 2</span>Substitution rules for <code>cond</code>, and stepping one</label></h3></div>
+<article class="item" id="c-l03-2" data-id="l03-2">
+  <div class="item-head"><h3><span class="k">L03 · 2</span>Substitution rules for <code>cond</code>, and stepping one</h3></div>
   <pre class="code trace">(cond [false e] …)  ⇒  (cond …)     ; drop a false pair
 (cond [true e] …)   ⇒  e            ; take the answer, discard the rest
 (cond [else e])     ⇒  e</pre>
@@ -624,8 +631,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Dropping a false pair is its own step, and so is the final <code>(cond [else e]) ⇒ e</code>. Answers stay unevaluated (with the parameter values substituted in) until their pair is chosen.</p></div>
 </article>
 
-<article class="item" data-id="l03-3">
-  <div class="item-head"><input type="checkbox" id="c-l03-3"><h3><label for="c-l03-3"><span class="k">L03 · 3</span>Symbols: Sym, <code>symbol?</code>, <code>symbol=?</code></label></h3></div>
+<article class="item" id="c-l03-3" data-id="l03-3">
+  <div class="item-head"><h3><span class="k">L03 · 3</span>Symbols: Sym, <code>symbol?</code>, <code>symbol=?</code></h3></div>
   <ul>
     <li>A symbol is a value written with a leading quote: <code>'jacket</code>, <code>'CS135</code>. It means something to <i>you</i>, not to Racket. Symbols are self-documenting labels, so you don't need constants like <code>(define jacket 0)</code>.</li>
     <li>No arithmetic on symbols; the only thing you do is compare them.</li>
@@ -644,8 +651,8 @@ details[open] summary{margin-bottom:6px}
   <p>Short-circuiting makes this safe: <code>symbol=?</code> only runs once both are known to be symbols.</p></div>
 </article>
 
-<article class="item" data-id="l03-4">
-  <div class="item-head"><input type="checkbox" id="c-l03-4"><h3><label for="c-l03-4"><span class="k">L03 · 4</span>Testing with <code>check-expect</code> and <code>check-within</code></label></h3></div>
+<article class="item" id="c-l03-4" data-id="l03-4">
+  <div class="item-head"><h3><span class="k">L03 · 4</span>Testing with <code>check-expect</code> and <code>check-within</code></h3></div>
   <ul>
     <li><code>(check-expect actual-expr expected-value)</code>: passes when they are equal. Use it for exact numbers, Bools, symbols, lists, strings.</li>
     <li><code>(check-within actual-expr expected-value delta)</code>: passes when they differ by at most <code>delta</code>. Use it whenever the result is inexact: <code>(check-within (sqrt 2) 1.414 0.001)</code>.</li>
@@ -654,8 +661,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l03-5">
-  <div class="item-head"><input type="checkbox" id="c-l03-5"><h3><label for="c-l03-5"><span class="k">L03 · 5</span>Boundary cases and full coverage</label></h3></div>
+<article class="item" id="c-l03-5" data-id="l03-5">
+  <div class="item-head"><h3><span class="k">L03 · 5</span>Boundary cases and full coverage</h3></div>
   <div class="note steps"><span class="lbl">Steps: tests from a cond</span><ol>
     <li>For each question except <code>else</code>: at least one test where it is true <b>and</b> one where it is false (and the earlier ones are false).</li>
     <li>For each threshold, test <b>at</b> the threshold and just on either side. Thresholds 8 and 16 → test 7, 8, 15, 16.</li>
@@ -670,8 +677,8 @@ details[open] summary{margin-bottom:6px}
   </ul></div>
 </article>
 
-<article class="item" data-id="l03-6">
-  <div class="item-head"><input type="checkbox" id="c-l03-6"><h3><label for="c-l03-6"><span class="k">L03 · 6</span>Contracts</label></h3></div>
+<article class="item" id="c-l03-6" data-id="l03-6">
+  <div class="item-head"><h3><span class="k">L03 · 6</span>Contracts</h3></div>
   <p>A contract is a comment saying what types a function consumes and produces: <code>;; name: In1 In2 -&gt; Out</code>.</p>
   <ul>
     <li>Types by the midterm: <code>Nat Int Rat Num Bool Sym Char Str Any</code>, <code>(listof X)</code>, <code>(anyof …)</code>, and names from your data definitions (<code>Point</code>, <code>Card</code>, <code>AL</code>).</li>
@@ -685,8 +692,8 @@ details[open] summary{margin-bottom:6px}
 ;; Requires: lst is sorted in ascending order</pre>
 </article>
 
-<article class="item" data-id="l03-7">
-  <div class="item-head"><input type="checkbox" id="c-l03-7"><h3><label for="c-l03-7"><span class="k">L03 · 7</span>What a submission must include</label></h3></div>
+<article class="item" id="c-l03-7" data-id="l03-7">
+  <div class="item-head"><h3><span class="k">L03 · 7</span>What a submission must include</h3></div>
   <ol>
     <li><b>Purpose</b>: what the function produces, in terms of its parameter names.</li>
     <li><b>Contract</b> (plus Requires if needed).</li>
@@ -696,6 +703,7 @@ details[open] summary{margin-bottom:6px}
   <p>Default grading: purpose 5%, contract 5%, coverage 10%, correctness 80% (share of hidden tests passed). From L08: helper functions you invent don't lose marks for a missing purpose or contract, but still need test coverage.</p>
   <p>Exact formats for every piece, with a full example file: <a href="#recipe">Design recipe &amp; style</a>.</p>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l03"><span>Finished L03: Conditional expressions</span></label>
 </section>
 
 <!-- ===================== L04 ===================== -->
@@ -713,8 +721,8 @@ details[open] summary{margin-bottom:6px}
   <li>Measuring efficiency with the stepper</li>
 </ul></div>
 
-<article class="item" data-id="l04-1">
-  <div class="item-head"><input type="checkbox" id="c-l04-1"><h3><label for="c-l04-1"><span class="k">L04 · 1</span>The design recipe</label></h3></div>
+<article class="item" id="c-l04-1" data-id="l04-1">
+  <div class="item-head"><h3><span class="k">L04 · 1</span>The design recipe</h3></div>
   <div class="note steps"><span class="lbl">Steps</span><ol>
     <li><b>Purpose</b>: understand the problem and write it down.</li>
     <li><b>Contract and header</b>: types, then <code>(define (name params) …)</code>.</li>
@@ -736,8 +744,8 @@ details[open] summary{margin-bottom:6px}
   <p>How to write each step, and the test rules: <a href="#recipe">Design recipe &amp; style</a>.</p>
 </article>
 
-<article class="item" data-id="l04-2">
-  <div class="item-head"><input type="checkbox" id="c-l04-2"><h3><label for="c-l04-2"><span class="k">L04 · 2</span>Writing recursive functions on a Nat</label></h3></div>
+<article class="item" id="c-l04-2" data-id="l04-2">
+  <div class="item-head"><h3><span class="k">L04 · 2</span>Writing recursive functions on a Nat</h3></div>
   <pre class="code">(define (nat-template n)
   (cond [(zero? n) …]                          ; base case
         [… …]                                  ; optional extra cases
@@ -772,16 +780,16 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut: picking the base value</span><p>It is the answer for 0, which is usually the identity of the combining operation: 0 for <code>+</code>, 1 for <code>*</code>, <code>empty</code> when building a list with <code>cons</code>, <code>true</code> for "all", <code>false</code> for "any".</p></div>
 </article>
 
-<article class="item" data-id="l04-3">
-  <div class="item-head"><input type="checkbox" id="c-l04-3"><h3><label for="c-l04-3"><span class="k">L04 · 3</span><code>zero?</code> and <code>sub1</code></label></h3></div>
+<article class="item" id="c-l04-3" data-id="l04-3">
+  <div class="item-head"><h3><span class="k">L04 · 3</span><code>zero?</code> and <code>sub1</code></h3></div>
   <ul>
     <li><code>(zero? n)</code> is true only when n is 0. It is the termination test for Nat recursion.</li>
     <li><code>(sub1 n)</code> is n − 1. It is the only allowed way to make a Nat argument smaller. (<code>add1</code> arrives in L06.)</li>
   </ul>
 </article>
 
-<article class="item" data-id="l04-4">
-  <div class="item-head"><input type="checkbox" id="c-l04-4"><h3><label for="c-l04-4"><span class="k">L04 · 4</span>Rules for Recursion (v1) and why they guarantee termination</label></h3></div>
+<article class="item" id="c-l04-4" data-id="l04-4">
+  <div class="item-head"><h3><span class="k">L04 · 4</span>Rules for Recursion (v1) and why they guarantee termination</h3></div>
   <div class="note steps"><span class="lbl">Rules, version 1</span><ol>
     <li>Change <b>one</b> argument closer to termination when recurring. No other argument may change.</li>
     <li>When recurring on a natural number, use <code>(sub1 n)</code> and test termination with <code>zero?</code>.</li>
@@ -795,8 +803,8 @@ details[open] summary{margin-bottom:6px}
   </ul></div>
 </article>
 
-<article class="item" data-id="l04-5">
-  <div class="item-head"><input type="checkbox" id="c-l04-5"><h3><label for="c-l04-5"><span class="k">L04 · 5</span>Measuring efficiency with the stepper</label></h3></div>
+<article class="item" id="c-l04-5" data-id="l04-5">
+  <div class="item-head"><h3><span class="k">L04 · 5</span>Measuring efficiency with the stepper</h3></div>
   <ul>
     <li>Efficiency in CS135 = <b>number of substitution steps</b>. DrRacket's Stepper shows a counter like <code>1/64</code>: <code>(sum-to 10)</code> takes 64 steps.</li>
     <li>The counter counts every expression the stepper shows, the starting one included, so it is one more than the number of ⇒ arrows.</li>
@@ -804,8 +812,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l04-6">
-  <div class="item-head"><input type="checkbox" id="c-l04-6"><h3><label for="c-l04-6"><span class="k">L04 · extra</span>Scope (from L04.2)</label></h3></div>
+<article class="item" id="c-l04-6" data-id="l04-6">
+  <div class="item-head"><h3><span class="k">L04 · extra</span>Scope (from L04.2)</h3></div>
   <ul>
     <li>Two kinds of scope for now: <b>global</b> (top-level definitions) and <b>function</b> (parameters, visible only inside that body).</li>
     <li>The <b>smallest enclosing scope wins</b>: a parameter named <code>x</code> hides a global constant <code>x</code> inside that function.</li>
@@ -819,6 +827,7 @@ details[open] summary{margin-bottom:6px}
 ⇒ 7</pre>
   <div class="note trap"><span class="lbl">Trap</span><p>Avoid naming a parameter <code>list</code>: inside that function it hides the built-in <code>list</code> (L08). Use <code>lst</code>, <code>lon</code> (list of numbers), <code>los</code> (list of symbols).</p></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l04"><span>Finished L04: Recursion on natural numbers</span></label>
 </section>
 
 <!-- ===================== L05 ===================== -->
@@ -834,8 +843,8 @@ details[open] summary{margin-bottom:6px}
   <li>Applying the design recipe to functions that use composite data</li>
 </ul></div>
 
-<article class="item" data-id="l05-1">
-  <div class="item-head"><input type="checkbox" id="c-l05-1"><h3><label for="c-l05-1"><span class="k">L05 · 1</span>The list operations</label></h3></div>
+<article class="item" id="c-l05-1" data-id="l05-1">
+  <div class="item-head"><h3><span class="k">L05 · 1</span>The list operations</h3></div>
   <div class="tbl"><table>
     <tr><th>Operation</th><th>Consumes → produces</th><th>Notes</th></tr>
     <tr><td><code>empty</code></td><td>the empty list</td><td>A value. An empty list is still a list.</td></tr>
@@ -860,8 +869,8 @@ details[open] summary{margin-bottom:6px}
   </ul></div>
 </article>
 
-<article class="item" data-id="l05-2">
-  <div class="item-head"><input type="checkbox" id="c-l05-2"><h3><label for="c-l05-2"><span class="k">L05 · 2</span>Data definitions and helper functions</label></h3></div>
+<article class="item" id="c-l05-2" data-id="l05-2">
+  <div class="item-head"><h3><span class="k">L05 · 2</span>Data definitions and helper functions</h3></div>
   <p>A <b>data definition</b> names a composite type so contracts stay readable. Pair it with a <b>constructor</b> (<code>mk-</code>) and <b>accessors</b> (<code>get-</code>), then write every other function through those helpers instead of raw <code>first</code>/<code>rest</code>.</p>
   <pre class="code" data-run>;; A Point is a (cons Num (cons Num empty))    ; (list Num Num) after L08
 ;; mk-point: Num Num -&gt; Point
@@ -887,8 +896,8 @@ details[open] summary{margin-bottom:6px}
   </ol></div>
 </article>
 
-<article class="item" data-id="l05-3">
-  <div class="item-head"><input type="checkbox" id="c-l05-3"><h3><label for="c-l05-3"><span class="k">L05 · 3</span>Design recipe with composite data: playing cards</label></h3></div>
+<article class="item" id="c-l05-3" data-id="l05-3">
+  <div class="item-head"><h3><span class="k">L05 · 3</span>Design recipe with composite data: playing cards</h3></div>
   <pre class="code" data-run>;; A Suit is (anyof 'spade 'heart 'diamond 'club)
 ;; A Rank is (anyof 2 3 4 5 6 7 8 9 10 'jack 'queen 'king 'ace)
 ;; A Card is a (cons Suit (cons Rank empty))
@@ -912,6 +921,7 @@ details[open] summary{margin-bottom:6px}
 (check-expect (same-suit? (mk-card 'club 2) (mk-card 'heart 2)) false)</pre>
   <div class="note trap"><span class="lbl">Trap</span><p><code>(symbol=? (get-rank card) 'king)</code> crashes when the rank is a number. That is why <code>rank=?</code> exists. Suits are always symbols, so <code>symbol=?</code> is safe for them.</p></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l05"><span>Finished L05: Lists</span></label>
 </section>
 
 <!-- ===================== L06 ===================== -->
@@ -927,8 +937,8 @@ details[open] summary{margin-bottom:6px}
   <li>You can't use <code>member?</code> or <code>equal?</code></li>
 </ul></div>
 
-<article class="item" data-id="l06-1">
-  <div class="item-head"><input type="checkbox" id="c-l06-1"><h3><label for="c-l06-1"><span class="k">L06 · 1</span>The list data definition, template and the four questions</label></h3></div>
+<article class="item" id="c-l06-1" data-id="l06-1">
+  <div class="item-head"><h3><span class="k">L06 · 1</span>The list data definition, template and the four questions</h3></div>
   <pre class="code">;; A (listof X) is one of:
 ;; * empty
 ;; * (cons X (listof X))
@@ -953,8 +963,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Recursing in a <b>question</b> of a <code>cond</code> is almost always a mistake (and leads to the exponential blow-up in L08). Recursing in two different <b>answers</b> is fine, because only one answer runs.</p></div>
 </article>
 
-<article class="item" data-id="l06-2">
-  <div class="item-head"><input type="checkbox" id="c-l06-2"><h3><label for="c-l06-2"><span class="k">L06 · 2</span>Folding a list</label></h3></div>
+<article class="item" id="c-l06-2" data-id="l06-2">
+  <div class="item-head"><h3><span class="k">L06 · 2</span>Folding a list</h3></div>
   <p><b>Folding</b> (or reducing) boils a whole list down to one value: a count, a sum, a length, a Bool. You pick a base value for <code>empty</code> and a way to combine each element with the answer for the rest.</p>
   <pre class="code" data-run>;; count-symbol: Sym (listof Sym) -&gt; Nat
 (define (count-symbol target los)
@@ -997,8 +1007,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Built-in <code>length</code> is allowed from L06 on, but you can't name your own function <code>length</code> (that's why the slides call it <code>len</code>). And a product with base <code>0</code> is always 0.</p></div>
 </article>
 
-<article class="item" data-id="l06-3">
-  <div class="item-head"><input type="checkbox" id="c-l06-3"><h3><label for="c-l06-3"><span class="k">L06 · 3</span>Predicates over lists</label></h3></div>
+<article class="item" id="c-l06-3" data-id="l06-3">
+  <div class="item-head"><h3><span class="k">L06 · 3</span>Predicates over lists</h3></div>
   <p>Two mirror-image shapes. Learn which base value goes with which.</p>
   <div class="cols">
   <div><h4>"Is it true for ALL?"</h4>
@@ -1023,8 +1033,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>"All" on an empty list is <code>true</code> (nothing breaks the rule). "Any/contains" on an empty list is <code>false</code> (nothing to find). Both short-circuit as soon as the answer is known.</p></div>
 </article>
 
-<article class="item" data-id="l06-4">
-  <div class="item-head"><input type="checkbox" id="c-l06-4"><h3><label for="c-l06-4"><span class="k">L06 · 4</span>No <code>member?</code>, no <code>equal?</code>: write your own</label></h3></div>
+<article class="item" id="c-l06-4" data-id="l06-4">
+  <div class="item-head"><h3><span class="k">L06 · 4</span>No <code>member?</code>, no <code>equal?</code>: write your own</h3></div>
   <p><code>equal?</code> compares anything with anything, deeply. The course bans it (and every built-in that uses it, like <code>member?</code>) so you always know the types you're comparing. If the docs say a function uses <code>equal?</code>, you can't use it.</p>
   <pre class="code" data-run>;; contains?: (anyof Sym Num) (listof (anyof Sym Num)) -&gt; Bool
 (define (same-item? a b)
@@ -1044,6 +1054,7 @@ details[open] summary{margin-bottom:6px}
     <tr><td>Mixed</td><td>check the type with <code>number?</code>/<code>symbol?</code> first</td></tr>
   </table></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l06"><span>Finished L06: Recursion on a list</span></label>
 </section>
 
 <!-- ===================== L07 ===================== -->
@@ -1062,8 +1073,8 @@ details[open] summary{margin-bottom:6px}
   <li>Finding the last element of a list</li>
 </ul></div>
 
-<article class="item" data-id="l07-1">
-  <div class="item-head"><input type="checkbox" id="c-l07-1"><h3><label for="c-l07-1"><span class="k">L07 · 1</span>Filtering a list</label></h3></div>
+<article class="item" id="c-l07-1" data-id="l07-1">
+  <div class="item-head"><h3><span class="k">L07 · 1</span>Filtering a list</h3></div>
   <p>A <b>filter</b> produces the sublist of elements that pass a test, in the original order. The whole trick: <b>to delete an element, don't <code>cons</code> it</b>; just return the recursive result. To keep it, <code>cons</code> it onto the recursive result.</p>
   <pre class="code" data-run>;; Remove every occurrence of target.
 ;; eat-symbol: Sym (listof Sym) -&gt; (listof Sym)
@@ -1096,8 +1107,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Forgetting <code>(cons (first lst) …)</code> in the keep branch silently deletes everything. Consing in the drop branch deletes nothing. Base case for a list-producing function is <code>empty</code>, not <code>0</code>.</p></div>
 </article>
 
-<article class="item" data-id="l07-2">
-  <div class="item-head"><input type="checkbox" id="c-l07-2"><h3><label for="c-l07-2"><span class="k">L07 · 2</span>Mapping (transforming) a list</label></h3></div>
+<article class="item" id="c-l07-2" data-id="l07-2">
+  <div class="item-head"><h3><span class="k">L07 · 2</span>Mapping (transforming) a list</h3></div>
   <p>A <b>map</b> produces a list of the <b>same length</b>, with a transformation applied to every element. Every non-empty branch conses <i>something</i>.</p>
   <pre class="code" data-run>;; add1-list: (listof Num) -&gt; (listof Num)
 (define (add1-list lon)
@@ -1128,8 +1139,8 @@ details[open] summary{margin-bottom:6px}
   </ul></div>
 </article>
 
-<article class="item" data-id="l07-3">
-  <div class="item-head"><input type="checkbox" id="c-l07-3"><h3><label for="c-l07-3"><span class="k">L07 · 3</span>Checking an ordering property (ascending?)</label></h3></div>
+<article class="item" id="c-l07-3" data-id="l07-3">
+  <div class="item-head"><h3><span class="k">L07 · 3</span>Checking an ordering property (ascending?)</h3></div>
   <p>A property about <b>neighbours</b> needs two elements at a time, so there are two base cases: an empty list and a one-element list are both trivially ordered.</p>
   <pre class="code" data-run>;; ascending?: (listof Num) -&gt; Bool
 (define (ascending? lon)
@@ -1149,8 +1160,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>Same shape for any adjacent-pair question: "no two neighbours equal", "signs alternate", "every step goes up by exactly 1", "sum of adjacent pairs".</p></div>
 </article>
 
-<article class="item" data-id="l07-4">
-  <div class="item-head"><input type="checkbox" id="c-l07-4"><h3><label for="c-l07-4"><span class="k">L07 · 4</span>Inserting into an ordered list</label></h3></div>
+<article class="item" id="c-l07-4" data-id="l07-4">
+  <div class="item-head"><h3><span class="k">L07 · 4</span>Inserting into an ordered list</h3></div>
   <pre class="code" data-run>;; Insert n into its place in a sorted list.
 ;; insert: Num (listof Num) -&gt; (listof Num)
 ;; Requires: lon is sorted in ascending order
@@ -1171,8 +1182,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Losing <code>(first lon)</code> in case 3, returning <code>empty</code> in case 1, or recursing again after inserting (duplicating n). Test front, middle, end, empty, and a duplicate value.</p></div>
 </article>
 
-<article class="item" data-id="l07-5">
-  <div class="item-head"><input type="checkbox" id="c-l07-5"><h3><label for="c-l07-5"><span class="k">L07 · 5</span><code>second</code> and <code>third</code></label></h3></div>
+<article class="item" id="c-l07-5" data-id="l07-5">
+  <div class="item-head"><h3><span class="k">L07 · 5</span><code>second</code> and <code>third</code></h3></div>
   <ul>
     <li><code>(second lst)</code> = <code>(first (rest lst))</code>, needs length ≥ 2. <code>(third lst)</code> = <code>(first (rest (rest lst)))</code>, needs length ≥ 3. Too short is an error.</li>
     <li><code>fourth</code> through <code>eighth</code> exist but are <b>not allowed</b>. Needing them means there's a simpler approach (probably recursion).</li>
@@ -1180,8 +1191,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l07-6">
-  <div class="item-head"><input type="checkbox" id="c-l07-6"><h3><label for="c-l07-6"><span class="k">L07 · 6</span>The last element: the non-empty list template</label></h3></div>
+<article class="item" id="c-l07-6" data-id="l07-6">
+  <div class="item-head"><h3><span class="k">L07 · 6</span>The last element: the non-empty list template</h3></div>
   <pre class="code" data-run>;; last: (listof Any) -&gt; Any
 ;; Requires: lst is non-empty
 (define (last lst)
@@ -1194,6 +1205,7 @@ details[open] summary{margin-bottom:6px}
   (cond [(empty? (rest lst)) (… (first lst) …)]
         [else (… (first lst) … (nonempty-template (rest lst)) …)]))</pre>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l07"><span>Finished L07: Producing a list</span></label>
 </section>
 
 <!-- ===================== L08 ===================== -->
@@ -1211,8 +1223,8 @@ details[open] summary{margin-bottom:6px}
   <li>Recognizing and fixing exponential "blow up"</li>
 </ul></div>
 
-<article class="item" data-id="l08-1">
-  <div class="item-head"><input type="checkbox" id="c-l08-1"><h3><label for="c-l08-1"><span class="k">L08 · 1</span>List abbreviations</label></h3></div>
+<article class="item" id="c-l08-1" data-id="l08-1">
+  <div class="item-head"><h3><span class="k">L08 · 1</span>List abbreviations</h3></div>
   <ul>
     <li><code>(list v1 v2 … vn)</code> is shorthand for <code>(cons v1 (cons v2 (… (cons vn empty))))</code>. Set the language to <b>Beginning Student with List Abbreviations</b> (needed for the step counts below to match).</li>
     <li>Results now print as <code>(list …)</code>.</li>
@@ -1225,8 +1237,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p><code>(list empty)</code> is not empty: it has one element. <code>(list (list 1 2))</code> has one element, which is itself a list.</p></div>
 </article>
 
-<article class="item" data-id="l08-2">
-  <div class="item-head"><input type="checkbox" id="c-l08-2"><h3><label for="c-l08-2"><span class="k">L08 · 2</span>Measuring efficiency with the stepper</label></h3></div>
+<article class="item" id="c-l08-2" data-id="l08-2">
+  <div class="item-head"><h3><span class="k">L08 · 2</span>Measuring efficiency with the stepper</h3></div>
   <p>Run the function on lists of length 0, 1, 2, 3, … and record the step counts. Then fit a formula:</p>
   <div class="note steps"><span class="lbl">Steps: from a table of step counts to a formula</span><ol>
     <li>Take differences between consecutive counts. <b>Constant first differences d</b> → linear: f(n) = d·n + f(0).</li>
@@ -1248,8 +1260,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l08-3">
-  <div class="item-head"><input type="checkbox" id="c-l08-3"><h3><label for="c-l08-3"><span class="k">L08 · 3</span>Insertion sort</label></h3></div>
+<article class="item" id="c-l08-3" data-id="l08-3">
+  <div class="item-head"><h3><span class="k">L08 · 3</span>Insertion sort</h3></div>
   <p>Recursive idea: sort the rest of the list, then insert the first element into its place. It reuses <code>insert</code> from L07 as a helper.</p>
   <pre class="code" data-run>;; sort: (listof Num) -&gt; (listof Num)
 (define (sort lon)
@@ -1263,8 +1275,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>"Solve the rest, then fold the first element in with a helper" is a general recipe. Insertion sort, the slow <code>rev</code> below, and <code>subsets</code> in L11 all have this shape.</p></div>
 </article>
 
-<article class="item" data-id="l08-4">
-  <div class="item-head"><input type="checkbox" id="c-l08-4"><h3><label for="c-l08-4"><span class="k">L08 · 4</span>Linear vs quadratic vs exponential</label></h3></div>
+<article class="item" id="c-l08-4" data-id="l08-4">
+  <div class="item-head"><h3><span class="k">L08 · 4</span>Linear vs quadratic vs exponential</h3></div>
   <div class="tbl"><table>
     <tr><th>Class</th><th>Steps</th><th>Typical cause</th><th>Big-O</th></tr>
     <tr><td>Constant</td><td>fixed, whatever n is</td><td>no recursion; constant-time built-ins (<code>first</code>, <code>cons</code>, <code>+</code>…)</td><td>O(1)</td></tr>
@@ -1293,8 +1305,8 @@ details[open] summary{margin-bottom:6px}
   <p>Practical rule from the slides: if your code handles a list of a few hundred elements in under ten seconds, it's efficient enough. Only exponential blow-up is a real problem.</p>
 </article>
 
-<article class="item" data-id="l08-5">
-  <div class="item-head"><input type="checkbox" id="c-l08-5"><h3><label for="c-l08-5"><span class="k">L08 · 5</span>Recognizing and fixing exponential blow-up</label></h3></div>
+<article class="item" id="c-l08-5" data-id="l08-5">
+  <div class="item-head"><h3><span class="k">L08 · 5</span>Recognizing and fixing exponential blow-up</h3></div>
   <pre class="code">;; BAD: (largest-slow (rest lst)) can be evaluated twice
 (define (largest-slow lst)
   (cond [(empty? (rest lst)) (first lst)]
@@ -1319,6 +1331,7 @@ details[open] summary{margin-bottom:6px}
 ;; equivalently: (max (first lon) (largest (rest lon)))</pre>
   <div class="note trap"><span class="lbl">Trap</span><p>Two recursive calls in <b>different answers</b> of a <code>cond</code> are fine: only one answer ever runs. The problem is two calls on the same input within one evaluation.</p></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l08"><span>Finished L08: Efficiency</span></label>
 </section>
 
 <!-- ===================== L09 ===================== -->
@@ -1335,8 +1348,8 @@ details[open] summary{margin-bottom:6px}
   <li>Recursion on two lists, including the "lockstep" pattern</li>
 </ul></div>
 
-<article class="item" data-id="l09-1">
-  <div class="item-head"><input type="checkbox" id="c-l09-1"><h3><label for="c-l09-1"><span class="k">L09 · 1</span>Recursion on a Nat and a list</label></h3></div>
+<article class="item" id="c-l09-1" data-id="l09-1">
+  <div class="item-head"><h3><span class="k">L09 · 1</span>Recursion on a Nat and a list</h3></div>
   <p>Key observation for indexing: the item at position 2 of <code>(list 'a 'b 'c 'd)</code> is the item at position 1 of <code>(list 'b 'c 'd)</code>, which is the item at position 0 of <code>(list 'c 'd)</code>. So <code>sub1</code> the index and <code>rest</code> the list <b>together</b>.</p>
   <pre class="code" data-run>;; Produce the item at position n (counting from 0), or empty if there is none.
 ;; index: Nat (listof Any) -&gt; Any
@@ -1368,8 +1381,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>Returning <code>empty</code> for "no such item" makes the contract <code>(anyof X empty)</code>. The same "failure value" idea returns in dictionary lookup (L12).</p></div>
 </article>
 
-<article class="item" data-id="l09-2">
-  <div class="item-head"><input type="checkbox" id="c-l09-2"><h3><label for="c-l09-2"><span class="k">L09 · 2</span>The final Rules for Recursion</label></h3></div>
+<article class="item" id="c-l09-2" data-id="l09-2">
+  <div class="item-head"><h3><span class="k">L09 · 2</span>The final Rules for Recursion</h3></div>
   <div class="note steps"><span class="lbl">Rules for Recursion, final version</span><ol>
     <li>Change <b>at least one</b> argument closer to termination while recurring. Arguments not involved in recursion should not change.</li>
     <li>When recurring on a natural number, use <code>(sub1 n)</code> and test termination with <code>zero?</code>.</li>
@@ -1385,8 +1398,8 @@ details[open] summary{margin-bottom:6px}
   </table></div>
 </article>
 
-<article class="item" data-id="l09-3">
-  <div class="item-head"><input type="checkbox" id="c-l09-3"><h3><label for="c-l09-3"><span class="k">L09 · 3</span>Appending one list to another</label></h3></div>
+<article class="item" id="c-l09-3" data-id="l09-3">
+  <div class="item-head"><h3><span class="k">L09 · 3</span>Appending one list to another</h3></div>
   <pre class="code" data-run>;; appnd: (listof Any) (listof Any) -&gt; (listof Any)
 (define (appnd lst0 lst1)
   (cond [(empty? lst0) lst1]                                ; nothing left of lst0
@@ -1403,8 +1416,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p><code>append</code> joins <b>lists</b>. To add one element x at the end write <code>(append lst (list x))</code>, not <code>(append lst x)</code>. And <code>(cons lst1 lst2)</code> is not append.</p></div>
 </article>
 
-<article class="item" data-id="l09-4">
-  <div class="item-head"><input type="checkbox" id="c-l09-4"><h3><label for="c-l09-4"><span class="k">L09 · 4</span>Recursion on two lists: the three cases</label></h3></div>
+<article class="item" id="c-l09-4" data-id="l09-4">
+  <div class="item-head"><h3><span class="k">L09 · 4</span>Recursion on two lists: the three cases</h3></div>
   <div class="tbl"><table>
     <tr><th>Case</th><th>What shrinks each call</th><th>Example</th></tr>
     <tr><td>1 · one list only</td><td>only lst0; lst1 is passed along</td><td><code>appnd</code></td></tr>
@@ -1449,6 +1462,7 @@ details[open] summary{margin-bottom:6px}
     <li>Decide what unequal lengths mean (stop? treat missing as 0? error via Requires?) and write a test for it.</li>
   </ol></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l09"><span>Finished L09: Recursion on multiple arguments</span></label>
 </section>
 
 <!-- ===================== L10 ===================== -->
@@ -1465,8 +1479,8 @@ details[open] summary{margin-bottom:6px}
   <li>How the standard list functions work on lists in lists</li>
 </ul></div>
 
-<article class="item" data-id="l10-1">
-  <div class="item-head"><input type="checkbox" id="c-l10-1"><h3><label for="c-l10-1"><span class="k">L10 · 1</span>Accumulators and accumulative recursion</label></h3></div>
+<article class="item" id="c-l10-1" data-id="l10-1">
+  <div class="item-head"><h3><span class="k">L10 · 1</span>Accumulators and accumulative recursion</h3></div>
   <p>An <b>accumulator</b> is a parameter that keeps track of partial results or context as you go down the list. It isn't what makes the recursion stop (the list or Nat still does that), so it is allowed to change on every call. A <b>wrapper</b> function gives it its starting value and hides it from the user.</p>
   <div class="note steps"><span class="lbl">Steps: writing an accumulator function</span><ol>
     <li>Decide what you need to remember about the part of the list you've already passed: the answer so far, a running total, the current position, the previous element, the largest so far.</li>
@@ -1517,8 +1531,8 @@ details[open] summary{margin-bottom:6px}
   </ul></div>
 </article>
 
-<article class="item" data-id="l10-2">
-  <div class="item-head"><input type="checkbox" id="c-l10-2"><h3><label for="c-l10-2"><span class="k">L10 · 2</span>Reversing a list with an accumulator</label></h3></div>
+<article class="item" id="c-l10-2" data-id="l10-2">
+  <div class="item-head"><h3><span class="k">L10 · 2</span>Reversing a list with an accumulator</h3></div>
   <p>Move elements one at a time from the front of the list onto the front of the accumulator. The accumulator ends up reversed.</p>
   <pre class="code" data-run>;; rev/acc: (listof Any) (listof Any) -&gt; (listof Any)
 (define (rev/acc lst acc)
@@ -1539,8 +1553,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l10-3">
-  <div class="item-head"><input type="checkbox" id="c-l10-3"><h3><label for="c-l10-3"><span class="k">L10 · 3</span>Counting up and down with limits</label></h3></div>
+<article class="item" id="c-l10-3" data-id="l10-3">
+  <div class="item-head"><h3><span class="k">L10 · 3</span>Counting up and down with limits</h3></div>
   <p>Counting <b>down</b> is natural with <code>sub1</code>. Counting <b>up</b> while still following the Rules needs one of three tricks: arithmetic with a limit, an accumulator that counts up, or reversing.</p>
   <pre class="code" data-run>;; count-down: Nat -&gt; (listof Nat)      n, n-1, ..., 0   (n+1 items)
 (define (count-down n)
@@ -1576,8 +1590,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap: off by one</span><p>Compare base cases. <code>count-down</code> returns <code>(list 0)</code>, so it includes 0 and has n+1 items. <code>countdown</code> from L08 returns <code>empty</code>, so it stops at 1. <code>count-up n</code> stops at n−1. Always check with n = 0 and n = 1.</p></div>
 </article>
 
-<article class="item" data-id="l10-4">
-  <div class="item-head"><input type="checkbox" id="c-l10-4"><h3><label for="c-l10-4"><span class="k">L10 · 4</span>Standard list functions on lists in lists</label></h3></div>
+<article class="item" id="c-l10-4" data-id="l10-4">
+  <div class="item-head"><h3><span class="k">L10 · 4</span>Standard list functions on lists in lists</h3></div>
   <p>A list is a value, so a list can be an element of another list. <code>cons first rest empty? length append reverse</code> all work exactly as before, on the <b>outer</b> list only.</p>
   <pre class="code" data-run>(define colours
   (list (list 'glint  (list 245 196 71))
@@ -1595,6 +1609,7 @@ details[open] summary{margin-bottom:6px}
     <li>Keep track of "list of X" vs "an X" at every stage. That is where the mistakes happen.</li>
   </ol></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l10"><span>Finished L10: Accumulative recursion</span></label>
 </section>
 
 <!-- ===================== L11 ===================== -->
@@ -1608,8 +1623,8 @@ details[open] summary{margin-bottom:6px}
   <li>How the techniques from earlier lectures generalize to lists of lists</li>
 </ul></div>
 
-<article class="item" data-id="l11-1">
-  <div class="item-head"><input type="checkbox" id="c-l11-1"><h3><label for="c-l11-1"><span class="k">L11 · 1</span>A list of points: polygon perimeter</label></h3></div>
+<article class="item" id="c-l11-1" data-id="l11-1">
+  <div class="item-head"><h3><span class="k">L11 · 1</span>A list of points: polygon perimeter</h3></div>
   <pre class="code" data-run>;; d: Point Point -&gt; Num      distance between two points (Point is (list Num Num))
 (define (d p0 p1)
   (sqrt (+ (sqr (- (second p1) (second p0)))
@@ -1643,8 +1658,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut: carry the original</span><p>For wrap-around problems (closing a polygon, comparing the last element to the first), pass the original first element along as an extra parameter that never changes.</p></div>
 </article>
 
-<article class="item" data-id="l11-2">
-  <div class="item-head"><input type="checkbox" id="c-l11-2"><h3><label for="c-l11-2"><span class="k">L11 · 2</span>Tables: one function per level</label></h3></div>
+<article class="item" id="c-l11-2" data-id="l11-2">
+  <div class="item-head"><h3><span class="k">L11 · 2</span>Tables: one function per level</h3></div>
   <p>A table is a <code>(listof (listof X))</code>: a list of rows. The outer function recurses over rows and hands each row to a helper that recurses over that row's elements.</p>
   <pre class="code" data-run>;; sum-row: (listof Num) -&gt; Num
 (define (sum-row row)
@@ -1696,8 +1711,8 @@ details[open] summary{margin-bottom:6px}
   <p>Composition works because <code>index</code> produces <code>empty</code> when out of range, and <code>empty</code> is also a (list of) list, so the outer <code>index</code> just produces <code>empty</code> again.</p>
 </article>
 
-<article class="item" data-id="l11-3">
-  <div class="item-head"><input type="checkbox" id="c-l11-3"><h3><label for="c-l11-3"><span class="k">L11 · 3</span>Subsets: solve the rest, then expand with the first</label></h3></div>
+<article class="item" id="c-l11-3" data-id="l11-3">
+  <div class="item-head"><h3><span class="k">L11 · 3</span>Subsets: solve the rest, then expand with the first</h3></div>
   <pre class="code" data-run>;; A Set is a (listof Sym) with no duplicates.
 ;; For each subset produce two: one with sym, one without. Plus (list sym) alone.
 ;; expand: Sym (listof Set) -&gt; (listof Set)
@@ -1719,6 +1734,7 @@ details[open] summary{margin-bottom:6px}
     <li>Same shape as insertion sort: <code>f(lst) = helper(first, f(rest))</code>, where the helper walks the result of the recursion.</li>
   </ul>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l11"><span>Finished L11: Lists of lists</span></label>
 </section>
 
 <!-- ===================== L12 ===================== -->
@@ -1737,8 +1753,8 @@ details[open] summary{margin-bottom:6px}
   <li>Implementing a dictionary with an association list</li>
 </ul></div>
 
-<article class="item" data-id="l12-1">
-  <div class="item-head"><input type="checkbox" id="c-l12-1"><h3><label for="c-l12-1"><span class="k">L12 · 1</span>Unicode and information interchange</label></h3></div>
+<article class="item" id="c-l12-1" data-id="l12-1">
+  <div class="item-head"><h3><span class="k">L12 · 1</span>Unicode and information interchange</h3></div>
   <ul>
     <li>Computers store everything as numbers. To exchange text, everyone must agree which number means which character.</li>
     <li><b>Unicode</b> assigns a unique number, a <b>code point</b>, to almost every character in almost every written language. Written in base 16 with a <code>U+</code> prefix: U+0061 = 97 = "a".</li>
@@ -1756,8 +1772,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut: ordering</span><p>Space &lt; digits &lt; UPPERCASE &lt; lowercase. So <code>(char&lt;? #\a #\B)</code> is <code>false</code>, and <code>(string&lt;? "Zebra" "apple")</code> is <code>true</code>.</p></div>
 </article>
 
-<article class="item" data-id="l12-2">
-  <div class="item-head"><input type="checkbox" id="c-l12-2"><h3><label for="c-l12-2"><span class="k">L12 · 2</span>Characters and strings</label></h3></div>
+<article class="item" id="c-l12-2" data-id="l12-2">
+  <div class="item-head"><h3><span class="k">L12 · 2</span>Characters and strings</h3></div>
   <ul>
     <li>A character literal is <code>#\</code> followed by the character: <code>#\a</code>, <code>#\Z</code>, <code>#\7</code>, <code>#\space</code>. Type: <b>Char</b>.</li>
     <li>A string is a sequence of zero or more characters in double quotes: <code>"Hello"</code>, <code>""</code>. Type: <b>Str</b>.</li>
@@ -1773,8 +1789,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note tip"><span class="lbl">Shortcut</span><p>Length of a string without <code>string-length</code>: <code>(length (string-&gt;list s))</code>.</p></div>
 </article>
 
-<article class="item" data-id="l12-3">
-  <div class="item-head"><input type="checkbox" id="c-l12-3"><h3><label for="c-l12-3"><span class="k">L12 · 3</span>Converting between strings and lists of characters</label></h3></div>
+<article class="item" id="c-l12-3" data-id="l12-3">
+  <div class="item-head"><h3><span class="k">L12 · 3</span>Converting between strings and lists of characters</h3></div>
   <pre class="code" data-run>;; string-&gt;list: Str -&gt; (listof Char)
 ;; list-&gt;string: (listof Char) -&gt; Str
 (check-expect (string-&gt;list "a b") (list #\a #\space #\b))
@@ -1784,8 +1800,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Spaces become <code>#\space</code> elements and count toward the length. A function whose contract says <code>-&gt; Str</code> must end with <code>list-&gt;string</code>; returning the list of characters fails every test.</p></div>
 </article>
 
-<article class="item" data-id="l12-4">
-  <div class="item-head"><input type="checkbox" id="c-l12-4"><h3><label for="c-l12-4"><span class="k">L12 · 4</span>Processing strings as lists of characters</label></h3></div>
+<article class="item" id="c-l12-4" data-id="l12-4">
+  <div class="item-head"><h3><span class="k">L12 · 4</span>Processing strings as lists of characters</h3></div>
   <div class="note steps"><span class="lbl">Steps: the string pattern</span><ol>
     <li><b>Wrapper</b> (contract uses Str): convert each string with <code>string-&gt;list</code>.</li>
     <li><b>Helper</b> (contract uses <code>(listof Char)</code>): an ordinary list function: fold, filter, map, lockstep.</li>
@@ -1826,8 +1842,8 @@ details[open] summary{margin-bottom:6px}
 (check-expect (str=? "ab" "abc") false)</pre>
 </article>
 
-<article class="item" data-id="l12-5">
-  <div class="item-head"><input type="checkbox" id="c-l12-5"><h3><label for="c-l12-5"><span class="k">L12 · 5</span>Lexicographic order</label></h3></div>
+<article class="item" id="c-l12-5" data-id="l12-5">
+  <div class="item-head"><h3><span class="k">L12 · 5</span>Lexicographic order</h3></div>
   <ol>
     <li>Compare character by character from the left.</li>
     <li>At the first position where they differ, the smaller code point comes first.</li>
@@ -1850,8 +1866,8 @@ details[open] summary{margin-bottom:6px}
   <div class="note trap"><span class="lbl">Trap</span><p>Lexicographic is not numeric: <code>"10"</code> &lt; <code>"9"</code> because <code>#\1</code> &lt; <code>#\9</code>. And capitals sort before every lowercase letter.</p></div>
 </article>
 
-<article class="item" data-id="l12-6">
-  <div class="item-head"><input type="checkbox" id="c-l12-6"><h3><label for="c-l12-6"><span class="k">L12 · 6</span>The dictionary abstract data type</label></h3></div>
+<article class="item" id="c-l12-6" data-id="l12-6">
+  <div class="item-head"><h3><span class="k">L12 · 6</span>The dictionary abstract data type</h3></div>
   <ul>
     <li>A <b>dictionary</b> stores <b>key-value pairs</b>. Keys are <b>unique</b>; values may repeat (two students can have the same mark).</li>
     <li>Operations: <b>lookup</b> (also find/search): key → its value; <b>add</b> (insert): store a pair; <b>delete</b> (remove): drop a key and its value.</li>
@@ -1860,8 +1876,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l12-7">
-  <div class="item-head"><input type="checkbox" id="c-l12-7"><h3><label for="c-l12-7"><span class="k">L12 · 7</span>Association lists</label></h3></div>
+<article class="item" id="c-l12-7" data-id="l12-7">
+  <div class="item-head"><h3><span class="k">L12 · 7</span>Association lists</h3></div>
   <pre class="code" data-run>;; An association list (AL) is a (listof (list Str Num))
 ;; Requires: each key (Str) is unique
 (define marks (list (list "asmith" 87) (list "bjones" 64) (list "cwang" 87)))
@@ -1899,6 +1915,7 @@ details[open] summary{margin-bottom:6px}
     <li><code>add</code> puts the pair at the <b>front</b>; expected lists in <code>check-expect</code> must match that order exactly.</li>
   </ul></div>
 </article>
+<label class="sec-done"><input type="checkbox" id="done-l12"><span>Finished L12: Strings and dictionaries</span></label>
 </section>
 
 <!-- ===================== L13 ===================== -->
@@ -1918,8 +1935,8 @@ details[open] summary{margin-bottom:6px}
   <li>Searching binary search trees by taking advantage of the ordering property</li>
 </ul></div>
 
-<article class="item" data-id="l13-1">
-  <div class="item-head"><input type="checkbox" id="c-l13-1"><h3><label for="c-l13-1"><span class="k">L13 · 1</span>Tree terminology</label></h3></div>
+<article class="item" id="c-l13-1" data-id="l13-1">
+  <div class="item-head"><h3><span class="k">L13 · 1</span>Tree terminology</h3></div>
   <p>Like a dictionary, a tree is an abstraction for organising data: family trees, species, arithmetic expressions. The words are easy marks on a short-answer question.</p>
 <pre class="code trace">          5            5 is the root
         /   \
@@ -1945,8 +1962,8 @@ details[open] summary{margin-bottom:6px}
   </table></div>
 </article>
 
-<article class="item" data-id="l13-2">
-  <div class="item-head"><input type="checkbox" id="c-l13-2"><h3><label for="c-l13-2"><span class="k">L13 · 2</span>Binary trees: data definition and helpers</label></h3></div>
+<article class="item" id="c-l13-2" data-id="l13-2">
+  <div class="item-head"><h3><span class="k">L13 · 2</span>Binary trees: data definition and helpers</h3></div>
 <pre class="code" data-run>;; A binary tree (BT) is one of:
 ;; * empty
 ;; * (list Any BT BT)
@@ -1985,8 +2002,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l13-3">
-  <div class="item-head"><input type="checkbox" id="c-l13-3"><h3><label for="c-l13-3"><span class="k">L13 · 3</span>Structural recursion and the rules for binary trees</label></h3></div>
+<article class="item" id="c-l13-3" data-id="l13-3">
+  <div class="item-head"><h3><span class="k">L13 · 3</span>Structural recursion and the rules for binary trees</h3></div>
   <p><b>Structural recursion</b> means the recursion in a function mirrors the recursion in the data definition. It's what you have been doing since L04: <code>sub1</code> for a Nat, <code>rest</code> for a list. Now the rule is stated for any data definition.</p>
   <div class="note steps"><span class="lbl">Steps: from a data definition to a template</span>
   <ol>
@@ -2012,8 +2029,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l13-4">
-  <div class="item-head"><input type="checkbox" id="c-l13-4"><h3><label for="c-l13-4"><span class="k">L13 · 4</span>Functions that consume and produce binary trees</label></h3></div>
+<article class="item" id="c-l13-4" data-id="l13-4">
+  <div class="item-head"><h3><span class="k">L13 · 4</span>Functions that consume and produce binary trees</h3></div>
 <pre class="code" data-run>;; Count the nodes in a binary tree.
 ;; count-nodes: BT -&gt; Nat
 (define (count-nodes bt)
@@ -2085,8 +2102,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l13-5">
-  <div class="item-head"><input type="checkbox" id="c-l13-5"><h3><label for="c-l13-5"><span class="k">L13 · 5</span>Finding a path to a label</label></h3></div>
+<article class="item" id="c-l13-5" data-id="l13-5">
+  <div class="item-head"><h3><span class="k">L13 · 5</span>Finding a path to a label</h3></div>
   <p>Produce the directions from the root to a label as a list of <code>'left</code> and <code>'right</code> ending in <code>'found</code>, or <code>empty</code> if it isn't there. If there are duplicates, prefer the leftmost.</p>
 <pre class="code" data-run>(define example-bt2
   (mk-node 6
@@ -2115,8 +2132,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l13-6">
-  <div class="item-head"><input type="checkbox" id="c-l13-6"><h3><label for="c-l13-6"><span class="k">L13 · 6</span>Binary search trees: the ordering property and searching</label></h3></div>
+<article class="item" id="c-l13-6" data-id="l13-6">
+  <div class="item-head"><h3><span class="k">L13 · 6</span>Binary search trees: the ordering property and searching</h3></div>
 <pre class="code" data-run>;; A binary search tree (BST) is one of:
 ;; * empty
 ;; * (list Nat BST BST)
@@ -2155,8 +2172,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l13-7">
-  <div class="item-head"><input type="checkbox" id="c-l13-7"><h3><label for="c-l13-7"><span class="k">L13 · 7</span>Adding to a binary search tree, and why shape matters</label></h3></div>
+<article class="item" id="c-l13-7" data-id="l13-7">
+  <div class="item-head"><h3><span class="k">L13 · 7</span>Adding to a binary search tree, and why shape matters</h3></div>
 <pre class="code" data-run>;; Add a label to a binary search tree, if it isn't already there.
 ;; bst-add: Nat BST -&gt; BST
 (define (bst-add n bst)
@@ -2188,8 +2205,8 @@ details[open] summary{margin-bottom:6px}
   </ul>
 </article>
 
-<article class="item" data-id="l13-8">
-  <div class="item-head"><input type="checkbox" id="c-l13-8"><h3><label for="c-l13-8"><span class="k">L13 · 8</span>A dictionary in a BST</label></h3></div>
+<article class="item" id="c-l13-8" data-id="l13-8">
+  <div class="item-head"><h3><span class="k">L13 · 8</span>A dictionary in a BST</h3></div>
   <p>L13 leaves <code>lookup</code> and <code>add</code> as an exercise. Each label is a <code>(list key value)</code> pair, ordered by key. (The slide reuses the name <code>mk-node</code>. It's <code>mk-entry</code> here so both can exist.)</p>
 <pre class="code" data-run>;; A binary search tree dictionary (BSTD) is one of:
 ;; * empty
@@ -2232,6 +2249,7 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l13"><span>Finished L13: Binary trees</span></label>
 </section>
 
 <!-- ===================== L14 ===================== -->
@@ -2250,8 +2268,8 @@ details[open] summary{margin-bottom:6px}
   <li>What we mean by structural, accumulative or mutual recursion, in case a question requires one</li>
 </ul></div>
 
-<article class="item" data-id="l14-1">
-  <div class="item-head"><input type="checkbox" id="c-l14-1"><h3><label for="c-l14-1"><span class="k">L14 · 1</span>No rules: the names for kinds of recursion</label></h3></div>
+<article class="item" id="c-l14-1" data-id="l14-1">
+  <div class="item-head"><h3><span class="k">L14 · 1</span>No rules: the names for kinds of recursion</h3></div>
   <p>Unless a question says otherwise, you may now recur however you like. A question can still <b>require</b> structural, accumulative or mutual recursion, so know the words.</p>
   <div class="tbl"><table>
     <tr><th>Kind</th><th>What it means</th><th>Examples</th></tr>
@@ -2273,8 +2291,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l14-2">
-  <div class="item-head"><input type="checkbox" id="c-l14-2"><h3><label for="c-l14-2"><span class="k">L14 · 2</span>Euclid, Fibonacci and Collatz</label></h3></div>
+<article class="item" id="c-l14-2" data-id="l14-2">
+  <div class="item-head"><h3><span class="k">L14 · 2</span>Euclid, Fibonacci and Collatz</h3></div>
   <h4>Euclid's algorithm</h4>
   <p>gcd(n, 0) = n, and gcd(n, m) = gcd(m, n mod m) when m &gt; 0. The equations are already recursive, so they translate directly.</p>
 <pre class="code" data-run>;; Compute gcd(n, m) using Euclid's algorithm.
@@ -2324,8 +2342,8 @@ details[open] summary{margin-bottom:6px}
   <p>Halve an even number, otherwise triple it and add one. <b>Nobody knows</b> whether this reaches 1 from every n &gt; 0. That's the point of the example: without the rules, termination can be hard even for a three-line function.</p>
 </article>
 
-<article class="item" data-id="l14-3">
-  <div class="item-head"><input type="checkbox" id="c-l14-3"><h3><label for="c-l14-3"><span class="k">L14 · 3</span>The count-up pattern</label></h3></div>
+<article class="item" id="c-l14-3" data-id="l14-3">
+  <div class="item-head"><h3><span class="k">L14 · 3</span>The count-up pattern</h3></div>
   <p>Counting up used to need an accumulator, arithmetic or <code>reverse</code> (L10). Breaking the rules, you can count straight up to a limit.</p>
 <pre class="code">(define (count-up-template n limit)
   (cond [(&gt;= n limit) …]
@@ -2349,8 +2367,8 @@ details[open] summary{margin-bottom:6px}
   </div>
 </article>
 
-<article class="item" data-id="l14-4">
-  <div class="item-head"><input type="checkbox" id="c-l14-4"><h3><label for="c-l14-4"><span class="k">L14 · 4</span>The Sieve of Eratosthenes</label></h3></div>
+<article class="item" id="c-l14-4" data-id="l14-4">
+  <div class="item-head"><h3><span class="k">L14 · 4</span>The Sieve of Eratosthenes</h3></div>
   <p>Finds every prime up to n. Start with the list 2, 3, …, n.</p>
   <div class="note steps"><span class="lbl">Steps</span>
   <ol>
@@ -2390,8 +2408,8 @@ keep 3, remove its multiples  →  5 7 11 13
   <p>It isn't structural: the recursive call is on a <b>filtered</b> rest. It still terminates because that list is always at least one element shorter.</p>
 </article>
 
-<article class="item" data-id="l14-5">
-  <div class="item-head"><input type="checkbox" id="c-l14-5"><h3><label for="c-l14-5"><span class="k">L14 · 5</span>Mutual recursion</label></h3></div>
+<article class="item" id="c-l14-5" data-id="l14-5">
+  <div class="item-head"><h3><span class="k">L14 · 5</span>Mutual recursion</h3></div>
   <p><code>f</code> applies <code>g</code>, and <code>g</code> applies <code>f</code>. Use it when a problem alternates between two situations: keep/skip, add/subtract, my turn/your turn.</p>
 <pre class="code" data-run>;; Keep the first, third, fifth, … elements.
 ;; keep-next: (listof Any) -&gt; (listof Any)
@@ -2433,8 +2451,8 @@ keep 3, remove its multiples  →  5 7 11 13
   </div>
 </article>
 
-<article class="item" data-id="l14-6">
-  <div class="item-head"><input type="checkbox" id="c-l14-6"><h3><label for="c-l14-6"><span class="k">L14 · 6</span>Merge sort</label></h3></div>
+<article class="item" id="c-l14-6" data-id="l14-6">
+  <div class="item-head"><h3><span class="k">L14 · 6</span>Merge sort</h3></div>
   <div class="note steps"><span class="lbl">Steps</span>
   <ol>
     <li>Split the list into two lists of nearly equal length (<code>keep-next</code> and <code>skip-next</code>).</li>
@@ -2468,8 +2486,8 @@ merge   (list 3 4 8 9)</pre>
   <p>Insertion sort wins on short lists and loses badly on long ones. Merge sort is <b>O(n log n)</b>: doubling the list slightly more than doubles the steps (174, 390, 902, 2110 for <code>count-down</code> of 2, 4, 8, 16). Insertion sort is O(n²), where doubling the list multiplies the steps by about four.</p>
 </article>
 
-<article class="item" data-id="l14-7">
-  <div class="item-head"><input type="checkbox" id="c-l14-7"><h3><label for="c-l14-7"><span class="k">L14 · 7</span>Why none of these follow the Rules</label></h3></div>
+<article class="item" id="c-l14-7" data-id="l14-7">
+  <div class="item-head"><h3><span class="k">L14 · 7</span>Why none of these follow the Rules</h3></div>
   <div class="tbl"><table>
     <tr><th>Function</th><th>Which rule it breaks</th><th>Why it stops anyway</th></tr>
     <tr><td><code>euclid</code></td><td>recurs on <code>(remainder n m)</code>, not <code>(sub1 m)</code></td><td>the second argument strictly decreases and stays at least 0</td></tr>
@@ -2485,6 +2503,7 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l14"><span>Finished L14: General recursion</span></label>
 </section>
 
 <!-- ===================== L15 ===================== -->
@@ -2504,8 +2523,8 @@ merge   (list 3 4 8 9)</pre>
   <li>How to read quote notation</li>
 </ul></div>
 
-<article class="item" data-id="l15-1">
-  <div class="item-head"><input type="checkbox" id="c-l15-1"><h3><label for="c-l15-1"><span class="k">L15 · 1</span>Nested lists as trees: NTree</label></h3></div>
+<article class="item" id="c-l15-1" data-id="l15-1">
+  <div class="item-head"><h3><span class="k">L15 · 1</span>Nested lists as trees: NTree</h3></div>
   <p>An arbitrarily nested list is a tree: each list is an internal node with no label, and the things inside it are its children. Only the leaves carry data.</p>
 <pre class="code trace">(list 6 (list 8 9 3) (list 1 (list 5 2) 7) 4)
 
@@ -2546,8 +2565,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l15-2">
-  <div class="item-head"><input type="checkbox" id="c-l15-2"><h3><label for="c-l15-2"><span class="k">L15 · 2</span>The NTree question bank</label></h3></div>
+<article class="item" id="c-l15-2" data-id="l15-2">
+  <div class="item-head"><h3><span class="k">L15 · 2</span>The NTree question bank</h3></div>
   <p>The slides list these as "a productive source of exam questions". They are all the same template with different blanks. Cover the code and try each one.</p>
   <div class="tbl"><table>
     <tr><th>Question</th><th>Number</th><th>One subtree</th><th>Several subtrees</th></tr>
@@ -2625,8 +2644,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l15-3">
-  <div class="item-head"><input type="checkbox" id="c-l15-3"><h3><label for="c-l15-3"><span class="k">L15 · 3</span>Expression trees: eval and apply</label></h3></div>
+<article class="item" id="c-l15-3" data-id="l15-3">
+  <div class="item-head"><h3><span class="k">L15 · 3</span>Expression trees: eval and apply</h3></div>
   <p>Put an operator at each internal node and the tree represents an arithmetic expression.</p>
 <pre class="code" data-run>;; An arithmetic expression (AExp) is one of:
 ;; * Num
@@ -2687,8 +2706,8 @@ merge   (list 3 4 8 9)</pre>
   <p><code>(+ (* 4 2) 3)</code> is code and <code>(list '+ (list '* 4 2) 3)</code> is data with the same shape. In Racket, Scheme and Lisp that resemblance lets a program read, change or write other programs. The slides call this <b>meta-programming</b>.</p>
 </article>
 
-<article class="item" data-id="l15-4">
-  <div class="item-head"><input type="checkbox" id="c-l15-4"><h3><label for="c-l15-4"><span class="k">L15 · 4</span>Atoms and (listof Any)</label></h3></div>
+<article class="item" id="c-l15-4" data-id="l15-4">
+  <div class="item-head"><h3><span class="k">L15 · 4</span>Atoms and (listof Any)</h3></div>
   <p>In CS135 an <b>atom</b> is anything that isn't a list: a number, Bool, symbol, character or string. <code>empty</code> is a list, so here it's <b>not</b> an atom (elsewhere it usually is). <code>Atom</code> can be used in contracts.</p>
 <pre class="code" data-run>;; atom?: Any -&gt; Bool
 (define (atom? x) (not (list? x)))
@@ -2754,8 +2773,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l15-5">
-  <div class="item-head"><input type="checkbox" id="c-l15-5"><h3><label for="c-l15-5"><span class="k">L15 · 5</span>Reading quote notation</label></h3></div>
+<article class="item" id="c-l15-5" data-id="l15-5">
+  <div class="item-head"><h3><span class="k">L15 · 5</span>Reading quote notation</h3></div>
   <p>A quote in front of a list means "take this literally". It's a short way to write nested lists of values.</p>
   <div class="tbl"><table>
     <tr><th>Quoted</th><th>Means</th></tr>
@@ -2783,6 +2802,7 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l15"><span>Finished L15: General trees</span></label>
 </section>
 
 <!-- ===================== L16 ===================== -->
@@ -2799,8 +2819,8 @@ merge   (list 3 4 8 9)</pre>
   <li>How to deal with the awkward properties of <code>local</code></li>
 </ul></div>
 
-<article class="item" data-id="l16-1">
-  <div class="item-head"><input type="checkbox" id="c-l16-1"><h3><label for="c-l16-1"><span class="k">L16 · 1</span>Writing a local definition</label></h3></div>
+<article class="item" id="c-l16-1" data-id="l16-1">
+  <div class="item-head"><h3><span class="k">L16 · 1</span>Writing a local definition</h3></div>
   <p>Switch DrRacket to <b>Intermediate Student</b> first (and set Constant Style and Fraction Style again).</p>
 <pre class="code">(local [(define … …)
         (define … …)]      ; any number of definitions: constants or functions
@@ -2826,8 +2846,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l16-2">
-  <div class="item-head"><input type="checkbox" id="c-l16-2"><h3><label for="c-l16-2"><span class="k">L16 · 2</span>The four benefits</label></h3></div>
+<article class="item" id="c-l16-2" data-id="l16-2">
+  <div class="item-head"><h3><span class="k">L16 · 2</span>The four benefits</h3></div>
   <div class="tbl"><table>
     <tr><th>Benefit</th><th>What it means</th></tr>
     <tr><td>clarity</td><td>give a subexpression a meaningful name, even if it's used only once</td></tr>
@@ -2870,8 +2890,8 @@ merge   (list 3 4 8 9)</pre>
 (check-within (heron2 s s s) 21.218 0.001)   ; this s is the global one, 7</pre>
 </article>
 
-<article class="item" data-id="l16-3">
-  <div class="item-head"><input type="checkbox" id="c-l16-3"><h3><label for="c-l16-3"><span class="k">L16 · 3</span>Stepping a local: α-conversion</label></h3></div>
+<article class="item" id="c-l16-3" data-id="l16-3">
+  <div class="item-head"><h3><span class="k">L16 · 3</span>Stepping a local: α-conversion</h3></div>
   <div class="note steps"><span class="lbl">Steps: one substitution step does all of this</span>
   <ol>
     <li>Choose a <b>fresh name</b> for each definition in the <code>local</code>: the stepper adds an underscore and a number (<code>s_0</code>, then <code>s_1</code> the next time round).</li>
@@ -2920,8 +2940,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l16-4">
-  <div class="item-head"><input type="checkbox" id="c-l16-4"><h3><label for="c-l16-4"><span class="k">L16 · 4</span>Efficiency: compute once, use twice</label></h3></div>
+<article class="item" id="c-l16-4" data-id="l16-4">
+  <div class="item-head"><h3><span class="k">L16 · 4</span>Efficiency: compute once, use twice</h3></div>
 <pre class="code" data-run>;; Produce the largest of a list of numbers.
 ;; largest: (listof Num) -&gt; Num
 ;; Requires: lst is non-empty
@@ -2970,8 +2990,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l16-5">
-  <div class="item-head"><input type="checkbox" id="c-l16-5"><h3><label for="c-l16-5"><span class="k">L16 · 5</span>Two ways to avoid computing something twice</label></h3></div>
+<article class="item" id="c-l16-5" data-id="l16-5">
+  <div class="item-head"><h3><span class="k">L16 · 5</span>Two ways to avoid computing something twice</h3></div>
   <p>A recurrence that uses the previous term more than once, such as b<sub>0</sub> = 2 and b<sub>n</sub> = b<sub>n−1</sub> + 1 / b<sub>n−1</sub>, is exponential if you write two recursive calls. Both of these are linear.</p>
 <pre class="code" data-run>;; Compute b_n with a local HELPER FUNCTION.
 ;; seq-helper: Nat -&gt; Num
@@ -2999,8 +3019,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l16-6">
-  <div class="item-head"><input type="checkbox" id="c-l16-6"><h3><label for="c-l16-6"><span class="k">L16 · 6</span>Living with local</label></h3></div>
+<article class="item" id="c-l16-6" data-id="l16-6">
+  <div class="item-head"><h3><span class="k">L16 · 6</span>Living with local</h3></div>
   <ul>
     <li><b>Extra nesting and brackets.</b> Put the definitions in one bracketed block, line the <code>define</code>s up, and let DrRacket reindent.</li>
     <li><b>You can't test a local helper</b> with <code>check-expect</code>, because nothing outside can see it. Develop the helper at the top level, test it thoroughly, then move it inside the <code>local</code>.</li>
@@ -3011,6 +3031,7 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l16"><span>Finished L16: Local definitions</span></label>
 </section>
 
 <!-- ===================== L17 ===================== -->
@@ -3028,8 +3049,8 @@ merge   (list 3 4 8 9)</pre>
   <li>How to understand contracts for higher-order functions</li>
 </ul></div>
 
-<article class="item" data-id="l17-1">
-  <div class="item-head"><input type="checkbox" id="c-l17-1"><h3><label for="c-l17-1"><span class="k">L17 · 1</span>Anonymous functions</label></h3></div>
+<article class="item" id="c-l17-1" data-id="l17-1">
+  <div class="item-head"><h3><span class="k">L17 · 1</span>Anonymous functions</h3></div>
 <pre class="code">(lambda (x1 … xn) body)</pre>
   <p>A <code>lambda</code> expression is a function with no name. It is a <b>value</b>, like <code>12</code> or <code>(list 1 2)</code>, so on its own it doesn't simplify any further.</p>
 <pre class="code" data-run>(check-expect ((lambda (x) (+ 10 x)) 7) 17)
@@ -3052,8 +3073,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l17-2">
-  <div class="item-head"><input type="checkbox" id="c-l17-2"><h3><label for="c-l17-2"><span class="k">L17 · 2</span>Stepping: β-reduction</label></h3></div>
+<article class="item" id="c-l17-2" data-id="l17-2">
+  <div class="item-head"><h3><span class="k">L17 · 2</span>Stepping: β-reduction</h3></div>
   <div class="note steps"><span class="lbl">Substitution rule for lambda</span>
   <ol>
     <li><code>((lambda (x1 … xn) e) v1 … vn)</code> ⇒ <code>e</code>, with every <code>x1</code> replaced by <code>v1</code>, every <code>x2</code> by <code>v2</code>, and so on. This one step is called <b>β-reduction</b>.</li>
@@ -3091,8 +3112,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l17-3">
-  <div class="item-head"><input type="checkbox" id="c-l17-3"><h3><label for="c-l17-3"><span class="k">L17 · 3</span>Functions that produce functions</label></h3></div>
+<article class="item" id="c-l17-3" data-id="l17-3">
+  <div class="item-head"><h3><span class="k">L17 · 3</span>Functions that produce functions</h3></div>
 <pre class="code" data-run>;; Produce a function that adds n to its argument.
 ;; make-adder: Num -&gt; (Num -&gt; Num)
 (define (make-adder n)
@@ -3146,8 +3167,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l17-4">
-  <div class="item-head"><input type="checkbox" id="c-l17-4"><h3><label for="c-l17-4"><span class="k">L17 · 4</span>Functions that consume functions</label></h3></div>
+<article class="item" id="c-l17-4" data-id="l17-4">
+  <div class="item-head"><h3><span class="k">L17 · 4</span>Functions that consume functions</h3></div>
   <p><code>eat-apples</code> and <code>keep-odds</code> are identical except for one test. Make that test a <b>parameter</b> and you only have to write the recursion once.</p>
 <pre class="code" data-run>;; Keep the elements of lst for which pred? is true.
 ;; keep: (X -&gt; Bool) (listof X) -&gt; (listof X)
@@ -3172,8 +3193,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l17-5">
-  <div class="item-head"><input type="checkbox" id="c-l17-5"><h3><label for="c-l17-5"><span class="k">L17 · 5</span>filter</label></h3></div>
+<article class="item" id="c-l17-5" data-id="l17-5">
+  <div class="item-head"><h3><span class="k">L17 · 5</span>filter</h3></div>
   <p>The built-in <code>filter</code> does what <code>keep</code> does: <code>filter: (X -&gt; Bool) (listof X) -&gt; (listof X)</code>. Count it as linear in the length of the list.</p>
 <pre class="code" data-run>(define lst17 (list 3 5 9 5 5 4))
 (check-expect (filter odd? lst17) (list 3 5 9 5 5))
@@ -3210,8 +3231,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l17-6">
-  <div class="item-head"><input type="checkbox" id="c-l17-6"><h3><label for="c-l17-6"><span class="k">L17 · 6</span>Reading contracts for higher-order functions</label></h3></div>
+<article class="item" id="c-l17-6" data-id="l17-6">
+  <div class="item-head"><h3><span class="k">L17 · 6</span>Reading contracts for higher-order functions</h3></div>
   <p>You won't be asked to <b>write</b> these contracts, but you should understand one when you see it. A type in parentheses with an arrow is a function.</p>
   <div class="tbl"><table>
     <tr><th>Contract</th><th>In words</th></tr>
@@ -3227,6 +3248,7 @@ merge   (list 3 4 8 9)</pre>
   </ul>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l17"><span>Finished L17: Lambda</span></label>
 </section>
 
 <!-- ===================== L18 ===================== -->
@@ -3244,8 +3266,8 @@ merge   (list 3 4 8 9)</pre>
   <li>How to use Racket's built-in <code>sort</code> function</li>
 </ul></div>
 
-<article class="item" data-id="l18-1">
-  <div class="item-head"><input type="checkbox" id="c-l18-1"><h3><label for="c-l18-1"><span class="k">L18 · 1</span>Lists of functions</label></h3></div>
+<article class="item" id="c-l18-1" data-id="l18-1">
+  <div class="item-head"><h3><span class="k">L18 · 1</span>Lists of functions</h3></div>
   <p>A function can be an element of a list. Take it out, put it after an open parenthesis, and it runs.</p>
 <pre class="code" data-run>(check-expect ((first (list + *)) 3 4) 7)
 (check-expect ((second (list + *)) 3 4) 12)
@@ -3291,8 +3313,8 @@ merge   (list 3 4 8 9)</pre>
   <p>Now a new operator needs only one more line in <code>operations</code>. (The name changed from <code>apply</code> to <code>apply-exp</code> because Intermediate Student reserves <code>apply</code>.)</p>
 </article>
 
-<article class="item" data-id="l18-2">
-  <div class="item-head"><input type="checkbox" id="c-l18-2"><h3><label for="c-l18-2"><span class="k">L18 · 2</span>Expression trees that store functions</label></h3></div>
+<article class="item" id="c-l18-2" data-id="l18-2">
+  <div class="item-head"><h3><span class="k">L18 · 2</span>Expression trees that store functions</h3></div>
   <p>Or skip the symbols: put the functions themselves in the tree. <code>eval</code> doesn't change, and <code>apply-exp</code> gets shorter.</p>
 <pre class="code" data-run>;; An arithmetic expression (AExp) is one of:
 ;; * Num
@@ -3324,8 +3346,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l18-3">
-  <div class="item-head"><input type="checkbox" id="c-l18-3"><h3><label for="c-l18-3"><span class="k">L18 · 3</span>Generalizing merge</label></h3></div>
+<article class="item" id="c-l18-3" data-id="l18-3">
+  <div class="item-head"><h3><span class="k">L18 · 3</span>Generalizing merge</h3></div>
   <p>The L09 <code>merge</code> only sorts numbers in increasing order. Simplify it to use one comparison, then make the comparison a parameter.</p>
 <pre class="code" data-run>;; Merge two lists that are sorted according to &lt;?.
 ;; merge: (X X -&gt; Bool) (listof X) (listof X) -&gt; (listof X)
@@ -3346,8 +3368,8 @@ merge   (list 3 4 8 9)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l18-4">
-  <div class="item-head"><input type="checkbox" id="c-l18-4"><h3><label for="c-l18-4"><span class="k">L18 · 4</span>Stable sorting</label></h3></div>
+<article class="item" id="c-l18-4" data-id="l18-4">
+  <div class="item-head"><h3><span class="k">L18 · 4</span>Stable sorting</h3></div>
   <p>A sort is <b>stable</b> if elements that compare as equal stay in their original order. Two elements are "equal" here when <code>(&lt;? x y)</code> and <code>(&lt;? y x)</code> are both <code>false</code>.</p>
 <pre class="code trace">sort by mark:     ("Ann" 80)  ("Bo" 75)  ("Cy" 80)  ("Di" 75)
 stable:           ("Bo" 75)  ("Di" 75)  ("Ann" 80)  ("Cy" 80)     still Bo then Di, Ann then Cy
@@ -3388,8 +3410,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l18-5">
-  <div class="item-head"><input type="checkbox" id="c-l18-5"><h3><label for="c-l18-5"><span class="k">L18 · 5</span>Sorting on several keys</label></h3></div>
+<article class="item" id="c-l18-5" data-id="l18-5">
+  <div class="item-head"><h3><span class="k">L18 · 5</span>Sorting on several keys</h3></div>
   <p>Sort by the <b>secondary key first</b>, then by the <b>primary key</b>. The second sort is stable, so ties on the primary key keep the order the first sort gave them.</p>
 <pre class="code" data-run>(define people (list (list "Banana" "Bob") (list "Avocado" "Alice")
                      (list "Banana" "Alice") (list "Avocado" "Bob")))
@@ -3408,8 +3430,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l18-6">
-  <div class="item-head"><input type="checkbox" id="c-l18-6"><h3><label for="c-l18-6"><span class="k">L18 · 6</span>The built-in sort</label></h3></div>
+<article class="item" id="c-l18-6" data-id="l18-6">
+  <div class="item-head"><h3><span class="k">L18 · 6</span>The built-in sort</h3></div>
   <p><code>sort: (listof X) (X X -&gt; Bool) -&gt; (listof X)</code>. It's a stable merge sort, and you may now use it.</p>
 <pre class="code" data-run>(check-expect (sort (list 8 4 3 9 1) &lt;) (list 1 3 4 8 9))
 (check-expect (sort (list 8 4 3 9 1) &gt;) (list 9 8 4 3 1))
@@ -3432,6 +3454,7 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l18"><span>Finished L18: First-class functions</span></label>
 </section>
 
 <!-- ===================== L19 ===================== -->
@@ -3448,8 +3471,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   <li>That abstract list functions evaluate in one step</li>
 </ul></div>
 
-<article class="item" data-id="l19-1">
-  <div class="item-head"><input type="checkbox" id="c-l19-1"><h3><label for="c-l19-1"><span class="k">L19 · 1</span>The five abstract list functions</label></h3></div>
+<article class="item" id="c-l19-1" data-id="l19-1">
+  <div class="item-head"><h3><span class="k">L19 · 1</span>The five abstract list functions</h3></div>
   <p>Abstraction means finding what's the same and ignoring the differences that don't matter. An <b>abstract list function</b> is the same part (the recursion), with the different part passed in as a function.</p>
   <div class="tbl"><table>
     <tr><th>Use it to</th><th>Call</th><th>Contract</th><th>How long is the answer?</th></tr>
@@ -3473,8 +3496,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-2">
-  <div class="item-head"><input type="checkbox" id="c-l19-2"><h3><label for="c-l19-2"><span class="k">L19 · 2</span>build-list</label></h3></div>
+<article class="item" id="c-l19-2" data-id="l19-2">
+  <div class="item-head"><h3><span class="k">L19 · 2</span>build-list</h3></div>
   <p><code>(build-list n f)</code> produces <code>(list (f 0) (f 1) … (f (sub1 n)))</code>. It replaces the "count up" pattern from <a href="#l14">L14</a>.</p>
 <pre class="code" data-run>(check-expect (build-list 4 (lambda (i) i)) (list 0 1 2 3))
 (check-expect (build-list 4 (lambda (i) (* 2 i))) (list 0 2 4 6))
@@ -3514,8 +3537,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-3">
-  <div class="item-head"><input type="checkbox" id="c-l19-3"><h3><label for="c-l19-3"><span class="k">L19 · 3</span>map</label></h3></div>
+<article class="item" id="c-l19-3" data-id="l19-3">
+  <div class="item-head"><h3><span class="k">L19 · 3</span>map</h3></div>
   <p><code>(map f lst)</code> applies <code>f</code> to every element and produces the list of results, in order.</p>
 <pre class="code" data-run>(check-expect (map add1 (list 10 -6 999)) (list 11 -5 1000))
 (check-expect (map even? (list 0 1 2)) (list true false true))
@@ -3549,8 +3572,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-4">
-  <div class="item-head"><input type="checkbox" id="c-l19-4"><h3><label for="c-l19-4"><span class="k">L19 · 4</span>foldr</label></h3></div>
+<article class="item" id="c-l19-4" data-id="l19-4">
+  <div class="item-head"><h3><span class="k">L19 · 4</span>foldr</h3></div>
   <p><code>foldr</code> is the pattern "combine the first with the answer for the rest". You supply the combining function and the base case.</p>
   <div class="note steps"><span class="lbl">Remember this pattern</span>
   <p><code>(foldr f base (list x1 x2 … xn))</code> ⇒ <code>(f x1 (f x2 … (f xn base)…))</code></p>
@@ -3603,8 +3626,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-5">
-  <div class="item-head"><input type="checkbox" id="c-l19-5"><h3><label for="c-l19-5"><span class="k">L19 · 5</span>Building lists with foldr</label></h3></div>
+<article class="item" id="c-l19-5" data-id="l19-5">
+  <div class="item-head"><h3><span class="k">L19 · 5</span>Building lists with foldr</h3></div>
   <p>The answer doesn't have to be a number. If the base is <code>empty</code> and the lambda <code>cons</code>es, <code>foldr</code> produces a list, in the original order. That makes it powerful enough to replace <code>map</code> and <code>filter</code>.</p>
 <pre class="code" data-run>(check-expect (foldr (lambda (x r) (cons (* 2 x) r)) empty '(0 1 2 3 4)) '(0 2 4 6 8))
 (check-expect (foldr cons empty '(a b c)) '(a b c))         ; copies the list
@@ -3636,8 +3659,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-6">
-  <div class="item-head"><input type="checkbox" id="c-l19-6"><h3><label for="c-l19-6"><span class="k">L19 · 6</span>foldl, and foldr vs. foldl</label></h3></div>
+<article class="item" id="c-l19-6" data-id="l19-6">
+  <div class="item-head"><h3><span class="k">L19 · 6</span>foldl, and foldr vs. foldl</h3></div>
   <div class="note steps"><span class="lbl">Remember this pattern too</span>
   <p><code>(foldl f base (list x1 x2 … xn))</code> ⇒ <code>(f xn … (f x2 (f x1 base))…)</code></p>
   </div>
@@ -3679,8 +3702,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-7">
-  <div class="item-head"><input type="checkbox" id="c-l19-7"><h3><label for="c-l19-7"><span class="k">L19 · 7</span>Combining them</label></h3></div>
+<article class="item" id="c-l19-7" data-id="l19-7">
+  <div class="item-head"><h3><span class="k">L19 · 7</span>Combining them</h3></div>
   <p>"Many assignment and exam questions will require you to combine two or more higher order functions." Work from the inside out: make or choose the list, then <code>filter</code>, then <code>map</code>, then fold.</p>
 <pre class="code" data-run>;; Add (f 0), (f 1), … (f (sub1 n)).
 ;; sum: Nat (Nat -&gt; Num) -&gt; Num
@@ -3743,8 +3766,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l19-8">
-  <div class="item-head"><input type="checkbox" id="c-l19-8"><h3><label for="c-l19-8"><span class="k">L19 · 8</span>"Without recursion", and stepping</label></h3></div>
+<article class="item" id="c-l19-8" data-id="l19-8">
+  <div class="item-head"><h3><span class="k">L19 · 8</span>"Without recursion", and stepping</h3></div>
   <p><b>Without recursion</b> means a function can't apply itself, either directly (its own name in its body) or indirectly (mutual recursion). You may use all five abstract list functions, and any function on the allowed list, including <code>append</code>, <code>length</code> and <code>reverse</code>, unless the question takes them away.</p>
   <ul>
     <li><b>One step.</b> Abstract list functions are built in, so in a trace they evaluate in a single step: <code>(foldl + 0 '(1 2 3))</code> ⇒ <code>6</code>.</li>
@@ -3757,6 +3780,7 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l19"><span>Finished L19: Functional abstraction</span></label>
 </section>
 
 <!-- ===================== L20 ===================== -->
@@ -3773,8 +3797,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   <li>How to implement backtracking on directed graphs with cycles, using an accumulator</li>
 </ul></div>
 
-<article class="item" data-id="l20-1">
-  <div class="item-head"><input type="checkbox" id="c-l20-1"><h3><label for="c-l20-1"><span class="k">L20 · 1</span>Graph terminology</label></h3></div>
+<article class="item" id="c-l20-1" data-id="l20-1">
+  <div class="item-head"><h3><span class="k">L20 · 1</span>Graph terminology</h3></div>
   <p>A <b>directed graph</b> is a collection of nodes and a collection of edges. An edge is an <b>ordered</b> pair of nodes, drawn as an arrow. In CS135, "graph" always means directed graph.</p>
 <div class="fig"><svg viewBox="0 0 465 252" role="img" aria-label="A directed graph with nodes A, B, C, D, E, F, H, J and K"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 L9 5 L0 9 z"/></marker></defs><line x1="55.9" y1="69.0" x2="147.2" y2="34.7" marker-end="url(#arr)"/><line x1="56.8" y1="77.7" x2="146.2" y2="92.0" marker-end="url(#arr)"/><line x1="51.0" y1="88.0" x2="152.7" y2="207.5" marker-end="url(#arr)"/><line x1="56.3" y1="189.8" x2="146.8" y2="216.6" marker-end="url(#arr)"/><line x1="56.8" y1="182.2" x2="276.3" y2="145.2" marker-end="url(#arr)"/><line x1="181.5" y1="90.8" x2="276.6" y2="66.7" marker-end="url(#arr)"/><line x1="181.0" y1="100.8" x2="277.1" y2="135.5" marker-end="url(#arr)"/><line x1="182.0" y1="222.0" x2="406.0" y2="222.0" marker-end="url(#arr)"/><line x1="305.7" y1="75.2" x2="413.0" y2="207.3" marker-end="url(#arr)"/><line x1="310.4" y1="69.1" x2="407.7" y2="114.0" marker-end="url(#arr)"/><line x1="311.8" y1="139.4" x2="406.2" y2="124.9" marker-end="url(#arr)"/><circle cx="40" cy="75" r="17"/><text x="40" y="80">A</text><circle cx="40" cy="185" r="17"/><text x="40" y="190">B</text><circle cx="165" cy="28" r="17"/><text x="165" y="33">C</text><circle cx="165" cy="95" r="17"/><text x="165" y="100">D</text><circle cx="165" cy="222" r="17"/><text x="165" y="227">E</text><circle cx="295" cy="62" r="17"/><text x="295" y="67">F</text><circle cx="295" cy="142" r="17"/><text x="295" y="147">J</text><circle cx="425" cy="122" r="17"/><text x="425" y="127">H</text><circle cx="425" cy="222" r="17"/><text x="425" y="227">K</text></svg></div>
   <div class="tbl"><table>
@@ -3794,8 +3818,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l20-2">
-  <div class="item-head"><input type="checkbox" id="c-l20-2"><h3><label for="c-l20-2"><span class="k">L20 · 2</span>Representing a graph: adjacency lists</label></h3></div>
+<article class="item" id="c-l20-2" data-id="l20-2">
+  <div class="item-head"><h3><span class="k">L20 · 2</span>Representing a graph: adjacency lists</h3></div>
   <p>An association list from each node to the list of its <b>out-neighbours</b>.</p>
 <pre class="code" data-run>;; A Set is a (listof Sym)
 ;; Requires: symbols must be unique
@@ -3838,8 +3862,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l20-3">
-  <div class="item-head"><input type="checkbox" id="c-l20-3"><h3><label for="c-l20-3"><span class="k">L20 · 3</span>Functions that consume graphs</label></h3></div>
+<article class="item" id="c-l20-3" data-id="l20-3">
+  <div class="item-head"><h3><span class="k">L20 · 3</span>Functions that consume graphs</h3></div>
   <p>A graph is a list of pairs, so most of these are one abstract list function over the pairs. Inside the lambda, <code>(first entry)</code> is the node and <code>(second entry)</code> is its list of out-neighbours.</p>
 <pre class="code" data-run>;; in?: Sym (listof Sym) -&gt; Bool
 (define (in? sym los)
@@ -3883,8 +3907,8 @@ not stable:       ("Di" 75)  ("Bo" 75)  ("Ann" 80)  ("Cy" 80)     Bo and Di trad
   </div>
 </article>
 
-<article class="item" data-id="l20-4">
-  <div class="item-head"><input type="checkbox" id="c-l20-4"><h3><label for="c-l20-4"><span class="k">L20 · 4</span>Finding a path in a DAG</label></h3></div>
+<article class="item" id="c-l20-4" data-id="l20-4">
+  <div class="item-head"><h3><span class="k">L20 · 4</span>Finding a path in a DAG</h3></div>
   <p><code>(find-path orig dest g)</code> produces a list of nodes from <code>orig</code> to <code>dest</code>, or <code>empty</code> if there's no path. When there are several paths, any one will do.</p>
   <div class="note steps"><span class="lbl">Steps: the idea</span>
   <ol>
@@ -3937,8 +3961,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l20-5">
-  <div class="item-head"><input type="checkbox" id="c-l20-5"><h3><label for="c-l20-5"><span class="k">L20 · 5</span>Backtracking in implicit graphs</label></h3></div>
+<article class="item" id="c-l20-5" data-id="l20-5">
+  <div class="item-head"><h3><span class="k">L20 · 5</span>Backtracking in implicit graphs</h3></div>
   <p>The search uses the graph in only two places: comparing <code>orig</code> with <code>dest</code>, and <code>neighbours</code>. So the graph doesn't have to be written down at all. If you can <b>generate</b> a node's neighbours when you need them, you can search.</p>
   <div class="tbl"><table>
     <tr><th>In a puzzle</th><th>In the graph</th></tr>
@@ -3991,8 +4015,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l20-6">
-  <div class="item-head"><input type="checkbox" id="c-l20-6"><h3><label for="c-l20-6"><span class="k">L20 · 6</span>Graphs with cycles</label></h3></div>
+<article class="item" id="c-l20-6" data-id="l20-6">
+  <div class="item-head"><h3><span class="k">L20 · 6</span>Graphs with cycles</h3></div>
 <pre class="code" data-run>(define cg '((A (B))
              (B (C))
              (C (A))      ; back to A: a cycle
@@ -4038,6 +4062,7 @@ A has a path: (A D F H)</pre>
   <p>If there's no path, the search explores <b>every</b> path from the origin, and there can be exponentially many. With d diamonds in a row (each one splits into two and joins up again) there are only 3d + 2 nodes, but 2<sup>d</sup> paths.</p>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l20"><span>Finished L20: Directed graphs</span></label>
 </section>
 
 <!-- ===================== L21 ===================== -->
@@ -4053,8 +4078,8 @@ A has a path: (A D F H)</pre>
   <li>Not to write your own pseudorandom number generator or cryptographic functions</li>
 </ul></div>
 
-<article class="item" data-id="l21-1">
-  <div class="item-head"><input type="checkbox" id="c-l21-1"><h3><label for="c-l21-1"><span class="k">L21 · 1</span>True randomness and pseudorandomness</label></h3></div>
+<article class="item" id="c-l21-1" data-id="l21-1">
+  <div class="item-head"><h3><span class="k">L21 · 1</span>True randomness and pseudorandomness</h3></div>
   <p>Our model of computation is <b>deterministic</b>: at each step the substitution rules say exactly what happens next. So no function we write can produce a truly random number.</p>
   <div class="tbl"><table>
     <tr><th>True randomness</th><th>Pseudorandomness</th></tr>
@@ -4071,8 +4096,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l21-2">
-  <div class="item-head"><input type="checkbox" id="c-l21-2"><h3><label for="c-l21-2"><span class="k">L21 · 2</span>Pseudorandom number generators</label></h3></div>
+<article class="item" id="c-l21-2" data-id="l21-2">
+  <div class="item-head"><h3><span class="k">L21 · 2</span>Pseudorandom number generators</h3></div>
   <p>A <b>PRNG</b> consumes its current <b>state</b> and produces a new state and a number: <code>prng: State -&gt; (list State Nat)</code>. The first state is called the <b>seed</b>. The same seed always gives the same sequence.</p>
   <h4>The middle-square method</h4>
   <p>John von Neumann's, from 1949. Square the number, then take the middle four digits.</p>
@@ -4090,8 +4115,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l21-3">
-  <div class="item-head"><input type="checkbox" id="c-l21-3"><h3><label for="c-l21-3"><span class="k">L21 · 3</span>Using random</label></h3></div>
+<article class="item" id="c-l21-3" data-id="l21-3">
+  <div class="item-head"><h3><span class="k">L21 · 3</span>Using random</h3></div>
   <p><code>(random n)</code> consumes a positive natural number and produces a whole number from 0 to <b>n − 1</b>.</p>
   <div class="tbl"><table>
     <tr><th>You want</th><th>Write</th></tr>
@@ -4140,8 +4165,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l21-4">
-  <div class="item-head"><input type="checkbox" id="c-l21-4"><h3><label for="c-l21-4"><span class="k">L21 · 4</span>A simulation: the random walk</label></h3></div>
+<article class="item" id="c-l21-4" data-id="l21-4">
+  <div class="item-head"><h3><span class="k">L21 · 4</span>A simulation: the random walk</h3></div>
   <p>From Alan Turing's 1950 manual: starting at a street corner, walk one block north, south, east or west at random, 20 times. What's the chance of coming back to where you started? Run it many times and count.</p>
 <pre class="code" data-run>;; Move one block in a random direction.
 ;; random-move: (list Int Int) -&gt; (list Int Int)
@@ -4186,6 +4211,7 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l21"><span>Finished L21: Random</span></label>
 </section>
 
 <!-- ===================== L22 ===================== -->
@@ -4200,8 +4226,8 @@ A has a path: (A D F H)</pre>
   <li>You do <b>not</b> need spellings, specific dates or sketches of proofs</li>
 </ul></div>
 
-<article class="item" data-id="l22-1">
-  <div class="item-head"><input type="checkbox" id="c-l22-1"><h3><label for="c-l22-1"><span class="k">L22 · 1</span>Calculation</label></h3></div>
+<article class="item" id="c-l22-1" data-id="l22-1">
+  <div class="item-head"><h3><span class="k">L22 · 1</span>Calculation</h3></div>
   <div class="tbl"><table>
     <tr><th>Who</th><th>What they did</th></tr>
     <tr><td>Babylonians (about 2000 BCE)</td><td>clay tablets with mathematics in <b>base 60</b>, for inventories and taxes</td></tr>
@@ -4213,8 +4239,8 @@ A has a path: (A D F H)</pre>
   </table></div>
 </article>
 
-<article class="item" data-id="l22-2">
-  <div class="item-head"><input type="checkbox" id="c-l22-2"><h3><label for="c-l22-2"><span class="k">L22 · 2</span>Hilbert's three questions</label></h3></div>
+<article class="item" id="c-l22-2" data-id="l22-2">
+  <div class="item-head"><h3><span class="k">L22 · 2</span>Hilbert's three questions</h3></div>
   <p>David Hilbert wanted all of mathematics on a formal basis. He hoped the answer to each of these was "yes". They all turned out to be <b>no</b>.</p>
   <div class="tbl"><table>
     <tr><th>Question</th><th>Meaning</th><th>Who answered</th></tr>
@@ -4230,8 +4256,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l22-3">
-  <div class="item-head"><input type="checkbox" id="c-l22-3"><h3><label for="c-l22-3"><span class="k">L22 · 3</span>The lambda calculus</label></h3></div>
+<article class="item" id="c-l22-3" data-id="l22-3">
+  <div class="item-head"><h3><span class="k">L22 · 3</span>The lambda calculus</h3></div>
   <p>Alonzo Church, with his student Stephen Kleene, built a model of computation out of nothing but one-argument functions. You know its two rules: <b>α-conversion</b> (renaming, L16) and <b>β-reduction</b> (substitution, L17). With some care it can do numbers, Booleans, conditionals and recursion, so it's a general model of computation.</p>
   <h4>Numbers from functions</h4>
   <p>The number n is represented by a function that takes <code>f</code> and gives back "do f, n times".</p>
@@ -4253,8 +4279,8 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
-<article class="item" data-id="l22-4">
-  <div class="item-head"><input type="checkbox" id="c-l22-4"><h3><label for="c-l22-4"><span class="k">L22 · 4</span>The birth of computer science, and programming</label></h3></div>
+<article class="item" id="c-l22-4" data-id="l22-4">
+  <div class="item-head"><h3><span class="k">L22 · 4</span>The birth of computer science, and programming</h3></div>
   <div class="tbl"><table>
     <tr><th>Who</th><th>What they did</th></tr>
     <tr><td>Alonzo Church</td><td><b>lambda calculus</b>; proved mathematics isn't decidable</td></tr>
@@ -4281,6 +4307,7 @@ A has a path: (A D F H)</pre>
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l22"><span>Finished L22: History</span></label>
 </section>
 
 <!-- ===================== L23 ===================== -->
@@ -4298,8 +4325,8 @@ A has a path: (A D F H)</pre>
   <li>What a busy beaver is</li>
 </ul></div>
 
-<article class="item" data-id="l23-1">
-  <div class="item-head"><input type="checkbox" id="c-l23-1"><h3><label for="c-l23-1"><span class="k">L23 · 1</span>Turing machines</label></h3></div>
+<article class="item" id="c-l23-1" data-id="l23-1">
+  <div class="item-head"><h3><span class="k">L23 · 1</span>Turing machines</h3></div>
   <p>A Turing machine is a mathematical model of mechanical computation. It has:</p>
   <ul>
     <li>a <b>tape</b> divided into cells, each holding one symbol (here 0 or 1), unbounded in both directions;</li>
@@ -4336,8 +4363,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   </div>
 </article>
 
-<article class="item" data-id="l23-2">
-  <div class="item-head"><input type="checkbox" id="c-l23-2"><h3><label for="c-l23-2"><span class="k">L23 · 2</span>The halting problem</label></h3></div>
+<article class="item" id="c-l23-2" data-id="l23-2">
+  <div class="item-head"><h3><span class="k">L23 · 2</span>The halting problem</h3></div>
   <p><b>The question:</b> given a machine and its input, is there a procedure that always tells you whether the machine will eventually halt?</p>
   <p><b>The answer:</b> no. The halting problem is <b>undecidable</b>. You can't just run it and see: if it hasn't stopped yet, you don't know whether it's about to.</p>
   <div class="note steps"><span class="lbl">Steps: Turing's proof, in outline</span>
@@ -4361,8 +4388,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   </div>
 </article>
 
-<article class="item" data-id="l23-3">
-  <div class="item-head"><input type="checkbox" id="c-l23-3"><h3><label for="c-l23-3"><span class="k">L23 · 3</span>A Turing machine in Racket</label></h3></div>
+<article class="item" id="c-l23-3" data-id="l23-3">
+  <div class="item-head"><h3><span class="k">L23 · 3</span>A Turing machine in Racket</h3></div>
   <p>The transition table is an association list whose key is a (state, symbol) pair.</p>
 <pre class="code" data-run>;; A Digit is (anyof 0 1)
 ;; A Direction is (anyof 'right 'left)
@@ -4421,8 +4448,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <p>This is generative, accumulative recursion, and it might never stop. It can't come with a proof that it terminates, because that would solve the halting problem.</p>
 </article>
 
-<article class="item" data-id="l23-4">
-  <div class="item-head"><input type="checkbox" id="c-l23-4"><h3><label for="c-l23-4"><span class="k">L23 · 4</span>Busy beavers</label></h3></div>
+<article class="item" id="c-l23-4" data-id="l23-4">
+  <div class="item-head"><h3><span class="k">L23 · 4</span>Busy beavers</h3></div>
   <p>For machines with n states (not counting halt), started on a tape of 0s, which one takes the <b>most steps</b> but still halts? That machine is the <b>busy beaver</b>, and its number of steps is BB(n).</p>
   <div class="tbl"><table>
     <tr><th>n</th><th>BB(n)</th></tr>
@@ -4443,8 +4470,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
 (check-expect (run machine3) 21)</pre>
 </article>
 
-<article class="item" data-id="l23-5">
-  <div class="item-head"><input type="checkbox" id="c-l23-5"><h3><label for="c-l23-5"><span class="k">L23 · 5</span>Back to L04: numbers, cond and recursion are enough</label></h3></div>
+<article class="item" id="c-l23-5" data-id="l23-5">
+  <div class="item-head"><h3><span class="k">L23 · 5</span>Back to L04: numbers, cond and recursion are enough</h3></div>
   <p>L04 claimed that with arbitrarily large numbers, conditional expressions and recursion, we can compute anything a computer can. Here's the demonstration: a Turing machine without any lists.</p>
   <ol>
     <li><b>The tape.</b> A list of 0s and 1s is the digits of a binary number, so a Nat can hold it, with the cell nearest the head as the last digit.</li>
@@ -4478,6 +4505,7 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   </div>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-l23"><span>Finished L23: Complete</span></label>
 </section>
 
 <!-- ===================== DESIGN RECIPE & STYLE ===================== -->
@@ -4498,8 +4526,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <li>Layout: comments, indentation, names, constants</li>
 </ul></div>
 
-<article class="item" data-id="dr-1">
-  <div class="item-head"><input type="checkbox" id="c-dr-1"><h3><label for="c-dr-1"><span class="k">Recipe · 1</span>A complete answer, top to bottom</label></h3></div>
+<article class="item" id="c-dr-1" data-id="dr-1">
+  <div class="item-head"><h3><span class="k">Recipe · 1</span>A complete answer, top to bottom</h3></div>
   <p>This is what one assignment file looks like with every piece in place. Copy the shape.</p>
   <pre class="code" data-run>;;
 ;; ***************************************************
@@ -4554,8 +4582,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="note tip"><span class="lbl">Shortcut: the order you write in isn't the order on the page</span><p>You <i>write</i> purpose → contract and header → examples → body → extra tests. On the page the examples just sit with the other tests below the definition, as the slides show. Racket runs every test after all the definitions, so where a test sits doesn't change whether it runs.</p></div>
 </article>
 
-<article class="item" data-id="dr-2">
-  <div class="item-head"><input type="checkbox" id="c-dr-2"><h3><label for="c-dr-2"><span class="k">Recipe · 2</span>Writing the purpose</label></h3></div>
+<article class="item" id="c-dr-2" data-id="dr-2">
+  <div class="item-head"><h3><span class="k">Recipe · 2</span>Writing the purpose</h3></div>
   <p>The purpose says what the function does: what it produces and what it consumes, wherever the contract alone doesn't make that clear. It is graded on its own (5% by default).</p>
   <div class="note steps"><span class="lbl">Steps</span><ol>
     <li>Start with a verb that names the output: <i>Compute</i>, <i>Count</i>, <i>Produce</i>, <i>Determine if</i>, <i>Insert</i>, <i>Filter</i>, <i>Convert</i>. For a predicate, a yes/no question works too: <code>;; Are two strings equal?</code></li>
@@ -4574,8 +4602,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="note exam"><span class="lbl">On the exam</span><p>If the function only works on a non-empty list (largest, last, smallest), L07 says the purpose must say so, and the contract needs a Requires line as well. If an exam question already gives you the purpose or header, copy its names exactly.</p></div>
 </article>
 
-<article class="item" data-id="dr-3">
-  <div class="item-head"><input type="checkbox" id="c-dr-3"><h3><label for="c-dr-3"><span class="k">Recipe · 3</span>Writing the contract and Requires</label></h3></div>
+<article class="item" id="c-dr-3" data-id="dr-3">
+  <div class="item-head"><h3><span class="k">Recipe · 3</span>Writing the contract and Requires</h3></div>
   <pre class="code">;; name: Type1 Type2 -&gt; ResultType
 ;; Requires: a condition the types can't express</pre>
   <ul>
@@ -4617,8 +4645,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   </ul></div>
 </article>
 
-<article class="item" data-id="dr-4">
-  <div class="item-head"><input type="checkbox" id="c-dr-4"><h3><label for="c-dr-4"><span class="k">Recipe · 4</span>Picking the template (step 4)</label></h3></div>
+<article class="item" id="c-dr-4" data-id="dr-4">
+  <div class="item-head"><h3><span class="k">Recipe · 4</span>Picking the template (step 4)</h3></div>
   <p>The input's shape picks the template. Copy the template, rename it to your function and parameters, then fill the blanks with the four questions from <a href="#l06">L06 · 1</a>.</p>
   <div class="tbl"><table>
     <tr><th>The input is …</th><th>Template</th><th>Base case</th></tr>
@@ -4642,8 +4670,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="note tip"><span class="lbl">Shortcut</span><p>Once the template is chosen, the <a href="#patterns">Pattern library</a> usually has the filled-in shape for the question's wording.</p></div>
 </article>
 
-<article class="item" data-id="dr-5">
-  <div class="item-head"><input type="checkbox" id="c-dr-5"><h3><label for="c-dr-5"><span class="k">Recipe · 5</span>How to format a test</label></h3></div>
+<article class="item" id="c-dr-5" data-id="dr-5">
+  <div class="item-head"><h3><span class="k">Recipe · 5</span>How to format a test</h3></div>
   <pre class="code">(check-expect  (function-call …)  expected-value)
 (check-within  (function-call …)  expected-value  delta)</pre>
   <ul>
@@ -4677,8 +4705,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
 (check-expect (factorial 3) (* 3 2 1))        ; works, but just write 6</pre></div>
 </article>
 
-<article class="item" data-id="dr-6">
-  <div class="item-head"><input type="checkbox" id="c-dr-6"><h3><label for="c-dr-6"><span class="k">Recipe · 6</span>Which tests to write, and how many</label></h3></div>
+<article class="item" id="c-dr-6" data-id="dr-6">
+  <div class="item-head"><h3><span class="k">Recipe · 6</span>Which tests to write, and how many</h3></div>
   <p>The minimum for assignments is <b>full coverage</b>: after running, no code is highlighted. In the slides' words, it's hard to test too much. Coverage is 10% of the marks by default, and hidden tests decide the other 80%, so your own tests are how you find bugs first.</p>
   <div class="note steps"><span class="lbl">Steps: build the test list</span><ol>
     <li>Turn every example in the question into a <code>check-expect</code> first.</li>
@@ -4713,8 +4741,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="note exam"><span class="lbl">On the exam</span><p>When a question asks for a fixed number of tests, make each one take a <b>different path</b> through the <code>cond</code>. Three tests that all take the same branch show very little.</p></div>
 </article>
 
-<article class="item" data-id="dr-7">
-  <div class="item-head"><input type="checkbox" id="c-dr-7"><h3><label for="c-dr-7"><span class="k">Recipe · 7</span>Data definitions, helpers and wrappers</label></h3></div>
+<article class="item" id="c-dr-7" data-id="dr-7">
+  <div class="item-head"><h3><span class="k">Recipe · 7</span>Data definitions, helpers and wrappers</h3></div>
   <h4>Data definitions</h4>
   <pre class="code">;; A Point is an (x, y) point in the Cartesian coordinate system
 ;; A Point is a (cons Num (cons Num empty))
@@ -4758,8 +4786,8 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   </ul>
 </article>
 
-<article class="item" data-id="dr-8">
-  <div class="item-head"><input type="checkbox" id="c-dr-8"><h3><label for="c-dr-8"><span class="k">Recipe · 8</span>Layout: comments, indentation, names, constants</label></h3></div>
+<article class="item" id="c-dr-8" data-id="dr-8">
+  <div class="item-head"><h3><span class="k">Recipe · 8</span>Layout: comments, indentation, names, constants</h3></div>
   <ul>
     <li><b>Comments:</b> <code>;;</code> for a whole line, a single <code>;</code> after code on the same line.</li>
     <li><b>Line length:</b> at most 102 characters, DrRacket's default.</li>
@@ -4790,6 +4818,7 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="tr"><b>Untested helper</b><p>Helpers can skip the purpose and contract, but not coverage.</p></div>
   <div class="tr"><b>Redefining a built-in</b><p>A function named <code>length</code> or <code>remove-all</code> stops the whole file from running.</p></div>
 </div>
+<label class="sec-done"><input type="checkbox" id="done-recipe"><span>Finished: Design recipe &amp; style</span></label>
 </section>
 
 <!-- ===================== PATTERNS ===================== -->
@@ -5094,6 +5123,7 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
 (foldr (lambda (i count) (cond [(one-trial …) (add1 count)] [else count]))
        0 (build-list m (lambda (i) i)))</pre>
 </div>
+<label class="sec-done"><input type="checkbox" id="done-patterns"><span>Finished: Pattern library</span></label>
 </section>
 
 <!-- ===================== STEPPING ===================== -->
@@ -5207,6 +5237,7 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
     <li>Don't use the stepper with abstract list functions: it doesn't treat them as one step consistently.</li>
   </ul>
 </div>
+<label class="sec-done"><input type="checkbox" id="done-stepping"><span>Finished: Stepping rules</span></label>
 </section>
 
 <!-- ===================== TRAPS ===================== -->
@@ -5323,6 +5354,7 @@ halt    … 1  1 [1] 1  0 …             stopped after 6 steps, with four 1s on
   <div class="tr"><b>Two calls, two rolls</b><p>Each <code>(random n)</code> is a new number. Keep one in a <code>local</code>.</p></div>
   <div class="tr"><b>random's range</b><p><code>(random 6)</code> is 0 to 5. A die is <code>(add1 (random 6))</code>.</p></div>
 </div>
+<label class="sec-done"><input type="checkbox" id="done-traps"><span>Finished: Traps and common mistakes</span></label>
 </section>
 
 <!-- ===================== PRACTICE ===================== -->
@@ -6329,6 +6361,7 @@ halt  … 0 1  1 [0] 0  0 …</pre>
   </details>
 </article>
 
+<label class="sec-done"><input type="checkbox" id="done-practice"><span>Finished: Practice problems</span></label>
 </section>
 
 <!-- ===================== ALLOWED ===================== -->
@@ -6365,6 +6398,7 @@ halt  … 0 1  1 [0] 0  0 …</pre>
 </table></div>
 <div class="note trap"><span class="lbl">Not allowed</span><p><code>member?</code>, <code>equal?</code> and anything documented as using <code>equal?</code>; <code>fourth</code> and beyond; <code>λ</code> for <code>lambda</code>, and <code>andmap</code>, <code>ormap</code>, <code>apply</code> or any other higher-order function not on the list; any other string or character function (<code>string-length</code>, <code>substring</code>, <code>char-upcase</code>, …) without explicit permission. Read the whole first page of an assignment or exam for extra restrictions.</p></div>
 <p class="foot">Built from the CS135 Fall 2026 lecture slides L01–L23 and assignments A07–A10. Every runnable code block on this page was checked with Racket 9.3, in the language level its lecture uses: Beginning Student with list abbreviations up to L15, Intermediate Student for L16, and Intermediate Student with lambda from L17.</p>
+<label class="sec-done"><input type="checkbox" id="done-allowed"><span>Finished: Allowed constructs</span></label>
 </section>
 </main>
 </div>
@@ -6402,29 +6436,27 @@ halt  … 0 1  1 [0] 0  0 …</pre>
     pre.innerHTML = out;
   }
 
-  // ---------- topic checklist (saved in this browser only) ----------
+  // ---------- finished sections (saved in this browser only) ----------
   var KEY = "cs135-midterm-guide-v1", saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
-  var boxes = Array.prototype.slice.call(document.querySelectorAll("article.item input[type=checkbox]"));
-  var cnts = document.querySelectorAll("[data-cnt]");
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".sec-done input"));
   function refresh(){
     var done = 0;
     boxes.forEach(function(b){
-      b.closest("article.item").classList.toggle("done", b.checked);
+      var mark = document.querySelector('[data-cnt="' + b.closest("section").id + '"]');
       if (b.checked) done++;
+      mark.classList.toggle("done", b.checked);
+      if (b.checked){ mark.setAttribute("role", "img"); mark.setAttribute("aria-label", "finished"); }
+      else { mark.removeAttribute("role"); mark.removeAttribute("aria-label"); }
     });
-    document.getElementById("progtext").textContent = done + " / " + boxes.length + " topics";
-    document.getElementById("barfill").style.width = (boxes.length ? (done / boxes.length * 100) : 0) + "%";
-    for (var j = 0; j < cnts.length; j++){
-      var sec = document.getElementById(cnts[j].getAttribute("data-cnt"));
-      var bs = sec ? sec.querySelectorAll("article.item input[type=checkbox]") : [];
-      var c = 0; for (var k = 0; k < bs.length; k++) if (bs[k].checked) c++;
-      cnts[j].textContent = c + "/" + bs.length;
-    }
+    document.getElementById("progtext").textContent = done + " / " + boxes.length + " sections";
+    document.getElementById("barfill").style.width = (done / boxes.length * 100) + "%";
   }
   boxes.forEach(function(b){
-    var id = b.closest("article.item").getAttribute("data-id");
-    if (saved[id]) b.checked = true;
+    var sec = b.closest("section"), id = sec.id;
+    // ticks used to be per topic: a section whose topics were all ticked counts as finished
+    var items = Array.prototype.slice.call(sec.querySelectorAll("article.item"));
+    b.checked = id in saved ? !!saved[id] : items.length > 0 && items.every(function(a){ return saved[a.getAttribute("data-id")]; });
     b.addEventListener("change", function(){
       saved[id] = b.checked;
       try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
@@ -6449,7 +6481,7 @@ halt  … 0 1  1 [0] 0  0 …</pre>
       if (!us.length) show = !term || sec.textContent.toLowerCase().indexOf(term) !== -1;
       else { show = false; for (var j = 0; j < us.length; j++) if (!us[j].classList.contains("hidden-by-filter")) { show = true; break; } }
       sec.classList.toggle("hidden-by-filter", !show);
-      var extras = sec.querySelectorAll(".know, .grp");
+      var extras = sec.querySelectorAll(".know, .grp, .sec-done");
       for (var k = 0; k < extras.length; k++) extras[k].classList.toggle("hidden-by-filter", !!term);
       if (show) anyVisible = true;
     });
