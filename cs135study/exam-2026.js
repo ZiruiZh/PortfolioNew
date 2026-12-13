@@ -1,11 +1,10 @@
-/* The CS135 Fall 2026 self-check final: questions, model answers, hidden tests and marking.
-   Needs lab-engine.js. The page itself is exam.html.
-   The PDF gives marks per part but no marking scheme, so the rules in "marking" below are our own. */
+/* Practice final 1: the CS135 Fall 2026 self-check final. Questions, model answers and hidden tests.
+   Marking is in exam-core.js. The PDF gives marks per part but no marking scheme, so the rules are our own. */
 (function (G) {
 'use strict';
 const CS = G.CS;
-const { read, show, listToArray, isList, isNum, Rat, Pair, EMPTY } = CS;
-const t = (call, label) => ({ call, label });
+const { show, listToArray, isList, isNum, Rat } = CS;
+const { t, code, norm, sameBag, noEmpty } = G.ExamKit;
 
 /* ---------------- definitions the exam supplies ---------------- */
 const POINT = `;; Get the x coordinate from a Point.
@@ -134,9 +133,6 @@ const REF = {
 const RANDOM_REF = '(build-list 100 (lambda (i) (add1 (random 100))))';
 
 /* ---------------- comparisons where order doesn't matter ---------------- */
-const key = (a, b) => { const x = show(a), y = show(b); return x < y ? -1 : x > y ? 1 : 0; };
-const norm = v => listToArray(v).slice().sort(key);
-const sameBag = (a, b) => isList(a) && isList(b) && norm(a).map(show).join('|') === norm(b).map(show).join('|');
 // each pair of cards in a fixed order, then the pairs in a fixed order
 const samePairs = (a, b) => {
   const flat = v => isList(v) ? listToArray(v).map(x => isList(x) ? norm(x).map(show).join(' ') : show(x)).sort().join('|') : null;
@@ -152,119 +148,21 @@ const sameVSL = (a, b) => {
 // the same points, at the same distances in the same order (so ties may come out either way)
 const dist2 = p => { const e = isList(p) ? listToArray(p) : []; return e.length === 2 && e.every(isNum) ? e.map(CS.num.toF).reduce((s, x) => s + x * x, 0) : NaN; };
 const sameByDistance = (a, b) => sameBag(a, b) && listToArray(a).map(dist2).join() === listToArray(b).map(dist2).join();
-const noEmpty = v => !(isList(v)) || (v !== EMPTY && listToArray(v).every(noEmpty));
-
-/* ---------------- topics: what each mark is for ---------------- */
-const TOPICS = {
-  sort: { name: 'Sorting', read: ['l18-6', 'l18-4', 'l14-6', 'l08-4'], lab: ['r69', 'r70', 'r21'],
-    tip: 'Sorting by anything other than the values themselves means passing `sort` a `lambda` that compares two elements.' },
-  history: { name: 'History of computing', read: ['l22-1', 'l22-2', 'l22-3', 'l22-4', 'l23-1'], lab: ['r84', 'r85'],
-    tip: 'Learn one line per person: who they were and the one thing the course credits them with.' },
-  notation: { name: 'List notation', read: ['l08-1', 'l05-1', 'l15-5'], lab: ['r16', 'r43', 'r60'],
-    tip: 'Write each nested list in both `cons` and `list` form until you can switch without thinking.' },
-  mixed: { name: 'Comparing mixed data', read: ['l05-3', 'l03-3', 'l15-4'], lab: ['r17', 'r58'],
-    tip: 'When a value can be a number or a symbol, ask which one it is before you compare.' },
-  recipe: { name: 'Purposes and contracts', read: ['dr-2', 'dr-3', 'l17-6'], lab: ['r09', 'r67'],
-    tip: 'These are the cheapest marks on the paper. Read the bold text in the question before you move on.' },
-  allpairs: { name: 'Building all pairs', read: ['l11-3', 'l19-5', 'l09-3'], lab: ['r42', 'r31'],
-    tip: 'Pair the first element with everything after it, then `append` the answer for the rest.' },
-  assoc: { name: 'Association lists', read: ['l12-7', 'l12-6', 'l11-1'], lab: ['r48', 'r49'],
-    tip: 'Insert and look up share one shape: empty, key matches the first entry, otherwise recur on the rest.' },
-  trees: { name: 'General trees', read: ['l15-1', 'l15-2', 'l14-5'], lab: ['r58', 'r59'],
-    tip: 'Write two functions that call each other: one for a tree, one for a list of trees.' },
-  random: { name: 'Random numbers', read: ['l21-3', 'l19-2'], lab: ['r82', 'r83'],
-    tip: '`(random n)` produces 0 to n − 1, so shift the range with `add1` or `+`.' },
-  strings: { name: 'Strings and characters', read: ['l12-4', 'l12-3', 'l17-5'], lab: ['r44', 'r75', 'r46'],
-    tip: 'Turn the string into a list of characters first; after that it is an ordinary list problem.' },
-  alf: { name: 'Abstract list functions', read: ['l19-1', 'l19-4', 'l19-5', 'l19-8'], lab: ['r72', 'r73', 'r74', 'r76', 'r77'],
-    tip: 'For `foldr`, decide what the base is and what one element does to the answer for the rest.' },
-  combine: { name: 'Combining functions', read: ['l19-7', 'l18-5'], lab: ['r71', 'r49', 'r77'],
-    tip: 'Write the plan as a chain of steps in words, then match each step to a function you already have.' }
-};
-
-// headings of the guide sections and lab problems the topics link to
-const READS = {
-  'dr-2': ['Recipe 2', 'Writing the purpose'],
-  'dr-3': ['Recipe 3', 'Writing the contract and Requires'],
-  'l03-3': ['L03.3', 'Symbols: Sym, symbol?, symbol=?'],
-  'l05-1': ['L05.1', 'The list operations'],
-  'l05-3': ['L05.3', 'Design recipe with composite data: playing cards'],
-  'l08-1': ['L08.1', 'List abbreviations'],
-  'l08-4': ['L08.4', 'Linear vs quadratic vs exponential'],
-  'l09-3': ['L09.3', 'Appending one list to another'],
-  'l11-1': ['L11.1', 'A list of points: polygon perimeter'],
-  'l11-3': ['L11.3', 'Subsets: solve the rest, then expand with the first'],
-  'l12-3': ['L12.3', 'Converting between strings and lists of characters'],
-  'l12-4': ['L12.4', 'Processing strings as lists of characters'],
-  'l12-6': ['L12.6', 'The dictionary abstract data type'],
-  'l12-7': ['L12.7', 'Association lists'],
-  'l14-5': ['L14.5', 'Mutual recursion'],
-  'l14-6': ['L14.6', 'Merge sort'],
-  'l15-1': ['L15.1', 'Nested lists as trees: NTree'],
-  'l15-2': ['L15.2', 'The NTree question bank'],
-  'l15-4': ['L15.4', 'Atoms and (listof Any)'],
-  'l15-5': ['L15.5', 'Reading quote notation'],
-  'l17-5': ['L17.5', 'filter'],
-  'l17-6': ['L17.6', 'Reading contracts for higher-order functions'],
-  'l18-4': ['L18.4', 'Stable sorting'],
-  'l18-5': ['L18.5', 'Sorting on several keys'],
-  'l18-6': ['L18.6', 'The built-in sort'],
-  'l19-1': ['L19.1', 'The five abstract list functions'],
-  'l19-2': ['L19.2', 'build-list'],
-  'l19-4': ['L19.4', 'foldr'],
-  'l19-5': ['L19.5', 'Building lists with foldr'],
-  'l19-7': ['L19.7', 'Combining them'],
-  'l19-8': ['L19.8', '"Without recursion", and stepping'],
-  'l21-3': ['L21.3', 'Using random'],
-  'l22-1': ['L22.1', 'Calculation'],
-  'l22-2': ['L22.2', 'Hilbert\'s three questions'],
-  'l22-3': ['L22.3', 'The lambda calculus'],
-  'l22-4': ['L22.4', 'The birth of computer science, and programming'],
-  'l23-1': ['L23.1', 'Turing machines']
-};
-const LABS = {
-  r09: 'A precise contract',
-  r16: 'first, rest and friends',
-  r17: 'Scoring a hand',
-  r21: 'Sort by length (stable)',
-  r31: 'Symmetric difference',
-  r42: 'All pairs',
-  r43: 'Lists of lists',
-  r44: 'Counting a character',
-  r46: 'Replace the spaces',
-  r48: 'Bump a count',
-  r49: 'Word counts',
-  r58: 'Every string, however deep',
-  r59: 'A new operator for eval',
-  r60: 'Quoted lists',
-  r67: 'A contract with functions in it',
-  r69: 'Sorting',
-  r70: 'Short words first',
-  r71: 'A pipeline of functions',
-  r72: 'What does it produce?',
-  r73: 'Pick the right tool',
-  r74: 'Order total',
-  r75: 'Acronyms',
-  r76: 'Checkerboard',
-  r77: 'Longest streak',
-  r82: 'Random in a range',
-  r83: 'Chance',
-  r84: 'Who was it?',
-  r85: 'Turing machines'
-};
+// 100 whole numbers from 1 to 100, not all the same: a mark for each
+function judge100(run) {
+  const runs = run(null, 25), lists = runs.map(v => isList(v) ? listToArray(v) : null), msgs = [];
+  if (lists.some(l => !l)) return { got: 0, msgs: ['this produces `' + show(runs[0]).slice(0, 40) + '`, which isn\'t a list'] };
+  let got = 0;
+  if (lists.every(l => l.length === 100)) got++; else msgs.push('the list has ' + lists[0].length + ' elements, not 100');
+  const all = [].concat(...lists), nums = all.every(v => v instanceof Rat && v.d === 1n);
+  const distinct = new Set(all.map(show)).size, spread = lists[0].length < 2 || new Set(lists[0].map(show)).size > 1;
+  if (nums && distinct > 1 && spread) got++; else msgs.push(!nums ? 'not every element is a whole number' : 'every element in the list is the same');
+  const vals = nums ? all.map(v => Number(v.n)) : [], lo = Math.min(...vals), hi = Math.max(...vals);
+  if (nums && vals.length >= 1000 && lo === 1 && hi === 100 && spread) got++; else if (nums && vals.length && spread) msgs.push('the numbers run from ' + lo + ' to ' + hi + ', not 1 to 100');
+  return { got, msgs, good: 'Correct: 100 random numbers from 1 to 100.' };
+}
 
 /* ---------------- the questions ---------------- */
-const CONSTRUCTS = `( ) [ ] + - * / = < > <= >= ; '
-abs acos add1 and append asin atan boolean? build-list char? char=?
-char<? check-expect check-within cond cons cons? cos define e else
-empty empty? even? exp expt false filter first foldl foldr inexact?
-lambda length list list? local log map max min not number? odd? or
-pi quotient random remainder rest reverse second sin sort sqr sqrt
-string? string=? string<? string->list list->string string-append
-sub1 symbol? symbol=? tan third true zero?`;
-
-const code = (id, marks, name, text, o) => Object.assign({ id, marks, kind: 'code', name, text, starter: '', given: '', uses: [] }, o);
-
 const QUESTIONS = [
   { n: 1, marks: 2, parts: [
     { id: '1', marks: 2, kind: 'pick', topic: 'sort',
@@ -277,19 +175,19 @@ const QUESTIONS = [
     { id: '2', marks: 3, kind: 'match', topic: 'history',
       text: 'Consider the following list of major contributions to computer science. Match each contribution with the person who made it.',
       options: ['wrote articles explaining the operation and use of the Analytical Engine', 'developed a model of computation that used an unbounded "tape" and a finite control', 'constructed the first compiler while working for the American Navy', 'developed the λ calculus', 'developed Lisp, a predecessor of Racket', 'posed an important set of mathematical questions'],
-      people: ['Grace Hopper', 'John McCarthy', 'David Hilbert', 'Alan Turing', 'Alonzo Church', 'Ada Augusta Byron (also known as Ada Lovelace)'],
+      rows: ['Grace Hopper', 'John McCarthy', 'David Hilbert', 'Alan Turing', 'Alonzo Church', 'Ada Augusta Byron (also known as Ada Lovelace)'],
       answer: [2, 4, 5, 1, 3, 0] }] },
 
   { n: 3, marks: 5, intro: 'Suppose you are given the following definitions:\n```\n' + MYLISTS + '\n```', parts: [
-    { id: '3a', marks: 1, kind: 'expr', topic: 'notation', text: 'Using the abbreviated list notation (i.e. `(list ...)`), give an equivalent expression for `mylist1`. Your expression must not contain `cons` or use quote notation.',
+    { id: '3a', marks: 1, kind: 'expr', topic: 'notation', defs: MYLISTS, text: 'Using the abbreviated list notation (i.e. `(list ...)`), give an equivalent expression for `mylist1`. Your expression must not contain `cons` or use quote notation.',
       want: 'mylist1', only: ['list', 'empty'], noQuote: 'all', model: '(list 1 (list 2) 3 4)' },
-    { id: '3b', marks: 1, kind: 'expr', topic: 'notation', text: 'Using the constructor `cons`, give an equivalent expression for `mylist2`. Your expression must not contain `list` or use quote notation.',
+    { id: '3b', marks: 1, kind: 'expr', topic: 'notation', defs: MYLISTS, text: 'Using the constructor `cons`, give an equivalent expression for `mylist2`. Your expression must not contain `list` or use quote notation.',
       want: 'mylist2', only: ['cons', 'empty'], noQuote: 'lists', model: "(cons (cons 1 (cons 2 empty))\n      (cons (cons 'a (cons (cons 'b empty) empty))\n            (cons empty empty)))" },
-    { id: '3c', marks: 1, kind: 'expr', topic: 'notation', text: 'What value does `(first (rest mylist1))` produce? You can use any notation.',
+    { id: '3c', marks: 1, kind: 'expr', topic: 'notation', defs: MYLISTS, text: 'What value does `(first (rest mylist1))` produce? You can use any notation.',
       want: '(first (rest mylist1))', value: true, model: '(list 2)' },
-    { id: '3d', marks: 1, kind: 'expr', topic: 'notation', text: 'Write an expression using only `mylist2`, `first` and `rest` that produces the value `2`. You may use `first` and `rest` multiple times, if you wish.',
+    { id: '3d', marks: 1, kind: 'expr', topic: 'notation', defs: MYLISTS, text: 'Write an expression using only `mylist2`, `first` and `rest` that produces the value `2`. You may use `first` and `rest` multiple times, if you wish.',
       want: '2', only: ['mylist2', 'first', 'rest'], noQuote: 'all', noLiterals: true, model: '(first (rest (first mylist2)))' },
-    { id: '3e', marks: 1, kind: 'expr', topic: 'notation', text: "Write an expression using only `mylist2`, `first` and `rest` that produces the value `'b`. You may use `first` and `rest` multiple times, if you wish.",
+    { id: '3e', marks: 1, kind: 'expr', topic: 'notation', defs: MYLISTS, text: "Write an expression using only `mylist2`, `first` and `rest` that produces the value `'b`. You may use `first` and `rest` multiple times, if you wish.",
       want: "'b", only: ['mylist2', 'first', 'rest'], noQuote: 'all', noLiterals: true, model: '(first (first (rest (first (rest mylist2)))))' }] },
 
   { n: 4, marks: 7, last: true, parts: [
@@ -402,7 +300,7 @@ The test case below illustrates what one possible solution would produce, but th
 \`\`\``,
       { topic: 'allpairs', given: CARD, uses: ['same-ranks?'], same: samePairs,
         contract: { marks: 2, accept: ['Hand -> (listof (list Card Card))', 'Hand -> (listof (listof Card))'],
-          types: { Suit: "(anyof 'spade 'heart 'diamond 'club)", Rank: "(anyof 2 3 4 5 6 7 8 9 10 'jack 'queen 'king 'ace)", Card: '(list Suit Rank)', Hand: '(listof Card)' } },
+          types: { Suit: "(anyof 'spade 'heart 'diamond 'club)", Rank: "(anyof 2 3 4 5 6 7 8 9 10 'jack 'queen 'king 'ace)", Card: '(list Suit Rank)', Hand: '(listof Card)' }, params: ['hand'] },
         tests: [
         t("(pairs (list (list 'heart 10) (list 'heart 2) (list 'club 2) (list 'heart 3) (list 'spade 2) (list 'club 10)))", 'the example from the question'),
         t('(pairs empty)', 'an empty hand'),
@@ -569,7 +467,7 @@ ${NTEG}
         notes: 'There are three cases for the trees: two numbers, one of each, two lists. There are three more for the lists: both empty, one empty, neither.' })] },
 
   { n: 9, marks: 23, intro: 'You cannot use any kind of recursion, including mutual recursion, to answer any of the parts of this question. For this question only, you cannot reuse functions written elsewhere in the exam. Apart from these restrictions, you can use any of the allowed constructs listed in the instructions, **especially** the abstract list functions.', parts: [
-    { id: '9a', marks: 3, kind: 'random', topic: 'random', text: 'Write an expression that generates a list of 100 random numbers between 1 and 100.', model: RANDOM_REF,
+    { id: '9a', marks: 3, kind: 'sim', topic: 'random', noRec: true, judge: judge100, text: 'Write an expression that generates a list of 100 random numbers between 1 and 100.', model: RANDOM_REF,
       notes: '`(random 100)` produces 0 to 99, so add 1. `build-list` ignores its position here, but the `lambda` must still take it.' },
     code('9b', 5, 'zzz', `Write a function \`zzz\` that consumes a string and counts the number of times the character "z" or "Z" appears in it (i.e., both lower and upper case). Remember that you are limited to the list of allowed constructs.
 \`\`\`
@@ -654,298 +552,8 @@ ${NTEG}
         notes: 'After comparing lengths, `foldr` can walk both lists at once. Folding from the right lets the leftmost difference have the final say.' })] }
 ];
 
-const PARTS = new Map();
-QUESTIONS.forEach(q => q.parts.forEach((p, i) => { p.q = q.n; p.letter = q.parts.length > 1 ? p.id.slice(-1) : ''; PARTS.set(p.id, p); }));
-// which part each required function belongs to
-const HOME = {}; PARTS.forEach(p => { if (p.kind === 'code') HOME[p.name] = p.id; });
-
-/* ---------------- working with the source of an answer ---------------- */
-// remove comments and line breaks, so code can sit in front of the answer without moving its line numbers
-function oneLine(src) {
-  let out = '', i = 0;
-  while (i < src.length) {
-    const c = src[i];
-    if (c === '"') { let j = i + 1; while (j < src.length && src[j] !== '"') j += src[j] === '\\' ? 2 : 1; out += src.slice(i, j + 1); i = j + 1; continue; }
-    if (c === '#' && src[i + 1] === '\\') { out += src.slice(i, i + 3); i += 3; continue; }
-    if (c === ';') { while (i < src.length && src[i] !== '\n') i++; continue; }
-    out += c === '\n' ? ' ' : c; i++;
-  }
-  return out.replace(/ {2,}/g, ' ').trim();
-}
-const isBlank = src => !oneLine(src || '').trim();
-const tryRead = src => { try { return read(src).forms; } catch (e) { return null; } };
-// name -> {text, uses, fn} for each top-level define
-function defsOf(src) {
-  const out = new Map();
-  (tryRead(src) || []).forEach(f => {
-    if (f.type !== 'list' || !f.items[0] || f.items[0].name !== 'define' || !f.items[1]) return;
-    const h = f.items[1], name = h.type === 'list' ? (h.items[0] || {}).name : h.name;
-    if (name) out.set(name, { text: oneLine(src.slice(f.s, f.e)), uses: namesIn(f), fn: h.type === 'list' || /^\(define \S+ \((lambda|λ)/.test(oneLine(src.slice(f.s, f.e))) });
-  });
-  return out;
-}
-function namesIn(n, acc) { acc = acc || new Set(); if (n.type === 'id') acc.add(n.name); else if (n.type === 'list') n.items.forEach(c => namesIn(c, acc)); return acc; }
-// the definitions an answer needs but doesn't contain, looked up in the given pools in order
-function supportFor(src, pools) {
-  const own = defsOf(src), got = new Map(), todo = [];
-  (tryRead(src) || []).forEach(f => todo.push(...namesIn(f)));
-  while (todo.length) {
-    const n = todo.pop();
-    if (own.has(n) || got.has(n)) continue;
-    const pool = pools.find(p => p.has(n));
-    if (!pool) continue;
-    const d = pool.get(n); got.set(n, d); todo.push(...d.uses);
-  }
-  // functions first: a constant may be computed with them
-  const list = Array.from(got.values()).reverse();
-  return { text: list.filter(d => d.fn).concat(list.filter(d => !d.fn)).map(d => d.text).join(' '), names: Array.from(got.keys()) };
-}
-// add or remove closing brackets, one top-level form at a time; null if that isn't the problem
-function fixBrackets(src) {
-  if (tryRead(src)) return null;
-  const chunks = []; let cur = [];
-  src.split('\n').forEach(l => { if (/^[(;]/.test(l) && cur.length) { chunks.push(cur); cur = []; } cur.push(l); });
-  chunks.push(cur);
-  const out = chunks.map(c => {
-    const text = c.join('\n'), open = []; let res = '', i = 0;
-    while (i < text.length) {
-      const ch = text[i];
-      if (ch === '"') { let j = i + 1; while (j < text.length && text[j] !== '"') j += text[j] === '\\' ? 2 : 1; res += text.slice(i, j + 1); i = j + 1; continue; }
-      if (ch === '#' && text[i + 1] === '\\') { res += text.slice(i, i + 3); i += 3; continue; }
-      if (ch === ';') { while (i < text.length && text[i] !== '\n') res += text[i++]; continue; }
-      if (ch === '(' || ch === '[') { open.push(ch === '(' ? ')' : ']'); res += ch; }
-      else if (ch === ')' || ch === ']') { if (open.length) res += open.pop(); }
-      else res += ch;
-      i++;
-    }
-    if (!open.length) return res;
-    const tail = /\s*$/.exec(res)[0];
-    return res.slice(0, res.length - tail.length) + open.reverse().join('') + tail;
-  }).join('\n');
-  return tryRead(out) ? out : null;
-}
-
-/* ---------------- marking ---------------- */
-const BANS = ['char<=?', 'char>?', 'char>=?', 'string<=?', 'string>?', 'string>=?'];
-const half = x => Math.round(x * 2) / 2;
-const listing = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-const REFPOOL = new Map(); Object.values(REF).forEach(src => defsOf(src).forEach((d, n) => REFPOOL.set(n, d)));
-// definitions the exam supplies, for borrowed functions that rely on them
-const GIVENS = defsOf([POINT, CARD, MYLISTS, MYVSL, NTEG].join('\n'));
-const specs = new Map();
-function specFor(part) {
-  if (specs.has(part.id)) return specs.get(part.id);
-  const given = part.given ? oneLine(part.given) + ' ' : '';
-  const s = supportFor(REF[part.name], [defsOf(part.given), GIVENS, REFPOOL]);
-  const extra = s.names.filter(n => !defsOf(part.given).has(n));
-  const ref = given + extra.map(n => (GIVENS.get(n) || REFPOOL.get(n)).text).join(' ') + '\n' + REF[part.name];
-  const spec = { id: 'final-' + part.id, kind: 'write', isl: true, level: 23, title: part.name, fns: [{ name: part.name }], ref, tests: part.tests, same: part.same, valid: part.valid,
-    rules: part.noRec ? 'none' : 'any', bans: BANS, banWhy: 'it isn\'t on this exam\'s list of allowed constructs.' };
-  specs.set(part.id, spec);
-  return spec;
-}
-// Passing tests that a constant answer such as false would also pass earn nothing.
-function freeTests(tests) {
-  const count = {}; tests.forEach(x => { count[x.expected] = (count[x.expected] || 0) + 1; });
-  const most = Math.max(...Object.values(count));
-  return most > 1 ? most : 0;
-}
-function testFraction(tests) {
-  const free = freeTests(tests), passed = tests.filter(x => x.pass).length;
-  return Math.max(0, (passed - free) / (tests.length - free));
-}
-// Other answers this one may call: not from other questions for Question 9, as the exam says.
-function otherAnswers(part, answers) {
-  const pool = new Map();
-  PARTS.forEach(p => {
-    if (p.kind !== 'code' || p.id === part.id || (part.noRec && p.q !== part.q)) return;
-    const src = answers[p.id]; if (!src) return;
-    defsOf(tryRead(src) ? src : fixBrackets(src) || '').forEach((d, n) => { if (!pool.has(n)) pool.set(n, d); });
-  });
-  return pool;
-}
-function runCode(part, src, pools) {
-  const spec = specFor(part), given = defsOf(part.given), own = defsOf(src);
-  const sup = supportFor(src, [given].concat(pools, part.noRec ? [] : [GIVENS]));
-  // the question's own definitions are always there, unless the answer repeats them
-  const missing = Array.from(given).filter(([n]) => !own.has(n) && !sup.names.includes(n)).map(([, d]) => d.text).join(' ');
-  const before = [missing, sup.text].filter(Boolean).join(' ');
-  const full = before ? before + ' ' + src : src, shift = full.length - src.length;
-  const r = CS.grade.gradeWrite(Object.assign({}, spec, { from: shift }), full, { recipe: false });
-  (r.marks || []).forEach(m => { if (m.s !== undefined) { m.s -= shift; m.e -= shift; } });
-  r.marks = (r.marks || []).filter(m => m.kind !== 'uncovered' && !(m.s < 0));
-  r.borrowed = sup.names.filter(n => !given.has(n) && !GIVENS.has(n));
-  return r;
-}
-function commentLines(src) { return src.split('\n').filter(l => /^\s*;/.test(l)).map(l => l.replace(/^\s*;+\s?/, '').trim()).filter(Boolean); }
-function markPurpose(part, src) {
-  const said = commentLines(src).filter(l => !/(->|→)/.test(l) && !/^requires?\b/i.test(l)).join(' ');
-  const words = said.split(/\s+/).filter(Boolean).length;
-  if (!words) return { got: 0, msg: 'No purpose found. The question asks for one in bold.' };
-  if (words < 4) return { got: part.purpose / 2, msg: 'The purpose is too short to say what the function produces.' };
-  return { got: part.purpose, msg: 'Purpose included. Compare its wording with the model answer.' };
-}
-function markContract(part, src) {
-  const c = part.contract, line = commentLines(src).find(l => /(->|→)/.test(l));
-  if (!line) return { got: 0, msg: 'No contract found. The question asks for one in bold.' };
-  const pc = CS.parseContract(line, c.types);
-  if (pc.error) return { got: 0, msg: 'The contract can\'t be read: ' + pc.error };
-  const cmp = CS.compareContract(pc, c.accept, c.types, ['hand']);
-  if (cmp.ok && !pc.notes.length) return { got: c.marks, msg: 'The contract is right.' };
-  return { got: c.marks / 2, msg: cmp.ok ? pc.notes[0] : 'The contract isn\'t quite right. A precise one is `' + part.name + ': ' + c.accept[0] + '`.' };
-}
-
-function markCode(part, answers) {
-  const raw = answers[part.id] || '';
-  const bonus = (part.purpose || 0) + (part.contract ? part.contract.marks : 0), max = part.marks - bonus;
-  const out = { got: 0, max: part.marks, lost: [], notes: [], code: { got: 0, max } };
-  if (isBlank(raw)) out.blank = true;
-  if (bonus) {
-    const m = out.blank && !commentLines(raw).length ? { got: 0, msg: '' } : part.purpose ? markPurpose(part, raw) : markContract(part, raw);
-    out.recipe = { got: m.got, max: bonus, msg: m.msg };
-    if (m.got < bonus) out.lost.push({ why: out.blank ? 'blank' : 'recipe', marks: bonus - m.got });
-  }
-  if (out.blank) { out.lost.push({ why: 'blank', marks: max }); out.got = out.recipe ? out.recipe.got : 0; out.summary = 'No answer.'; return out; }
-  let src = raw, off = 0;
-  const fixed = fixBrackets(raw);
-  if (fixed) { src = fixed; off = 1; }
-  // first with the functions you wrote elsewhere, then with correct ones: a mistake is only paid for once
-  const mine = otherAnswers(part, answers), model = new Map(Array.from(REFPOOL).filter(([n]) => n !== part.name && (!part.noRec || (HOME[n] && PARTS.get(HOME[n]).q === part.q))));
-  const score = r => r.tests && r.tests.length ? testFraction(r.tests) : 0;
-  let r = runCode(part, src, [mine]);
-  if (score(r) < 1) {
-    const r2 = runCode(part, src, [model, mine]);
-    if (score(r2) > score(r)) {
-      const names = r2.borrowed.filter(n => REF[n]);
-      r = r2; if (names.length) out.notes.push('Marked using our ' + listing(names.map(n => '`' + n + '`')) + ', so a problem there isn\'t counted twice.');
-    }
-  }
-  const f = score(r);
-  out.result = r;
-  let got = max * f, why = null;
-  if (!r.tests.length) { why = r.verdict === 'syntax' ? 'syntax' : r.verdict === 'missing' ? 'missing' : 'crash'; }
-  else if (f < 1) { const bad = r.tests.filter(x => !x.pass); why = bad.filter(x => x.error).length * 2 > bad.length ? 'crash' : 'wrong'; got = Math.min(half(got), max - 0.5); }
-  if (why) out.lost.push({ why, marks: max - got });
-  const stray = part.noRec && r.error && /^(\S+): this (function|variable) is not defined/.exec(r.error.msg);
-  if (stray && PARTS.get(HOME[stray[1]])) out.notes.push('`' + stray[1] + '` is from another question. Question 9 doesn\'t let you reuse those.');
-  const rules = (r.issues || []).filter(i => i.sev === 'error' && (i.cat === 'restriction' || (i.cat === 'rules' && part.noRec)));
-  if (got && rules.length) {
-    const cut = rules.some(i => i.cat === 'rules') ? 0 : half(got / 2);
-    out.lost.push({ why: 'rules', marks: got - cut }); got = cut;
-  }
-  rules.forEach(i => out.notes.push(i.msg));
-  if (off) { const cut = Math.min(off, got); if (cut) out.lost.push({ why: 'syntax', marks: cut }); got -= cut; out.notes.push('The brackets didn\'t match. It was marked with them fixed' + (cut ? ', for 1 mark off.' : '.')); }
-  (r.issues || []).filter(i => i.cat === 'efficiency' && i.sev === 'error').forEach(i => out.notes.push(i.msg + ' (No marks off: the question doesn\'t ask for speed.)'));
-  out.code = { got, max };
-  out.got = got + (out.recipe ? out.recipe.got : 0);
-  const n = r.tests.length, k = r.tests.filter(x => x.pass).length;
-  out.summary = n ? (k === n ? 'All ' + n + ' tests pass.' : k + ' of ' + n + ' tests pass' + (k && !f ? ', no more than one fixed answer would.' : '.')) : r.summary + '.';
-  return out;
-}
-
-function markExpr(part, answers) {
-  const raw = (answers[part.id] || '').trim(), out = { got: 0, max: part.marks, lost: [], notes: [] };
-  const lose = (why, msg, marks) => { out.lost.push({ why, marks: marks || part.marks }); out.summary = msg; return out; };
-  if (isBlank(raw)) { out.blank = true; return lose('blank', 'No answer.'); }
-  if (part.value) {
-    const g = CS.grade.gradeValue({ defs: MYLISTS, isl: true, parts: [{ expr: part.want }] }, [raw]).parts[0];
-    if (!g.ok) return lose('wrong', g.msg || 'Not the right value.');
-    out.got = part.marks; out.summary = 'Correct.'; return out;
-  }
-  let src = raw, off = 0;
-  const fixed = fixBrackets(raw); if (fixed) { src = fixed; off = part.marks / 2; }
-  const forms = tryRead(src);
-  if (!forms) return lose('syntax', 'This can\'t be read as an expression.');
-  if (forms.length !== 1) return lose('wrong', 'Give exactly one expression.');
-  let bad = null;
-  (function go(n) {
-    if (bad) return;
-    if (n.type === 'id' && !part.only.includes(n.name)) bad = '`' + n.name + '` isn\'t allowed here.';
-    else if (n.type === 'quote' && (part.noQuote === 'all' || n.datum.type !== 'id')) bad = 'Quote notation isn\'t allowed here.';
-    else if (part.noLiterals && ['num', 'str', 'char', 'bool'].includes(n.type)) bad = 'Use only ' + part.only.map(x => '`' + x + '`').join(', ') + '.';
-    else if (n.type === 'list') n.items.forEach(go);
-  })(forms[0]);
-  if (bad) return lose('rules', bad);
-  const L = CS.loadProgram(MYLISTS, { isl: true });
-  const ev = s => { try { L.I.resetBudget(1e5); return L.I.evalSource(s); } catch (e) { return e; } };
-  const v = ev(src), want = ev(part.want);
-  if (v instanceof Error) return lose('crash', 'This causes an error: ' + v.message);
-  if (!CS.sameResult(v, want)) return lose('wrong', 'This produces `' + show(v) + '`, not `' + show(want) + '`.');
-  if (off) { out.got = part.marks - off; return lose('syntax', 'Right, but the brackets don\'t match.', off); }
-  out.got = part.marks; out.summary = 'Correct.'; return out;
-}
-
-function markRandom(part, answers) {
-  const raw = answers[part.id] || '', out = { got: 0, max: part.marks, lost: [], notes: [] };
-  const lose = (why, msg, got) => { out.got = got || 0; out.lost.push({ why, marks: part.marks - out.got }); out.summary = msg; return out; };
-  if (isBlank(raw)) { out.blank = true; return lose('blank', 'No answer.'); }
-  let src = raw, off = 0;
-  const fixed = fixBrackets(raw); if (fixed) { src = fixed; off = 1; }
-  const runs = [];
-  for (let k = 0; k < 25; k++) {
-    const I = new CS.Interp({ isl: true }); let last;
-    try { I.load(src); I.resetBudget(2e5); I.runProgram((n, v) => { last = v; }); if (last === undefined) I.vals.forEach(v => { last = v; }); }
-    catch (e) { const x = e instanceof CS.BSLError ? e : CS.wrapJsError(e); return lose(x.kind === 'runtime' ? 'crash' : 'syntax', 'This causes an error: ' + x.message); }
-    if (last === undefined) return lose('wrong', 'This doesn\'t produce a value.');
-    runs.push(last);
-    if (k === 0) {
-      const an = I.an, spec = { isl: true, level: 23, bans: BANS, rules: 'none', fns: [] };
-      const hit = CS.grade.lintRestrictions(src, an, spec).concat(CS.grade.lintRecursion(src, an, spec)).find(i => i.sev === 'error');
-      if (hit) out.notes.push(hit.msg), out.broke = hit.cat;
-    }
-  }
-  const lists = runs.map(v => isList(v) ? listToArray(v) : null);
-  if (lists.some(l => !l)) return lose('wrong', 'This produces `' + show(runs[0]).slice(0, 40) + '`, not a list.');
-  let got = 0; const msgs = [];
-  if (lists.every(l => l.length === 100)) got++; else msgs.push('the list has ' + lists[0].length + ' elements, not 100');
-  const all = [].concat(...lists), nums = all.every(v => v instanceof Rat && v.d === 1n);
-  const distinct = new Set(all.map(show)).size, spread = lists[0].length < 2 || new Set(lists[0].map(show)).size > 1;
-  if (nums && distinct > 1 && spread) got++; else msgs.push(!nums ? 'not every element is a whole number' : 'every element in the list is the same');
-  const vals = nums ? all.map(v => Number(v.n)) : [], lo = Math.min(...vals), hi = Math.max(...vals);
-  if (nums && vals.length >= 1000 && lo === 1 && hi === 100 && spread) got++; else if (nums && vals.length && spread) msgs.push('the numbers run from ' + lo + ' to ' + hi + ', not 1 to 100');
-  if (out.broke) got = out.broke === 'rules' ? 0 : half(got / 2);
-  if (off && got) { got = Math.max(0, got - off); out.notes.push('The brackets didn\'t match. It was marked with them fixed, for 1 mark off.'); }
-  if (got === part.marks) { out.got = got; out.summary = 'Correct: 100 random numbers from 1 to 100.'; return out; }
-  return lose(out.broke ? 'rules' : msgs.length ? 'wrong' : 'syntax', msgs.length ? 'Not quite: ' + msgs.join(', and ') + '.' : 'Right numbers, with a problem below.', got);
-}
-
-function markPick(part, answers) {
-  const a = answers[part.id] || [], right = a.filter(i => part.answer.includes(i)).length, wrong = a.length - right;
-  const got = Math.max(0, right - wrong), out = { got, max: part.marks, lost: [], notes: [] };
-  if (!a.length) out.blank = true;
-  if (got < part.marks) out.lost.push({ why: a.length ? 'wrong' : 'blank', marks: part.marks - got });
-  out.summary = !a.length ? 'No answer.' : right + ' true statement' + (right === 1 ? '' : 's') + ' chosen' + (wrong ? ', minus ' + wrong + ' for a false one' + (wrong > 1 ? ' each' : '') : '') + '.';
-  if (a.length && !wrong && right === part.answer.length) out.summary = 'Correct.';
-  return out;
-}
-function markMatch(part, answers) {
-  const a = answers[part.id] || [], each = part.marks / part.answer.length;
-  const filled = part.answer.filter((x, i) => a[i] !== undefined && a[i] !== null).length;
-  const right = part.answer.filter((x, i) => a[i] === x).length;
-  const out = { got: right * each, max: part.marks, lost: [], notes: [], blank: !filled };
-  const empty = part.answer.length - filled, wrong = filled - right;
-  if (empty) out.lost.push({ why: 'blank', marks: empty * each });
-  if (wrong) out.lost.push({ why: 'wrong', marks: wrong * each });
-  out.summary = filled ? right + ' of ' + part.answer.length + ' matched.' : 'No answer.';
-  return out;
-}
-
-function mark(id, answers) {
-  const part = PARTS.get(id);
-  try {
-    return { code: markCode, expr: markExpr, random: markRandom, pick: markPick, match: markMatch }[part.kind](part, answers);
-  } catch (e) {
-    if (G.console) console.error(e);
-    return { got: 0, max: part.marks, lost: [{ why: 'syntax', marks: part.marks }], notes: [], summary: 'This couldn\'t be marked automatically (' + e.message + '). Set the mark yourself.' };
-  }
-}
-const answered = (id, answers) => {
-  const p = PARTS.get(id), a = answers[id];
-  if (p.kind === 'pick') return !!(a && a.length);
-  if (p.kind === 'match') return !!a && p.answer.every((x, i) => a[i] !== undefined && a[i] !== null);
-  return !isBlank(a || '');
-};
-const model = p => p.kind === 'code' ? REF[p.name] : p.model;
-
-G.EXAM = { id: 'final-2026', minutes: 150, total: 100, QUESTIONS, PARTS, TOPICS, READS, LABS, CONSTRUCTS, REF, mark, answered, model, specFor, oneLine, fixBrackets, isBlank };
+G.addExam({ id: '2026', title: 'Fall 2026 self-check', minutes: 150, QUESTIONS, REF, givens: [POINT, CARD, MYLISTS, MYVSL, NTEG],
+  blurb: 'The course\'s own example final, copied from the PDF.',
+  about: 'Lists, association lists, trees, strings and abstract list functions.',
+  scheme: ['The PDF gives the marks for each question but no marking scheme, so these rules are this page\'s own.', 'Recursion in Question 9 earns 0.'] });
 })(typeof window !== 'undefined' ? window : globalThis);

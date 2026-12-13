@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>CS135 Practice Final</title>
-<meta name="description" content="The CS135 Fall 2026 self-check final, timed and marked in the browser, with the topics to study next.">
+<title>CS135 Practice Finals</title>
+<meta name="description" content="Three CS135 practice finals, timed and marked in the browser, with the topics to study next.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -22,6 +22,10 @@ h2.t:focus{outline:none}
 .page ul.plain li{margin-bottom:6px}
 .btn.big{font-size:15.5px;padding:11px 20px}
 .links{display:flex;gap:14px;flex-wrap:wrap}
+.exams{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--rule)}
+.exams li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 26px;align-items:center;padding:16px 0;border-bottom:1px solid var(--rule)}
+.exams h3{font:600 18px/1.25 var(--f-display);margin:0 0 4px}
+.exams p{margin:0 0 3px;max-width:64ch}
 
 /* clock */
 .clock{display:flex;align-items:center;gap:8px;margin-left:auto}
@@ -40,7 +44,6 @@ h2.t:focus{outline:none}
 .qnav .tools{margin-top:12px;display:grid;gap:6px}
 .qnav .tools .btn{font-weight:600;display:block;text-align:center;font-size:13.5px}
 #exam .wrap{grid-template-columns:200px minmax(0,1fr)}
-@media (min-width:1181px){#exam .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
 
 /* question */
 .qintro{padding:14px 18px 6px;border-bottom:1px solid var(--rule)}
@@ -54,6 +57,8 @@ h2.t:focus{outline:none}
 .letters b{font:600 13px/1.75 var(--f-mono);color:var(--accent)}
 .match{display:grid;gap:7px}
 .match label{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center}
+.match.short label{grid-template-columns:150px minmax(0,1fr)}
+.match pre.code{margin:0}
 .match select{background:var(--ed-bg);border:1px solid var(--rule);border-radius:8px;padding:7px 8px;font:600 13.5px var(--f-mono)}
 .foot-nav{display:flex;justify-content:space-between;gap:10px}
 
@@ -101,13 +106,26 @@ table.sum th:last-child,table.sum td:last-child{padding-right:0}
 .adj{display:flex;align-items:center;gap:7px;margin-left:auto;font:600 13.5px var(--f-mono)}
 .adj input{width:66px;background:var(--ed-bg);border:1px solid var(--rule);border-radius:7px;padding:5px 7px;font:inherit;text-align:right}
 .adj .auto{font-weight:400;color:var(--ink-2);font-size:12px}
-.rev .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .rev .desc{display:flex;flex-direction:column;gap:10px}
 .rev details > summary{cursor:pointer;font-weight:600;font-size:14px}
 .rev pre.code{margin:8px 0}
 .given{font:13px/1.55 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.rev .tests pre.code{margin:6px 0 4px}
+.part pre.code,.part p{margin:0}
+.part .mk{display:flex;justify-content:space-between;gap:12px;font:600 12.5px var(--f-mono);color:var(--ink-2)}
+.part .mk .p{color:var(--ok)} .part .mk .f{color:var(--bad)}
+.part .kv{margin:0;grid-template-columns:104px minmax(0,1fr)} .part .kv dd,.steps td .given{font:13px/1.55 var(--f-mono);font-variant-ligatures:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.steps td:nth-child(2){width:62%} .steps .x{background:var(--bad-soft)}
+.fig{margin:6px 0 14px}
+.fig svg{display:block;width:100%;height:auto}
+.fig line{stroke:var(--ink-2);stroke-width:1.6}
+.fig marker path{fill:var(--ink-2)}
+.fig circle{fill:var(--panel);stroke:var(--accent);stroke-width:1.8}
+.fig text{fill:var(--ink);font:600 15px var(--f-mono);text-anchor:middle}
+.scroll{overflow-x:auto}
+.why{max-width:82ch;margin:0}
+.which{font:600 14px/1.35 var(--f-display);margin:0 0 8px;padding:0 9px}
 
-@media (max-width:1180px){.rev .split{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:860px){
   .top{position:sticky;padding-top:8px;padding-bottom:8px;gap:6px 12px}
   html{scroll-padding-top:64px}
@@ -121,7 +139,11 @@ table.sum th:last-child,table.sum td:last-child{padding-right:0}
   .qnav button .w,.qnav button .m{display:none}
   .qnav .tools{grid-column:1/-1;margin-top:2px}
   .page{padding-top:22px}
-  .topics > li{grid-template-columns:minmax(0,1fr)}
+  .which{grid-column:1/-1;margin:0;padding:0}
+  .topics > li,.exams li{grid-template-columns:minmax(0,1fr)}
+  .exams li .btn{justify-self:start;margin-top:8px}
+  .match.short label{grid-template-columns:minmax(0,1fr);gap:5px;margin-bottom:8px}
+  .match.short pre{order:-1}
   .topics .amt{text-align:left;margin-top:6px}
   .adj{margin-left:0}
 }
@@ -130,7 +152,7 @@ table.sum th:last-child,table.sum td:last-child{padding-right:0}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><h1><span>(</span>practice final<span>)</span></h1><div class="links"><a href="./">← study guide</a><a href="practice.html">practice lab</a></div></div>
+  <div class="brand"><h1><span>(</span>practice finals<span>)</span></h1><div class="links"><a href="./">← study guide</a><a href="practice.html">practice lab</a></div></div>
   <div class="clock" id="clock" hidden>
     <span class="time" id="time" role="timer" aria-label="Time left">2:30:00</span>
     <button class="btn" id="b-pause">Pause</button>
@@ -162,24 +184,35 @@ table.sum th:last-child,table.sum td:last-child{padding-right:0}
 
 <script src="lab-engine.js"></script>
 <script src="lab-editor.js"></script>
-<script src="exam-data.js"></script>
+<script src="exam-steps.js"></script>
+<script src="exam-core.js"></script>
+<script src="exam-2026.js"></script>
+<script src="exam-trees.js"></script>
+<script src="exam-functions.js"></script>
 <script>
-/* The practice final: start, timed exam, results. Questions and marking are in exam-data.js. */
+/* The practice finals: start, timed exam, results. Marking is in exam-core.js, and each exam has a file of questions. */
 (function () {
 'use strict';
-const CS = window.CS, E = window.EXAM;
+const CS = window.CS, EXAMS = window.EXAMS, { TOPICS, READS, LABS, CONSTRUCTS } = window.ExamKit;
 const { el, esc, inline, md, hl, Editor } = window.LabUI;
 const $ = s => document.querySelector(s);
-const MIN = 60000, LIMIT = E.minutes * MIN, PACE = E.minutes / E.total;   // 1.5 minutes a mark
+const MIN = 60000;
 const GAP = 2 * MIN;   // longer than this without a tick means the page was closed or asleep
 
 /* ---------------- saved state ---------------- */
-const KEY = 'cs135-exam-v1';
+const KEY = 'cs135-exam-v1', KEEP = 12;   // attempts kept for each exam
 let S = { cur: null, attempts: [] };
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && Array.isArray(o.attempts)) S = { cur: o.cur || null, attempts: o.attempts }; } catch (e) {}
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 let saveTimer = null;
 function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 300); }
+
+/* ---------------- which exam ---------------- */
+// the exam of an attempt. Attempts saved when there was only one exam don't name it.
+const examOf = a => EXAMS.find(x => x.id === a.exam) || EXAMS[0];
+let E, LIMIT, PACE;   // the exam on the page, its time limit, and minutes per mark
+function use(a) { E = examOf(a); LIMIT = E.minutes * MIN; PACE = E.minutes / E.total; }
+const answered = (id, ans) => E.progress(id, ans) === 2;
 
 /* ---------------- formatting ---------------- */
 const two = n => String(n).padStart(2, '0');
@@ -205,38 +238,43 @@ function dialog(title, body, buttons) {
   buttons.forEach(([label, fn, primary]) => bar.append(el('button', { class: 'btn' + (primary ? ' primary' : ''), text: label, onclick: () => { d.close(); if (fn) fn(); } })));
   d.append(bar); d.showModal(); d.scrollTop = 0;
 }
-function instructions() { const f = $('#instructions').content.cloneNode(true); f.querySelector('#constructs').textContent = E.CONSTRUCTS; f.querySelector('#constructs').removeAttribute('id'); return f; }
+function instructions() { const f = $('#instructions').content.cloneNode(true); f.querySelector('#constructs').textContent = CONSTRUCTS; f.querySelector('#constructs').removeAttribute('id'); return f; }
 
 /* ---------------- start ---------------- */
 function startView() {
   const m = $('#start'); m.innerHTML = '';
-  m.append(el('h2', { class: 't', text: 'The CS135 self-check final, on the clock' }),
-    el('p', { class: 'lead', text: 'The Fall 2026 example final: 9 questions, 100 marks, 150 minutes.' }),
-    el('ul', { class: 'plain' },
-      el('li', { text: 'The clock starts when you press Start. Pause stops it and hides the questions.' }),
-      el('li', { text: 'You can\'t run your code until you finish, the same as on paper. To make it count, put your notes away.' }),
-      el('li', { text: 'Answer in any order. Your answers are saved in this browser as you type.' }),
-      el('li', { text: 'When you finish, your code is run against hidden tests. You\'ll see your score, where your time went and which topics to study next.' })),
-    el('button', { class: 'btn primary big', text: 'Start the exam', onclick: begin }));
-  const f = el('details', { class: 'fold' }, el('summary', { text: 'Exam instructions and allowed constructs' }), el('div', null, instructions()));
-  m.append(f);
-  m.append(el('details', { class: 'fold', style: 'margin-top:10px' }, el('summary', { text: 'How it\'s marked' }), el('div', null,
-    el('p', { text: 'The PDF gives the marks for each question but no marking scheme, so these rules are this page\'s own.' }),
-    el('ul', { class: 'plain', style: 'margin-bottom:0' },
-      el('li', { text: 'Code earns marks for the hidden tests it passes. Tests that a constant answer such as false would also pass earn nothing.' }),
-      el('li', { text: 'Unmatched brackets cost 1 mark. Anything outside the allowed constructs halves the mark. Recursion in Question 9 earns 0.' }),
-      el('li', { text: 'If one answer uses a function from another, a mistake there only counts once.' }),
-      el('li', { text: 'Tests are stricter than a person, who would often give part marks for the right idea. You can change any mark in your results.' })))));
+  m.append(el('h2', { class: 't', text: 'Three practice finals, on the clock' }),
+    el('p', { class: 'lead', text: 'Each one has 9 questions, 100 marks and 150 minutes, like the real exam.' }));
+  const list = el('ul', { class: 'exams' });
+  EXAMS.forEach(x => {
+    const mine = S.attempts.filter(a => examOf(a) === x), best = Math.max(...mine.map(total));
+    list.append(el('li', null, el('div', null, el('h3', { text: x.title }), el('p', { text: x.about }),
+      el('p', { class: 'muted', text: x.blurb + (mine.length ? ' Your best so far: ' + num(best) + '.' : '') })),
+      el('button', { class: 'btn primary big', text: 'Start', 'aria-label': 'Start ' + x.title, onclick: () => begin(x) })));
+  });
+  m.append(list, el('ul', { class: 'plain' },
+    el('li', { text: 'The clock starts when you press Start. Pause stops it and hides the questions.' }),
+    el('li', { text: 'You can\'t run your code until you finish, the same as on paper. To make it count, put your notes away.' }),
+    el('li', { text: 'Answer in any order. Your answers are saved in this browser as you type.' }),
+    el('li', { text: 'When you finish, your code is run against hidden tests. You\'ll see your score, where your time went and which topics to study next.' })));
+  m.append(el('details', { class: 'fold' }, el('summary', { text: 'Exam instructions and allowed constructs' }), el('div', null, instructions())));
+  const rules = el('div', null, el('ul', { class: 'plain' },
+    el('li', { text: 'Code earns marks for the hidden tests it passes. Tests that a constant answer such as false would also pass earn nothing.' }),
+    el('li', { text: 'Unmatched brackets cost 1 mark. Anything outside the allowed constructs halves the mark.' }),
+    el('li', { text: 'If one answer uses a function from another, a mistake there only counts once.' }),
+    el('li', { text: 'Tests are stricter than a person, who would often give part marks for the right idea. You can change any mark in your results.' })));
+  EXAMS.forEach(x => rules.append(el('p', null, el('b', { text: x.title + '. ' }), x.scheme.join(' '))));
+  m.append(el('details', { class: 'fold', style: 'margin-top:10px' }, el('summary', { text: 'How they\'re marked' }), rules));
   if (S.attempts.length) {
-    const t = el('table', { class: 'sum' }, el('tr', null, el('th', { text: 'Attempt' }), el('th', { class: 'num', text: 'Score' }), el('th', { class: 'num', text: 'Time' }), el('th', { class: 'num', text: '' })));
-    S.attempts.slice().reverse().forEach(a => t.append(el('tr', null, el('td', { text: when(a.finishedAt) }), el('td', { class: 'num', text: num(total(a)) + ' / 100' }), el('td', { class: 'num', text: span(a.elapsed) }), el('td', { class: 'num' }, el('a', { href: '#result-' + a.id, text: 'See results' })))));
-    m.append(el('section', { class: 'r', style: 'margin-top:34px' }, el('h2', { class: 't', style: 'font-size:21px', text: 'Your attempts' }), t));
+    const t = el('table', { class: 'sum' }, el('tr', null, el('th', { text: 'Attempt' }), el('th', { text: 'Exam' }), el('th', { class: 'num', text: 'Score' }), el('th', { class: 'num', text: 'Time' }), el('th', { class: 'num', text: '' })));
+    S.attempts.slice().reverse().forEach(a => t.append(el('tr', null, el('td', { text: when(a.finishedAt) }), el('td', { text: examOf(a).title }), el('td', { class: 'num', text: num(total(a)) + ' / 100' }), el('td', { class: 'num', text: span(a.elapsed) }), el('td', { class: 'num' }, el('a', { href: '#result-' + a.id, text: 'See results' })))));
+    m.append(el('section', { class: 'r', style: 'margin-top:34px' }, el('h2', { class: 't', style: 'font-size:21px', text: 'Your attempts' }), el('div', { class: 'scroll' }, t)));
   }
   show('start');
 }
-function begin() {
-  S.cur = { id: Date.now(), elapsed: 0, last: Date.now(), running: true, q: 1, qt: {}, ans: {}, up: null, said: [] };
-  save(); openExam();
+function begin(x) {
+  S.cur = { id: Date.now(), exam: x.id, elapsed: 0, last: Date.now(), running: true, q: 1, qt: {}, ans: {}, up: null, said: [] };
+  use(S.cur); save(); openExam();
 }
 
 /* ---------------- the clock ---------------- */
@@ -270,7 +308,7 @@ function timeUp() {
   const c = S.cur;
   if (c.elapsed < LIMIT || c.up) return;
   c.up = copy(c.ans); save();
-  dialog('Time\'s up', [el('p', { text: 'That\'s 150 minutes, where the real exam stops. You can finish now, or keep going. If you keep going, your results show the score you had at this point as well.' })],
+  dialog('Time\'s up', [el('p', { text: 'That\'s ' + E.minutes + ' minutes, where the real exam stops. You can finish now, or keep going. If you keep going, your results show the score you had at this point as well.' })],
     [['Finish and mark', finish, true], ['Keep going', null]]);
 }
 function pause() { advance(); S.cur.running = false; save(); pausedView(); }
@@ -299,6 +337,7 @@ function discard() {
 function openExam() { show('exam'); buildNav(); showQuestion(S.cur.q, true); paintClock(); timeUp(); }
 function buildNav() {
   const nav = $('#qnav'); nav.innerHTML = '';
+  nav.append(el('p', { class: 'which', text: E.title }));
   E.QUESTIONS.forEach(q => nav.append(el('button', { type: 'button', 'data-q': q.n, onclick: () => showQuestion(q.n) },
     el('span', { class: 'dot' }), el('span', null, el('span', { class: 'w', text: 'Question ' }), String(q.n)), el('span', { class: 'm', text: String(q.marks) }))));
   nav.append(el('div', { class: 'tools' }, el('button', { class: 'btn', type: 'button', text: 'Instructions', onclick: () => dialog('Exam instructions', [instructions()], [['Close', null, true]]) })));
@@ -307,8 +346,7 @@ function buildNav() {
 function paintNav() {
   const c = S.cur;
   E.QUESTIONS.forEach(q => {
-    const b = $('#qnav button[data-q="' + q.n + '"]'), n = q.parts.filter(p => E.answered(p.id, c.ans)).length;
-    const some = n || q.parts.some(p => Array.isArray(c.ans[p.id]) && c.ans[p.id].some(x => x !== null && x !== undefined));
+    const b = $('#qnav button[data-q="' + q.n + '"]'), at = q.parts.map(p => E.progress(p.id, c.ans)), n = at.filter(x => x === 2).length, some = at.some(x => x);
     b.querySelector('.dot').className = 'dot' + (n === q.parts.length ? ' solved' : some ? ' attempted' : '');
     b.setAttribute('aria-label', 'Question ' + q.n + ', ' + q.marks + ' marks, ' + (n === q.parts.length ? 'answered' : some ? 'partly answered' : 'not answered'));
     if (q.n === c.q) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
@@ -323,12 +361,11 @@ function showQuestion(n, first) {
   const art = el('article', { class: 'prob' });
   const h = el('h3', { text: 'Question ' + n, tabindex: '-1' });
   art.append(el('header', { class: 'ph' }, h, el('div', { class: 'chips' }, el('span', { class: 'chip kind', text: q.marks + ' marks' }), el('span', { class: 'chip', text: 'about ' + Math.round(q.marks * PACE) + ' min' }))));
-  if (q.intro) art.append(el('div', { class: 'qintro', html: md(q.intro) }));
+  if (q.intro) art.append(el('div', { class: 'qintro', html: md(q.intro) + figure(q) }));
   q.parts.forEach(p => {
     const desc = el('div', { class: 'desc' }), work = el('div', { class: 'work' });
     if (p.letter) desc.append(el('p', { class: 'plabel' }, el('b', { text: '(' + p.letter + ')' }), ' ' + marks(p.marks)));
-    desc.insertAdjacentHTML('beforeend', md(p.text));
-    if (p.kind === 'match') desc.append(letters(p.options));
+    desc.insertAdjacentHTML('beforeend', questionHTML(p));
     answerBox(p, work, c.ans[p.id], v => setAnswer(p.id, v));
     const split = el('div', { class: 'split' }, desc, work);
     art.append(split);
@@ -342,10 +379,18 @@ function showQuestion(n, first) {
   paintNav();
   if (!first) { scrollTo(0, 0); h.focus({ preventScroll: true }); }
 }
-function letters(options) { const ul = el('ul', { class: 'letters' }); options.forEach((o, i) => ul.append(el('li', null, el('b', { text: '(' + 'abcdef'[i] + ')' }), rich(o)))); return ul; }
+// a picture's arrowheads need their own name each time it's on the page
+let figures = 0;
+const figure = x => x.fig ? x.fig.replace(/arrow\d+/g, 'arrow-' + figures++) : '';
+const abc = i => '(' + 'abcdefgh'[i] + ')';
+function questionHTML(p) {
+  const how = p.ask !== 'all' ? '' : md('Start each step on a new line. You don\'t need to write the arrows.' + (/\(local/.test(p.defs) ? ' When you lift a `local`, any new name made from the old one is fine, such as `n_0` or `n_1`.' : ''));
+  return md(p.text) + how + figure(p) + (p.gaps ? '<pre class="code">' + hl(E.gapText(p)) + '</pre>' : '')
+    + (p.kind === 'match' && !p.short ? '<ul class="letters">' + p.options.map((o, i) => '<li><b>' + abc(i) + '</b><span>' + inline(o) + '</span></li>').join('') + '</ul>' : '');
+}
 
-const LINES = p => p.kind === 'expr' ? 'tiny' : p.kind === 'random' ? 'small' : p.marks > 4 ? '' : 'small';
-function answerBox(p, host, value, onChange) {
+const LINES = p => p.kind === 'expr' ? 'tiny' : p.kind === 'step' ? '' : p.kind === 'sim' && !p.name ? 'tiny' : p.marks > 4 ? '' : 'small';
+function answerBox(p, host, value, onChange, size) {
   const name = 'question ' + p.q + (p.letter ? ', part ' + p.letter : '');
   if (p.kind === 'pick') {
     let chosen = (value || []).slice();
@@ -353,30 +398,45 @@ function answerBox(p, host, value, onChange) {
     p.options.forEach((o, i) => {
       const c = el('input', { type: 'checkbox' }); c.checked = chosen.includes(i);
       c.addEventListener('change', () => { chosen = chosen.filter(x => x !== i).concat(c.checked ? [i] : []).sort(); onChange(chosen); });
-      box.append(el('label', null, c, el('span', null, '(' + 'abcde'[i] + ') ', rich(o))));
+      box.append(el('label', null, c, el('span', null, abc(i) + ' ', rich(o))));
     });
     host.append(box); return null;
   }
   if (p.kind === 'match') {
-    const v = p.answer.map((x, i) => value && value[i] !== undefined ? value[i] : null), box = el('div', { class: 'match' });
-    p.people.forEach((who, i) => {
+    const v = p.answer.map((x, i) => value && value[i] !== undefined ? value[i] : null), box = el('div', { class: 'match' + (p.short ? ' short' : '') });
+    p.rows.forEach((row, i) => {
       const s = el('select', null, el('option', { value: '', text: '—' }));
-      p.options.forEach((o, k) => s.append(el('option', { value: String(k), text: '(' + 'abcdef'[k] + ')' })));
+      p.options.forEach((o, k) => s.append(el('option', { value: String(k), text: p.short ? o : abc(k) })));
       s.value = v[i] === null ? '' : String(v[i]);
       s.addEventListener('change', () => { v[i] = s.value === '' ? null : Number(s.value); onChange(v.slice()); });
-      box.append(el('label', null, s, who));
+      const l = el('label', null, s); if (p.short) l.insertAdjacentHTML('beforeend', md(row)); else l.append(row);
+      box.append(l);
     });
     host.append(box); return null;
   }
-  const ed = new Editor(host, value === undefined ? p.starter || '' : value, { size: LINES(p), label: 'Answer for ' + name, onChange });
+  if (p.items || Array.isArray(p.ask)) {   // one box for each item
+    const n = E.itemMarks(p), v = n.map((x, i) => value && value[i] || '');
+    n.forEach((m, i) => {
+      const inp = el('textarea', { class: 'inp', rows: p.gaps ? '3' : '2', spellcheck: 'false', autocapitalize: 'off', autocomplete: 'off', 'aria-label': 'Answer for ' + name + ', ' + (p.gaps ? E.askLabel(p, i) : 'item ' + (i + 1)) });
+      inp.value = v[i];
+      inp.addEventListener('input', () => { v[i] = inp.value; onChange(v.slice()); });
+      const box = el('div', { class: 'part' }, el('div', { class: 'mk' }, el('span', { text: p.gaps ? E.askLabel(p, i) : String(i + 1) }), el('span', { text: marks(m) })));
+      box.insertAdjacentHTML('beforeend', itemHTML(p, i)); box.append(inp); host.append(box);
+    });
+    return null;
+  }
+  const ed = new Editor(host, value === undefined ? p.starter || '' : value, { size: size || LINES(p), label: 'Answer for ' + name, onChange });
   ed.root.editor = ed;
   return ed;
 }
 
+// what an item asks: an expression to evaluate, a function to give a contract for, or a question in words
+function itemHTML(p, i) { const it = p.items && p.items[i]; return !it ? '' : it.q ? md(it.q) : '<pre class="code">' + hl(it.expr || it.code) + '</pre>'; }
+
 /* ---------------- finishing ---------------- */
 function askFinish() {
   if (!advance()) return pausedView();
-  const c = S.cur, blank = Array.from(E.PARTS.keys()).filter(id => !E.answered(id, c.ans)), left = LIMIT - c.elapsed;
+  const c = S.cur, blank = Array.from(E.PARTS.keys()).filter(id => !answered(id, c.ans)), left = LIMIT - c.elapsed;
   dialog('Finish and mark?', [
     el('p', { text: blank.length ? 'Not finished yet: ' + blank.join(', ') + '.' : 'Every part has an answer.' }),
     el('p', { text: left > 0 ? 'You have ' + clockText(left) + ' left. Once it\'s marked, you can\'t go back to this attempt.' : 'Once it\'s marked, you can\'t go back to this attempt.' })],
@@ -401,9 +461,10 @@ async function finish() {
   // marks at 150 minutes, kept only for parts that changed after it, so the rest follow any mark edited later
   let late = null;
   if (over) { const at = await markAll(c.up); late = {}; for (const id in at) if (at[id].got !== res[id].got || JSON.stringify(c.up[id]) !== JSON.stringify(c.ans[id])) late[id] = at[id].got; }
-  const a = { id: c.id, finishedAt: Date.now(), elapsed: c.elapsed, qt: c.qt, ans: c.ans, late, res: {} };
+  const a = { id: c.id, exam: E.id, finishedAt: Date.now(), elapsed: c.elapsed, qt: c.qt, ans: c.ans, late, res: {} };
   for (const id in res) a.res[id] = slim(res[id]);
-  S.attempts.push(a); if (S.attempts.length > 12) S.attempts.shift();
+  S.attempts.push(a);
+  const same = S.attempts.filter(x => examOf(x) === E); if (same.length > KEEP) S.attempts.splice(S.attempts.indexOf(same[0]), 1);
   S.cur = null; save();
   location.hash = '#result-' + a.id;
 }
@@ -412,6 +473,8 @@ function slim(r) {
   const o = { got: r.got, max: r.max, lost: r.lost, notes: r.notes, summary: r.summary, blank: !!r.blank };
   if (r.recipe) o.recipe = r.recipe;
   if (r.code) o.code = r.code;
+  if (r.items) o.items = r.items;
+  if (r.steps) o.steps = r.steps;
   const x = r.result; if (!x) return o;
   if (x.error) o.error = { msg: x.error.msg, line: x.error.line, hint: /not defined/.test(x.error.msg) ? 'Check the spelling, and that you defined it.' : x.error.hint };
   if (x.missing) o.missing = x.missing;
@@ -423,7 +486,7 @@ function slim(r) {
 
 /* ---------------- results: the numbers ---------------- */
 const got = (a, id) => { const r = a.res[id]; return r.adj === undefined ? r.got : r.adj; };
-const total = a => Array.from(E.PARTS.keys()).reduce((s, id) => s + got(a, id), 0);
+const total = a => Array.from(examOf(a).PARTS.keys()).reduce((s, id) => s + got(a, id), 0);
 const atLimit = a => Array.from(E.PARTS.keys()).reduce((s, id) => s + (id in a.late ? a.late[id] : got(a, id)), 0);
 // marks per topic. The purpose and contract marks have a topic of their own.
 function topicScores(a) {
@@ -455,6 +518,7 @@ const slow = (a, q) => qTime(a, q.n) > qShare(q) * 1.3 && qTime(a, q.n) - qShare
 
 /* ---------------- results: the page ---------------- */
 function resultView(a) {
+  use(a);
   const m = $('#result'); m.innerHTML = '';
   const head = el('div'), topics = el('section', { class: 'r' }), why = el('section', { class: 'r' }), table = el('section', { class: 'r' });
   const refresh = () => { paintHead(head, a); paintTopics(topics, a); paintWhy(why, a); paintTable(table, a); };
@@ -468,10 +532,11 @@ function resultView(a) {
 function paintHead(h, a) {
   h.innerHTML = '';
   const s = total(a), left = LIMIT - a.elapsed, by = el('div', { class: 'by' });
+  by.append(el('p', null, el('b', { text: E.title })));
   by.append(el('p', { text: 'Finished in ' + span(a.elapsed) + (left >= 0 ? ', with ' + span(left) + ' to spare.' : ', ' + span(-left) + ' over time.') }));
-  if (a.late) by.append(el('p', null, 'When the 150 minutes ran out you had ', el('b', { text: num(atLimit(a)) }), '.'));
-  const i = S.attempts.indexOf(a), prev = S.attempts[i - 1];
-  if (prev) { const d = s - total(prev); by.append(el('p', { text: d ? num(Math.abs(d)) + (d > 0 ? ' higher' : ' lower') + ' than the attempt before (' + num(total(prev)) + ').' : 'The same score as the attempt before.' })); }
+  if (a.late) by.append(el('p', null, 'When the ' + E.minutes + ' minutes ran out you had ', el('b', { text: num(atLimit(a)) }), '.'));
+  const prev = S.attempts.slice(0, S.attempts.indexOf(a)).filter(x => examOf(x) === E).pop();
+  if (prev) { const d = s - total(prev); by.append(el('p', { text: d ? num(Math.abs(d)) + (d > 0 ? ' higher' : ' lower') + ' than your attempt before (' + num(total(prev)) + ').' : 'The same score as your attempt before.' })); }
   by.append(el('p', { class: 'muted', text: 'Marked by hidden tests, so treat it as an estimate.' }),
     el('button', { class: 'btn', style: 'margin-top:8px', text: 'Back to the start page', onclick: () => { location.hash = ''; } }));
   h.append(el('div', { class: 'score' }, el('div', { class: 'n' }, num(s), el('small', { text: ' / 100' })), by));
@@ -484,19 +549,19 @@ function paintTopics(sec, a) {
   sec.append(el('p', { text: 'In order of the marks you lost.' }));
   const ol = el('ol', { class: 'topics' });
   top.forEach(t => {
-    const T = E.TOPICS[t.key], links = (label, items) => el('div', null, el('b', { text: label }), el('span', null, ...items));
+    const T = TOPICS[t.key], links = (label, items) => el('div', null, el('b', { text: label }), el('span', null, ...items));
     const li = el('li', null,
       el('div', null, el('h3', { text: T.name }), el('p', null, rich(T.tip)),
         el('div', { class: 'go' },
-          links('Read', T.read.slice(0, 3).map(r => el('a', { href: './#c-' + r, text: E.READS[r].join(' ') }))),
-          links('Practise', T.lab.slice(0, 3).map(r => el('a', { href: 'practice.html#p-' + r, text: r.toUpperCase() + ' ' + E.LABS[r] }))))),
+          links('Read', T.read.slice(0, 3).map(r => el('a', { href: './#c-' + r, text: READS[r].join(' ') }))),
+          links('Practise', T.lab.slice(0, 3).map(r => el('a', { href: 'practice.html#p-' + r, text: r.toUpperCase() + ' ' + LABS[r] }))))),
       el('div', { class: 'amt' }, marks(t.lost) + ' lost', el('span', { text: 'scored ' + num(t.got) + ' of ' + num(t.max) }), el('span', { text: 'lost in ' + t.lostIn.join(', ') }), el('div', { class: 'meter' }, el('i', { style: 'width:' + Math.round(100 * t.got / t.max) + '%' }))));
     ol.append(li);
   });
   sec.append(ol);
   const line = (label, ts, f) => el('p', { style: 'margin-top:12px' }, el('b', { text: label }), ts.map(f).join(', ') + '.');
-  if (more.length) sec.append(line('Smaller losses: ', more, t => E.TOPICS[t.key].name + ' (' + num(t.lost) + ')'));
-  if (full.length) sec.append(line('Full marks: ', full, t => E.TOPICS[t.key].name));
+  if (more.length) sec.append(line('Smaller losses: ', more, t => TOPICS[t.key].name + ' (' + num(t.lost) + ')'));
+  if (full.length) sec.append(line('Full marks: ', full, t => TOPICS[t.key].name));
 }
 function paintWhy(sec, a) {
   sec.innerHTML = ''; const C = causes(a); if (!C.length) return;
@@ -512,7 +577,7 @@ function paintTable(sec, a) {
     const s = slow(a, q); if (s) over.push(q.n);
     t.append(el('tr', null, el('td', null, el('a', { href: '#a-' + q.parts[0].id, text: 'Question ' + q.n, onclick: jump })), el('td', { class: 'num', text: num(q.parts.reduce((x, p) => x + got(a, p.id), 0)) + ' / ' + q.marks }), el('td', { class: 'num' + (s ? ' slow' : ''), text: span(qTime(a, q.n)) }), el('td', { class: 'num', text: span(qShare(q)) })));
   });
-  sec.append(el('h2', { class: 't', text: 'Marks and time' }), el('p', { text: 'Each mark is worth 1.5 minutes of the 150.' + (over.length ? ' You went well past that on Question' + (over.length > 1 ? 's ' : ' ') + (over.length > 1 ? over.slice(0, -1).join(', ') + ' and ' + over[over.length - 1] : over[0]) + '.' : '') }), t);
+  sec.append(el('h2', { class: 't', text: 'Marks and time' }), el('p', { text: 'Each mark is worth ' + num(PACE) + ' minutes of the ' + E.minutes + '.' + (over.length ? ' You went well past that on Question' + (over.length > 1 ? 's ' : ' ') + (over.length > 1 ? over.slice(0, -1).join(', ') + ' and ' + over[over.length - 1] : over[0]) + '.' : '') }), t);
 }
 function jump(e) { e.preventDefault(); const t = $(this.getAttribute('href')); if (t) t.scrollIntoView(); }
 
@@ -527,17 +592,39 @@ function reviewCard(a, p, refresh) {
   });
   paintMark();
   const art = el('article', { class: 'prob', id: 'a-' + id });
-  art.append(el('header', { class: 'ph' }, el('h3', { text: 'Question ' + id }), el('span', { class: 'chip', text: E.TOPICS[p.topic].name }), el('label', { class: 'adj' }, auto, inp, '/ ' + p.marks)));
+  art.append(el('header', { class: 'ph' }, el('h3', { text: 'Question ' + id }), el('span', { class: 'chip', text: TOPICS[p.topic].name }), el('label', { class: 'adj' }, auto, inp, '/ ' + p.marks)));
   const left = el('div', { class: 'desc' }), right = el('div', { class: 'work' }), fb = el('div', { class: 'res', 'aria-live': 'polite' });
   const q = E.QUESTIONS[p.q - 1];
-  left.append(el('details', null, el('summary', { text: 'The question' }), el('div', { html: (q.intro ? md(q.intro) : '') + md(p.text) })));
-  if (p.kind === 'pick' || p.kind === 'match') {
-    const mine = a.ans[id] || [], t = el('table', { class: 'tests' });
-    if (p.kind === 'pick') p.options.forEach((o, i) => { const want = p.answer.includes(i), had = mine.includes(i); t.append(el('tr', null, el('td', { class: want === had ? 'p' : 'f', text: want === had ? '✓' : '✗' }), el('td', null, '(' + 'abcde'[i] + ') ', rich(o)), el('td', { text: (want ? 'True' : 'False') + (had ? ', you chose it' : ', not chosen') }))); });
-    else p.people.forEach((who, i) => { const ok = mine[i] === p.answer[i], had = mine[i] !== undefined && mine[i] !== null; t.append(el('tr', null, el('td', { class: ok ? 'p' : 'f', text: ok ? '✓' : '✗' }), el('td', { text: who + ': ' + p.options[p.answer[i]] + '.' }), el('td', { text: ok ? '' : had ? 'You chose (' + 'abcdef'[mine[i]] + ')' : 'Blank' }))); });
-    left.append(t);
+  left.append(el('details', null, el('summary', { text: 'The question' }), el('div', { html: (q.intro ? md(q.intro) + figure(q) : '') + questionHTML(p) })));
+  const mine = a.ans[id] || [], table = (cls, ...rows) => el('div', { class: 'scroll' }, el('table', { class: 'tests ' + cls }, ...rows)), tick = ok => el('td', { class: ok ? 'p' : 'f', text: ok ? '✓' : '✗' });
+  if (p.kind === 'pick') {
+    left.append(table('', ...p.options.map((o, i) => { const want = p.answer.includes(i), had = mine.includes(i); return el('tr', null, tick(want === had), el('td', null, abc(i) + ' ', rich(o)), el('td', { text: (p.what ? want ? 'Yes' : 'No' : want ? 'True' : 'False') + (had ? ', you chose it' : ', not chosen') })); })));
+  } else if (p.kind === 'match') {
+    left.append(table('', ...p.rows.map((row, i) => {
+      const ok = mine[i] === p.answer[i], had = mine[i] !== undefined && mine[i] !== null, right = p.options[p.answer[i]];
+      const yours = ok ? '' : had ? 'You chose ' + (p.short ? p.options[mine[i]] : abc(mine[i])) : 'Blank';
+      if (!p.short) return el('tr', null, tick(ok), el('td', { text: row + ': ' + right + '.' }), el('td', { text: yours }));
+      const td = el('td', null, el('b', { text: right }), yours ? '. ' + yours + '.' : ''); td.insertAdjacentHTML('beforeend', md(row));
+      return el('tr', null, tick(ok), td);
+    })));
+  } else if (r.items) {
+    r.items.forEach((x, i) => {
+      const box = el('div', { class: 'part' }, el('div', { class: 'mk' }, el('span', { class: x.got === x.max ? 'p' : 'f', text: (x.got === x.max ? '✓ ' : '✗ ') + (p.gaps ? x.label : i + 1) }), el('span', { text: num(x.got) + ' / ' + num(x.max) })));
+      box.insertAdjacentHTML('beforeend', itemHTML(p, i));
+      const kv = el('dl', { class: 'kv' }, el('dt', { text: 'yours' }), el('dd', { text: x.given || 'blank' }));
+      if (!x.ok || p.items && p.items[i].check) kv.append(el('dt', { text: p.items && p.items[i].check ? 'one answer' : 'right answer' }), el('dd', { text: x.want }));
+      box.append(kv);
+      if (x.msg && !x.ok) box.append(el('p', null, rich(x.msg)));
+      if (x.why) box.append(el('p', null, rich(x.why)));
+      left.append(box);
+    });
+  } else if (r.steps) {
+    if (a.ans[id]) left.append(el('details', null, el('summary', { text: 'What you wrote' }), el('pre', { class: 'code', html: hl(a.ans[id]) })));
+    left.append(table('steps', el('tr', null, el('th'), el('th', { text: 'Every step' }), el('th', { text: 'What happens' })),
+      ...r.steps.map(x => x.extra ? el('tr', { class: 'x' }, el('td'), el('td', null, el('div', { class: 'given', text: x.given })), el('td', null, 'Yours, but not a step. ', rich(x.msg || '')))
+        : el('tr', null, tick(x.ok), el('td', null, el('div', { class: 'given', text: x.want })), el('td', null, rich(x.rule))))));
   } else {
-    const ed = answerBox(p, left, (a.fix && a.fix[id]) !== undefined ? a.fix[id] : a.ans[id], v => { (a.fix || (a.fix = {}))[id] = v; saveSoon(); });
+    const ed = answerBox(p, left, (a.fix && a.fix[id]) !== undefined ? a.fix[id] : a.ans[id], v => { (a.fix || (a.fix = {}))[id] = v; saveSoon(); }, LINES(p) || 'small');
     if (!(a.fix && a.fix[id] !== undefined) && r.marks) ed.setMarks(r.marks);
     left.append(el('div', { class: 'bar' }, el('button', { class: 'btn', text: 'Check again', onclick: () => {
       const again = slim(E.mark(id, Object.assign({}, a.ans, a.fix || {}, { [id]: ed.value })));
@@ -545,10 +632,9 @@ function reviewCard(a, p, refresh) {
     } }), el('button', { class: 'btn', text: 'Reindent', onclick: () => ed.reindent() })));
   }
   feedback(fb, p, r); right.append(fb);
-  const sol = el('details', null, el('summary', { text: 'Model answer' }));
-  if (E.model(p)) sol.append(el('pre', { class: 'code', html: hl(E.model(p)) }));
-  if (p.notes || p.why) sol.append(el('p', null, rich(p.notes || p.why)));
-  if (sol.childNodes.length > 1) right.append(sol);
+  const why = p.notes || p.why, model = E.model(p);
+  if (model) right.append(el('details', null, el('summary', { text: 'Model answer' }), el('pre', { class: 'code', html: hl(model) }), why ? el('p', null, rich(why)) : null));
+  else if (why) right.append(el('p', { class: 'why' }, rich(why)));
   art.append(el('div', { class: 'split' }, left, right));
   return art;
 }
@@ -561,7 +647,7 @@ function feedback(box, p, r, again) {
   const D = r.diag;
   if (D) {
     const b = el('div', { class: 'box diag' }, el('h4', { text: 'Where it goes wrong' }));
-    if (D.smallest) b.append(el('dl', { class: 'kv', style: 'margin-top:0' }, el('dt', { text: 'call' }), el('dd', { text: D.smallest.call }), el('dt', { text: 'expected' }), el('dd', { text: D.smallest.expected }), el('dt', { text: 'yours' }), el('dd', { text: D.smallest.actual })));
+    if (D.smallest) b.append(el('dl', { class: 'kv', style: 'margin-top:0' }, el('dt', { text: 'call' }), el('dd', { text: D.smallest.call }), el('dt', { text: p.anyRight ? 'one answer' : 'expected' }), el('dd', { text: D.smallest.expected }), el('dt', { text: 'yours' }), el('dd', { text: D.smallest.actual })));
     if (D.hint) b.append(el('p', null, D.line ? 'Line ' + D.line + ': ' : '', rich(D.hint)));
     if (D.mutant) b.append(el('p', null, rich(D.mutant)));
     box.append(b);
@@ -569,8 +655,8 @@ function feedback(box, p, r, again) {
   if (r.recipe && r.recipe.msg) box.append(el('div', { class: 'fb ' + (r.recipe.got === r.recipe.max ? 'ok' : 'bad') }, rich(r.recipe.msg + ' (' + num(r.recipe.got) + ' of ' + marks(r.recipe.max) + ')')));
   (r.notes || []).forEach(n => box.append(el('div', { class: 'fb', style: 'background:var(--code-bg)' }, rich(n))));
   if (r.tests && r.tests.length) {
-    const t = el('table', { class: 'tests' }, el('tr', null, el('th'), el('th', { text: 'Test' }), el('th', { text: 'Call' }), el('th', { text: 'Expected' + (p.same ? ', in any order' : '') }), el('th', { text: 'Yours' })));
-    r.tests.forEach(x => t.append(el('tr', null, el('td', { class: x.pass ? 'p' : 'f', text: x.pass ? '✓' : '✗' }), el('td', { text: x.label }), el('td', { class: 'mono', text: x.call }), el('td', { class: 'mono', text: x.expected }), el('td', { class: 'mono', text: x.pass ? '✓ same' : x.actual }))));
+    const t = el('table', { class: 'tests' }, el('tr', null, el('th'), el('th', { text: 'Test' }), el('th', { text: 'Call' }), el('th', { text: p.anyRight ? 'One right answer' : 'Expected' + (p.same ? ', in any order' : '') }), el('th', { text: 'Yours' })));
+    r.tests.forEach(x => t.append(el('tr', null, el('td', { class: x.pass ? 'p' : 'f', text: x.pass ? '✓' : '✗' }), el('td', { text: x.label }), el('td', { class: 'mono', text: x.call }), el('td', { class: 'mono', text: x.expected }), el('td', { class: 'mono', text: x.pass && !p.anyRight ? '✓ same' : x.actual }))));
     box.append(el('details', { class: 'box' }, el('summary', { text: 'All ' + r.tests.length + ' tests' }), el('div', { class: 'tests-wrap' }, t)));
   }
 }
@@ -580,6 +666,7 @@ function route() {
   const m = /^#result-(\d+)$/.exec(location.hash), a = m && S.attempts.find(x => String(x.id) === m[1]);
   if (a) return resultView(a);
   if (S.cur) {
+    use(S.cur);
     if (S.cur.running && advance()) return openExam();
     return pausedView();
   }

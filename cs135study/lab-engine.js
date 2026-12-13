@@ -1557,11 +1557,14 @@ function lintNoRecursion(an) {
 }
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 // are two occurrences of a call reachable in the same evaluation? (a question + anything after it in that cond, or two in the same answer)
+// the innermost local function or lambda on a path
+const fnOf = p => { for (let i = p.length - 1; i >= 0; i--) { const it = p[i].items; if (it && it[0] && (it[0].name === 'lambda' || (it[0].name === 'define' && it[1] && it[1].type === 'list'))) return p[i]; } return null; };
 function twiceReachable(occ, body) {
   if (occ.length < 2) return false;
   const paths = occ.map(o => pathTo(body, o));
   for (let a = 0; a < occ.length; a++) for (let b = a + 1; b < occ.length; b++) {
     const pa = paths[a], pb = paths[b];
+    if (fnOf(pa) !== fnOf(pb)) continue;         // in two different local functions: nothing says both run
     let k = 0; while (k < pa.length && k < pb.length && pa[k] === pb[k]) k++;
     const parent = pa[k - 1];
     if (!parent) return true;
@@ -1936,7 +1939,8 @@ function gradeWrite(p, src, opts) {
   const sameResult = sameFor(p);
   let firstFail = -1;
   p.tests.forEach((t, k) => {
-    const pass = sameResult(exp[k], acts[k]) && !(acts[k] instanceof Error);
+    // a test can accept any answer with the right property: t.ok(answer, model answer)
+    const pass = !(acts[k] instanceof Error) && (t.ok ? t.ok(acts[k], exp[k]) : sameResult(exp[k], acts[k]));
     if (!pass && firstFail < 0) firstFail = k;
     R.tests.push({ label: t.label, call: t.call, expected: valueShow(exp[k]), actual: valueShow(acts[k]), pass, error: acts[k] instanceof Error ? { msg: acts[k].message, line: acts[k].node && acts[k].node.line ? acts[k].node.line : null } : null });
   });

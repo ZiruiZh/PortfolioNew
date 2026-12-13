@@ -1,6 +1,6 @@
-/* Shared by the practice lab (practice.html) and the practice final (exam.html).
-   The lab is in the study guide's notebook style: sticky problem list on the left, one long feed of
-   LeetCode-style panels (statement | editor) on the right. */
+/* Shared by the practice lab (practice.html) and the practice finals (exam.html).
+   The study guide's notebook style: sticky list on the left, and on the right one panel per problem,
+   with the statement on top and the answer box under it at the full width of the column. */
 :root{
   --paper:#f3f5f9; --panel:#ffffff; --ink:#171b2e; --ink-2:#535b75; --rule:#d8dde9; --rule-2:#e7eaf2;
   --accent:#2b4bab; --accent-soft:#e4e9f9; --accent-ink:#ffffff;
@@ -97,8 +97,9 @@ pre.code{font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--code
 .chip.solved{background:var(--ok-soft);color:var(--ok)}
 .chip.attempted{background:var(--warn-soft);color:var(--warn)}
 .chip button{all:unset;cursor:pointer;margin-left:4px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
-.desc{padding:14px 18px 16px;border-right:1px solid var(--rule);min-width:0}
+.split{display:grid;grid-template-columns:minmax(0,1fr)}
+.desc{padding:14px 18px 16px;border-bottom:1px solid var(--rule);min-width:0}
+.desc p,.desc ul{max-width:82ch}
 .desc p{margin:0 0 10px}
 .desc ul{margin:0 0 10px;padding-left:20px}
 .desc li{margin-bottom:3px}
@@ -113,7 +114,7 @@ pre.code{font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--code
 .kbd{font:11.5px var(--f-mono);color:var(--ink-2)}
 
 /* editor */
-.ed{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--ed-bg);border:1px solid var(--rule);border-radius:9px;overflow:hidden;font:13.5px/1.55 var(--f-mono)}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--ed-bg);border:1px solid var(--rule);border-radius:9px;overflow:hidden;font:15px/1.6 var(--f-mono)}
 .ed:focus-within{border-color:var(--accent)}
 .ed-gut{padding:10px 8px 10px 10px;color:var(--gut);text-align:right;user-select:none;border-right:1px solid var(--rule-2);white-space:pre;min-width:36px}
 .ed-gut .gl{display:block}
@@ -122,20 +123,21 @@ pre.code{font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--code
 .ed-body{position:relative;overflow:hidden;min-width:0}
 .ed-hl,.ed-ta{margin:0;padding:10px 14px 10px 12px;font:inherit;line-height:inherit;tab-size:2;white-space:pre;letter-spacing:0;word-spacing:0}
 .ed-hl{position:absolute;top:0;left:0;pointer-events:none;color:var(--code-ink);min-width:100%}
-.ed-ta{display:block;width:100%;min-height:260px;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:var(--ink);overflow-x:auto;overflow-y:hidden;-webkit-text-fill-color:transparent}
+.ed-ta{display:block;width:100%;min-height:400px;border:0;outline:0;resize:none;background:transparent;color:transparent;caret-color:var(--ink);overflow-x:auto;overflow-y:hidden;-webkit-text-fill-color:transparent}
 .ed-ta::selection{background:rgba(70,100,220,.28);-webkit-text-fill-color:transparent}
 .ed-hl .m-unc{background:var(--unc);border-radius:2px}
 .ed-hl .m-err{text-decoration:wavy underline var(--bad);text-underline-offset:3px;background:var(--errline)}
 .ed-hl .m-diag{background:var(--diagline)}
 .ed-hl .m-match{background:var(--match);border-radius:2px}
-.ed.small .ed-ta{min-height:120px}
-.ed.tiny .ed-ta{min-height:0}
-.inp{width:100%;font:13.5px/1.5 var(--f-mono);background:var(--ed-bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;resize:vertical;min-height:40px}
+.ed.small .ed-ta{min-height:260px}
+.ed.tiny .ed-ta{min-height:92px}
+.inp{width:100%;font:15px/1.6 var(--f-mono);background:var(--ed-bg);border:1px solid var(--rule);border-radius:8px;padding:10px 12px;resize:vertical;min-height:76px;field-sizing:content}
+input.inp{min-height:52px}
 .inp:focus{border-color:var(--accent);outline:none}
 .part{border:1px solid var(--rule-2);border-radius:9px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .part .lbl{font:600 11.5px var(--f-mono);color:var(--ink-2);letter-spacing:.04em}
-.part .row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px;align-items:start}
-.part .row label{font:600 12.5px var(--f-mono);color:var(--ink-2);padding-top:9px}
+.part .row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.part .row label{font:600 12.5px var(--f-mono);color:var(--ink-2)}
 .choices{display:grid;gap:6px}
 .choices label{display:flex;gap:8px;align-items:center;cursor:pointer;padding:6px 8px;border:1px solid var(--rule-2);border-radius:8px}
 .choices label:hover{background:var(--accent-soft)}
@@ -180,10 +182,6 @@ pre.code{font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--code
 @keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
 @media (prefers-reduced-motion: reduce){.flash{animation:none}}
 
-@media (max-width:1180px){
-  .split{grid-template-columns:minmax(0,1fr)}
-  .desc{border-right:0;border-bottom:1px solid var(--rule)}
-}
 @media (max-width:860px){
   .top{position:static}
   html{scroll-padding-top:8px}
@@ -195,9 +193,8 @@ pre.code{font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--code
   .gen{margin-left:0;width:100%}
   .gen select{flex:1 1 120px;max-width:none}
   .meta{width:100%;justify-content:space-between;flex-wrap:wrap}
-  .part .row{grid-template-columns:minmax(0,1fr)}
-  .part .row label{padding-top:0}
   .chips{margin-left:0}
+  .ed,.inp{font-size:16px}   /* smaller text makes iPhones zoom in on a box */
 }
 @media (max-width:420px){.brand{gap:4px 10px}.brand h1{font-size:19px}}
 
