@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>CS135 Abstract Functions</title>
+<meta name="description" content="Hacks, exam tips and practice for filter, map, build-list, foldr, foldl and sort, graded in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="lab.css">
+<style>
+.side .guide{display:grid;gap:1px}
+.side .guide li a{display:block;padding:4px 8px}
+.g{max-width:860px;margin:0 0 44px}
+.g h3{font:600 22px/1.25 var(--f-display);margin:0 0 8px;text-wrap:balance}
+.g h4{font:600 15.5px/1.35 var(--f-body);margin:24px 0 6px}
+.g p{margin:0 0 10px;max-width:72ch}
+.g ol,.g ul{margin:0 0 12px;padding-left:22px}
+.g li{margin-bottom:5px;max-width:70ch}
+.g table{border-collapse:collapse;width:100%;font-size:14.5px}
+.g th,.g td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--rule)}
+.g th{font:600 11.5px/1.4 var(--f-mono);color:var(--ink-2)}
+.g td code{white-space:nowrap}
+.g .scroll{overflow-x:auto;margin:10px 0 14px}
+.g .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.note{border-radius:9px;padding:12px 15px;margin:12px 0;background:var(--accent-soft)}
+.note .lbl{display:block;font:600 11.5px/1 var(--f-mono);margin-bottom:7px;color:var(--accent)}
+.note.trap{background:var(--bad-soft)} .note.trap .lbl{color:var(--bad)}
+.note.tip{background:var(--ok-soft)} .note.tip .lbl{color:var(--ok)}
+.note ul{margin:0;padding-left:20px} .note p{margin:0}
+.g .prac{margin-top:14px;font-size:14px;color:var(--ink-2)}
+.grp-head{font:600 20px/1.25 var(--f-display);margin:34px 0 4px}
+.feed p.secnote.intro{max-width:72ch;margin-bottom:26px}
+.feed h2.sec + .secnote{margin-bottom:24px}
+@media (max-width:860px){.g .two{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><h1><span>(</span>abstract functions<span>)</span></h1><a href="index.html">← study guide</a><a href="practice.html">practice lab</a><a href="exam.html">practice finals</a></div>
+  <div class="meta" style="margin-left:auto">
+    <span id="prog"></span>
+    <label class="toggle" title="On: check purpose, contract, Requires and tests, as on assignments. Off: only report them as notes."><input type="checkbox" id="recipe" checked> design recipe</label>
+    <details class="menu"><summary class="btn">⋯</summary>
+      <div class="pop">
+        <button class="btn" id="exp">Export progress (.json)</button>
+        <label class="btn" style="text-align:center">Import progress<input type="file" id="imp" accept="application/json,.json" hidden></label>
+        <p>Your code and progress are saved in this browser only. Export to keep a copy.</p>
+      </div>
+    </details>
+  </div>
+</header>
+<div class="wrap">
+  <aside class="side" id="side">
+    <button class="btn sidehead" id="sidetog" aria-expanded="false">Contents <span>▾</span></button>
+    <div class="lists">
+      <h2><span>Hacks and structures</span></h2>
+      <ol class="guide">
+        <li><a href="#g-choose">Pick the function</a></li>
+        <li><a href="#g-fold">How to write any foldr</a></li>
+        <li><a href="#g-hacks">Hacks worth memorizing</a></li>
+        <li><a href="#g-exam">On the exam</a></li>
+        <li><a href="#g-structures">Where’s the list?</a></li>
+        <li><a href="#g-nat">Numbers and lists</a></li>
+        <li><a href="#g-bt">Binary trees</a></li>
+        <li><a href="#g-bst">Binary search trees</a></li>
+        <li><a href="#g-ntree">Nested lists</a></li>
+        <li><a href="#g-graph">Graphs</a></li>
+        <li><a href="#g-search">Backtracking</a></li>
+      </ol>
+      <h2><span>Questions</span><span id="pcount"></span></h2>
+      <ol id="rlist"></ol>
+    </div>
+  </aside>
+  <main class="feed" id="feed">
+    <h2 class="sec" id="guide">Hacks and structures</h2>
+    <p class="secnote intro"><code>filter</code>, <code>map</code>, <code>build-list</code>, <code>foldr</code>, <code>foldl</code> and <code>sort</code>: how to choose one, tricks to memorize, and how to use them on trees and graphs. Every example has been run in Racket, so you can paste it into DrRacket (Intermediate Student with lambda). The tree examples also need the L13 helpers, and the search tree ones need <code>bt-&gt;list</code> and <code>bst-add</code>.</p>
+
+<section class="g" id="g-choose">
+<h3>Pick the function in ten seconds</h3>
+<p>Don't start from the code. Look at what the <b>answer</b> looks like compared with the list you're given.</p>
+<div class="scroll"><table>
+<tr><th>The answer is…</th><th>Use</th><th>Write this first</th></tr>
+<tr><td>some of the elements, unchanged</td><td><code>filter</code></td><td><code>(filter (lambda (x) <i>keep it?</i>) lst)</code></td></tr>
+<tr><td>the same length, with each element changed</td><td><code>map</code></td><td><code>(map (lambda (x) <i>new x</i>) lst)</code></td></tr>
+<tr><td>a list, but you only have a number <code>n</code></td><td><code>build-list</code></td><td><code>(build-list n (lambda (i) <i>item i</i>))</code></td></tr>
+<tr><td>the same elements in a different order</td><td><code>sort</code></td><td><code>(sort lst (lambda (a b) <i>a first?</i>))</code></td></tr>
+<tr><td>one value, or a list of a different length</td><td><code>foldr</code></td><td><code>(foldr (lambda (x r) <i>new r</i>) <i>base</i> lst)</code></td></tr>
+<tr><td>something that depends on what came <b>before</b></td><td><code>foldl</code></td><td><code>(foldl (lambda (x acc) <i>new acc</i>) <i>start</i> lst)</code></td></tr>
+</table></div>
+<p>If two of these fit, do it in two steps: make the list, filter it, map it, then fold it. Read the code from the inside out.</p>
+<div class="note trap"><span class="lbl">Argument order</span>
+<p>The function comes first and the list last, <b>except</b> that <code>sort</code> takes the list first and <code>build-list</code> takes the number first.</p></div>
+<p class="prac">Practise: <a href="#grp-1">read and predict</a> · <a href="#grp-2">build-list</a> · <a href="#grp-3">map and filter</a></p>
+</section>
+
+<section class="g" id="g-fold">
+<h3>How to write any foldr</h3>
+<p>Everything comes down to one idea: <code>r</code> is the <b>finished, correct answer for the rest of the list</b>. You don't work it out. You're handed it.</p>
+<ol>
+<li><b>Base:</b> what's the right answer for <code>empty</code>?</li>
+<li><b>Example:</b> pick a short list. Write the right answer for its <code>rest</code>, then the right answer for the whole list.</li>
+<li><b>Step:</b> how do you get from the first answer to the second, using <code>x</code>? That's the body of the <code>lambda</code>.</li>
+</ol>
+<p>Here it is for "the positions of the even numbers" in <code>(list 4 7 10)</code>:</p>
+<div class="scroll"><table>
+<tr><th><code>x</code></th><th><code>r</code>, the answer for the rest</th><th>The answer including <code>x</code></th><th>What changed?</th></tr>
+<tr><td><code>10</code></td><td><code>()</code></td><td><code>(0)</code></td><td>added a 0</td></tr>
+<tr><td><code>7</code></td><td><code>(0)</code></td><td><code>(1)</code></td><td>added 1 to everything</td></tr>
+<tr><td><code>4</code></td><td><code>(1)</code></td><td><code>(0 2)</code></td><td>added 1 to everything, then added a 0</td></tr>
+</table></div>
+<p>The last column tells you the code: always <code>(map add1 r)</code>, and <code>cons</code> a 0 on if <code>x</code> is even. Fill in this table on scrap paper whenever you're stuck.</p>
+<div class="note tip"><span class="lbl">From recursion to foldr</span>
+<p>Write the recursive version. The <code>empty?</code> answer is the base. In the <code>else</code>, change <code>(first lst)</code> to <code>x</code> and the whole recursive call to <code>r</code>. What's left is the body of the <code>lambda</code>.</p></div>
+<p class="prac">Practise: <a href="#grp-4">foldr</a> · <a href="#grp-5">foldl</a></p>
+</section>
+
+<section class="g" id="g-hacks">
+<h3>Hacks worth memorizing</h3>
+<p>Most exam questions are one or two of these put together.</p>
+
+<h4>1. Any, every, none</h4>
+<p>Filter, then look at what's left. For "every", filter for the ones that <b>break</b> the rule.</p>
+<pre class="code" data-rkt>(define (any-even? lon)   (cons?  (filter even? lon)))
+(define (every-even? lon) (empty? (filter odd? lon)))
+(define (how-many-even lon) (length (filter even? lon)))
+
+(check-expect (any-even? (list 1 3 4)) true)
+(check-expect (every-even? empty) true)</pre>
+
+<h4>2. Is it in there? (without <code>member?</code>)</h4>
+<pre class="code" data-rkt>(define (in? s los)
+  (cons? (filter (lambda (x) (symbol=? x s)) los)))
+
+(check-expect (in? 'b (list 'a 'b)) true)</pre>
+
+<h4>3. Put a position next to each element</h4>
+<p>No abstract function tells you where an element is. Zip with <code>build-list</code>, and every position question becomes a <code>filter</code>.</p>
+<pre class="code" data-rkt>(define (with-index lst)
+  (map list (build-list (length lst) (lambda (i) i)) lst))
+
+(define (first-n n lst)
+  (map second (filter (lambda (p) (&lt; (first p) n)) (with-index lst))))
+
+(check-expect (with-index (list 'a 'b)) (list (list 0 'a) (list 1 'b)))
+(check-expect (first-n 2 (list 'a 'b 'c)) (list 'a 'b))</pre>
+<p>Change the question to get the others: <code>(&gt;= (first p) n)</code> drops the first <code>n</code>, <code>(even? (first p))</code> takes every other one, and <code>(= (first p) n)</code> finds one element.</p>
+
+<h4>4. Two lists at once: zip, filter, unzip</h4>
+<pre class="code" data-rkt>;; names of the people who passed
+(define (passed names marks)
+  (map first (filter (lambda (p) (&gt;= (second p) 50))
+                     (map list names marks))))
+
+(check-expect (passed (list 'ann 'bob) (list 80 40)) (list 'ann))</pre>
+
+<h4>5. Carry two answers</h4>
+<p>Make the accumulator a list of both, and give it a base with the same shape.</p>
+<pre class="code" data-rkt>;; the average, in one pass
+(define (average lon)
+  (local [(define both (foldr (lambda (x r) (list (+ x (first r)) (add1 (second r))))
+                              (list 0 0) lon))]
+    (/ (first both) (second both))))
+
+(check-expect (average (list 1 2 6)) 3)</pre>
+
+<h4>6. First match, last match, ties</h4>
+<p>The element a fold looks at <b>last</b> has the final say. That's the first element for <code>foldr</code> and the last one for <code>foldl</code>.</p>
+<pre class="code" data-rkt>(define (first-even lon) (foldr (lambda (x r) (cond [(even? x) x] [else r])) false lon))
+(define (last-even lon)  (foldl (lambda (x r) (cond [(even? x) x] [else r])) false lon))
+
+(check-expect (first-even (list 1 4 6 3)) 4)
+(check-expect (last-even  (list 1 4 6 3)) 6)</pre>
+<p>So with <code>foldr</code>, use <code>&gt;=</code> to keep the first of two equal bests, and <code>&gt;</code> to keep the last.</p>
+
+<h4>7. Stop early, without stopping</h4>
+<p>A fold always goes through the whole list. But you can throw away what you saved, or leave a finished answer alone.</p>
+<pre class="code" data-rkt>;; everything before the first negative number: throw away the rest
+(define (until-negative lon)
+  (foldr (lambda (x r) (cond [(&lt; x 0) empty] [else (cons x r)])) empty lon))
+
+;; add up until the total reaches 10: then leave it alone
+(define (stop-at-10 lon)
+  (foldl (lambda (x acc) (cond [(&gt;= acc 10) acc] [else (+ x acc)])) 0 lon))
+
+(check-expect (until-negative (list 3 1 -2 5)) (list 3 1))
+(check-expect (stop-at-10 (list 4 7 100)) 11)</pre>
+
+<h4>8. Compare with the next element</h4>
+<p>When <code>r</code> is a list you're building, the next element is <code>(first r)</code>. Check <code>(cons? r)</code> first.</p>
+<pre class="code" data-rkt>;; drop repeats that are next to each other
+(define (squeeze lon)
+  (foldr (lambda (x r) (cond [(and (cons? r) (= x (first r))) r]
+                             [else (cons x r)]))
+         empty lon))
+
+(check-expect (squeeze (list 1 1 2 2 1)) (list 1 2 1))</pre>
+
+<h4>9. Each element becomes several</h4>
+<p>Make a list for each element with <code>map</code>, then join them with <code>append</code>.</p>
+<pre class="code" data-rkt>(define (flatten-once lol) (foldr append empty lol))
+
+(check-expect (flatten-once (list (list 1 2) empty (list 3))) (list 1 2 3))
+(check-expect (flatten-once (map (lambda (n) (build-list n (lambda (i) n))) (list 1 3 2)))
+              (list 1 3 3 3 2 2))</pre>
+
+<h4>10. Remove duplicates</h4>
+<pre class="code" data-rkt>;; keeps the first of each
+(define (unique los)
+  (foldr (lambda (x r) (cons x (filter (lambda (y) (not (symbol=? x y))) r)))
+         empty los))
+
+(check-expect (unique (list 'a 'b 'a 'c 'b)) (list 'a 'b 'c))</pre>
+
+<h4>11. Add it, or change the one that's there</h4>
+<p>For counting or grouping: is there an entry already? If not, add one. If so, <code>map</code> over the entries and change just that one.</p>
+<pre class="code" data-rkt>(define (count-each los)
+  (foldr (lambda (s r)
+           (cond [(empty? (filter (lambda (e) (symbol=? s (first e))) r))
+                  (cons (list s 1) r)]
+                 [else (map (lambda (e) (cond [(symbol=? s (first e)) (list s (add1 (second e)))]
+                                              [else e]))
+                            r)]))
+         empty los))
+
+(check-expect (count-each (list 'a 'b 'a)) (list (list 'b 1) (list 'a 2)))</pre>
+
+<h4>12. Do something n times</h4>
+<pre class="code" data-rkt>(define (copies n x) (build-list n (lambda (i) x)))
+(define (n-times n f x) (foldl (lambda (i acc) (f acc)) x (build-list n (lambda (i) i))))
+
+(check-expect (copies 3 'z) (list 'z 'z 'z))
+(check-expect (n-times 3 rest (list 1 2 3 4 5)) (list 4 5))</pre>
+
+<h4>13. Tables</h4>
+<p>Solve it for <b>one row</b>, then <code>map</code> that over the rows.</p>
+<pre class="code" data-rkt>(define T (list (list 1 2 3) (list 4 5 6)))
+
+(check-expect (map first T) (list 1 4))                                ; the first column
+(check-expect (map (lambda (row) (foldr + 0 row)) T) (list 6 15))      ; row sums
+(check-expect (foldr (lambda (row r) (map + row r)) (list 0 0 0) T)    ; column sums
+              (list 5 7 9))
+(check-expect (foldr (lambda (row r) (map cons row r))                 ; swap rows and columns
+                     (map (lambda (x) empty) (first T)) T)
+              (list (list 1 4) (list 2 5) (list 3 6)))</pre>
+
+<h4>14. The built-ins as folds</h4>
+<pre class="code" data-rkt>(define L (list 3 1 2))
+
+(check-expect (foldr cons empty L) L)                                        ; copy
+(check-expect (foldl cons empty L) (list 2 1 3))                             ; reverse
+(check-expect (foldr cons (list 9) L) (list 3 1 2 9))                        ; append
+(check-expect (foldr (lambda (x r) (add1 r)) 0 L) 3)                         ; length
+(check-expect (foldr (lambda (x r) (cons (sqr x) r)) empty L) (list 9 1 4))  ; map
+(check-expect (foldr (lambda (x r) (cond [(odd? x) (cons x r)] [else r]))    ; filter
+                     empty L)
+              (list 3 1))</pre>
+<p class="prac">Practise: <a href="#grp-6">sort, strings and positions</a> · <a href="#grp-8">write your own</a> · <a href="#grp-9">tables and combinations</a></p>
+</section>
+
+<section class="g" id="g-exam">
+<h3>On the exam</h3>
+<div class="two">
+<div class="note exam"><span class="lbl">Before you write</span>
+<ul>
+<li>Underline the rules: no recursion? no <code>local</code>? one fold only? linear time? Breaking one can cost more than a bug.</li>
+<li>Write one small example and its answer. If you can't, you don't understand the question yet.</li>
+<li>Name the parameters after what they <b>hold</b>: <code>(lambda (mark total) …)</code> beats <code>(lambda (x y) …)</code>.</li>
+<li>Stuck on the fold? Write it with recursion first, then convert it.</li>
+</ul></div>
+<div class="note exam"><span class="lbl">Before you move on</span>
+<ul>
+<li>Try it on <code>empty</code>, on one element, and on two <b>different</b> elements. Two catches most order mistakes.</li>
+<li>Is the base the same type as the answer? It has to be.</li>
+<li>Does the <code>lambda</code> use <code>(first r)</code>? Then the base needs a first item, or you need to check <code>(cons? r)</code>.</li>
+<li>Put each of <code>foldr</code>'s three arguments on its own line. A misplaced bracket becomes easy to see.</li>
+</ul></div>
+</div>
+
+<h4>What you can't use</h4>
+<p><code>member?</code>, <code>equal?</code>, <code>andmap</code>, <code>ormap</code>, <code>apply</code>, <code>list-ref</code>, <code>remove</code> and <code>if</code> aren't on the course's list. You also can't pass <code>and</code>, <code>or</code> or <code>cond</code> to a function. Put them inside a <code>lambda</code>: <code>(lambda (x r) (and x r))</code>.</p>
+
+<h4>What the error means</h4>
+<div class="scroll"><table>
+<tr><th>The message says…</th><th>Usually it's…</th></tr>
+<tr><td><code>first: expects a non-empty list</code></td><td><code>(first r)</code> when <code>r</code> is still the empty base, or you mapped <code>first</code> before filtering out the empty lists</td></tr>
+<tr><td><code>must be a function that expects two arguments</code></td><td>a fold was given a one-parameter <code>lambda</code>, or a bracket put your list inside the wrong <code>map</code></td></tr>
+<tr><td><code>all lists must have same size</code></td><td><code>map</code> over two lists of different lengths</td></tr>
+<tr><td><code>expected only one expression for the function body</code></td><td>a bracket closed too early inside the <code>lambda</code></td></tr>
+<tr><td><code>and: expected an open parenthesis before and</code></td><td>you passed <code>and</code>, <code>or</code> or <code>cond</code> as if it were a function</td></tr>
+<tr><td><code>second: expects a list … given: 0</code></td><td>the two fold parameters are swapped: the element comes first</td></tr>
+</table></div>
+
+<h4>Speed</h4>
+<p>Each abstract function is linear if its <code>lambda</code> takes constant time. One after another is still linear. One <b>inside</b> another's <code>lambda</code> is quadratic. Watch for <code>(append acc (list x))</code>, which is quadratic, and for working out the same maximum again for every element: put it in a <code>local</code> first.</p>
+<h4>Stepping</h4>
+<p>An abstract list function is <b>one</b> step, straight to its value: <code>(foldr + 0 (list 1 2 3))</code> ⇒ <code>6</code>. Its arguments have to be values first.</p>
+<p class="prac">Practise: <a href="#grp-7">fix the bug</a></p>
+</section>
+
+<section class="g" id="g-structures">
+<h3>The same structures, with abstract functions</h3>
+<p>The abstract functions only work on <b>lists</b>. So for each structure, the question is: where's the list? Once you've found it, the shape hardly changes from question to question.</p>
+<div class="scroll"><table>
+<tr><th>Structure</th><th>Where's the list?</th><th>Recursion?</th></tr>
+<tr><td>a Nat <code>n</code></td><td><code>(build-list n …)</code></td><td>no</td></tr>
+<tr><td>a list</td><td>you have it</td><td>no</td></tr>
+<tr><td>a binary tree</td><td>turn it into a list of labels, or write a tree fold once</td><td>only in the helper</td></tr>
+<tr><td>a binary search tree</td><td>its labels, which come out sorted</td><td>yes, if you want it fast</td></tr>
+<tr><td>a nested list (NTree)</td><td>the children <b>are</b> the list</td><td>yes, inside <code>map</code></td></tr>
+<tr><td>a graph</td><td>its entries, or one node's neighbours</td><td>only to search it</td></tr>
+</table></div>
+</section>
+
+<section class="g" id="g-nat">
+<h3>Recursion on numbers and lists</h3>
+<div class="scroll"><table>
+<tr><th>If you would write…</th><th>Write</th></tr>
+<tr><td>recursion on <code>(sub1 n)</code>, building a list</td><td><code>(build-list n f)</code></td></tr>
+<tr><td><code>(combine n (f (sub1 n)))</code></td><td><code>(foldl combine base (build-list n add1))</code></td></tr>
+<tr><td><code>(combine (first lst) (f (rest lst)))</code></td><td><code>(foldr combine base lst)</code></td></tr>
+<tr><td>a helper with an accumulator</td><td><code>(foldl update start lst)</code></td></tr>
+<tr><td>an accumulator that only builds a list, then <code>reverse</code></td><td><code>(foldr …)</code> with <code>cons</code>, and no reverse</td></tr>
+<tr><td>two lists together</td><td><code>(map f lst1 lst2)</code>, if they're the same length</td></tr>
+<tr><td>"check numbers until one works"</td><td><code>(filter works? (build-list n add1))</code></td></tr>
+</table></div>
+<pre class="code" data-rkt>;; The same function twice: with recursion…
+(define (sum-big lon)
+  (cond [(empty? lon) 0]
+        [(&gt; (first lon) 10) (+ (first lon) (sum-big (rest lon)))]
+        [else (sum-big (rest lon))]))
+
+;; …and as a fold. Each (sum-big (rest lon)) became r.
+(define (sum-big/fold lon)
+  (foldr (lambda (x r) (cond [(&gt; x 10) (+ x r)]
+                             [else r]))
+         0 lon))
+
+(check-expect (sum-big (list 4 20 11)) 31)
+(check-expect (sum-big/fold (list 4 20 11)) 31)
+
+;; A Nat: is n perfect? (its smaller factors add up to it)
+(define (perfect? n)
+  (= n (foldr + 0 (filter (lambda (d) (zero? (remainder n d)))
+                          (build-list (sub1 n) add1)))))
+
+(check-expect (perfect? 28) true)
+(check-expect (perfect? 12) false)</pre>
+<p class="prac">Practise: <a href="#grp-2">build-list</a> · <a href="#grp-4">foldr</a></p>
+</section>
+
+<section class="g" id="g-bt">
+<h3>Binary trees</h3>
+<p>The two children aren't in a list, so you can't <code>map</code> over them. You have two options.</p>
+<h4>If only the labels matter: make a list first</h4>
+<p>How many, the total, the largest, is it there? Write <code>bt-&gt;list</code> once, then use list functions.</p>
+<pre class="code" data-rkt>(define (bt-&gt;list bt)
+  (cond [(empty? bt) empty]
+        [else (append (bt-&gt;list (get-left bt))
+                      (list (get-label bt))
+                      (bt-&gt;list (get-right bt)))]))
+
+(define t (mk-node 5 (mk-node 2 empty (mk-node 4 empty empty))
+                     (mk-node 8 empty empty)))
+
+(check-expect (bt-&gt;list t) (list 2 4 5 8))
+(check-expect (foldr + 0 (bt-&gt;list t)) 19)                  ; total
+(check-expect (length (filter even? (bt-&gt;list t))) 3)       ; how many are even?</pre>
+<h4>If the shape matters: use a tree fold</h4>
+<p>Height, leaves, paths, mirror, changing every label. Write the fold once. Its function gets the label, the answer for the left, and the answer for the right.</p>
+<pre class="code" data-rkt>(define (bt-fold f base bt)
+  (cond [(empty? bt) base]
+        [else (f (get-label bt)
+                 (bt-fold f base (get-left bt))
+                 (bt-fold f base (get-right bt)))]))
+
+(define t (mk-node 5 (mk-node 2 empty (mk-node 4 empty empty))
+                     (mk-node 8 empty empty)))
+
+(check-expect (bt-fold (lambda (x l r) (+ x l r)) 0 t) 19)              ; sum
+(check-expect (bt-fold (lambda (x l r) (+ 1 l r)) 0 t) 4)               ; count
+(check-expect (bt-fold (lambda (x l r) (add1 (max l r))) 0 t) 3)        ; height
+(check-expect (bt-fold (lambda (x l r) (max 1 (+ l r))) 0 t) 2)         ; leaves
+(check-expect (bt-fold (lambda (x l r) (or (= x 4) l r)) false t) true) ; is 4 in it?
+(check-expect (bt-fold (lambda (x l r) (mk-node (* 2 x) l r)) empty t)  ; double every label
+              (mk-node 10 (mk-node 4 empty (mk-node 8 empty empty))
+                          (mk-node 16 empty empty)))</pre>
+<p>If you aren't allowed a helper like <code>bt-fold</code>, use the same table with the ordinary template: the base goes in the <code>empty?</code> clause, and <code>l</code> and <code>r</code> are the two recursive calls.</p>
+<h4>If it's about paths: map over the paths from below</h4>
+<pre class="code" data-rkt>(define (all-paths bt)
+  (cond [(empty? bt) empty]
+        [(and (empty? (get-left bt)) (empty? (get-right bt)))
+         (list (list (get-label bt)))]
+        [else (map (lambda (path) (cons (get-label bt) path))
+                   (append (all-paths (get-left bt)) (all-paths (get-right bt))))]))
+
+;; Then path questions are list questions. Paths that add up to sum:
+(define (paths-adding-to sum bt)
+  (filter (lambda (path) (= sum (foldr + 0 path))) (all-paths bt)))
+
+(define t (mk-node 5 (mk-node 2 empty (mk-node 4 empty empty))
+                     (mk-node 8 empty empty)))
+
+(check-expect (all-paths t) (list (list 5 2 4) (list 5 8)))
+(check-expect (paths-adding-to 13 t) (list (list 5 8)))</pre>
+<div class="note trap"><span class="lbl">Trap</span><p>Path code needs a clause for a <b>leaf</b>. With only an <code>empty?</code> clause that gives <code>empty</code>, there's never a path to put anything on the front of, so the answer is always <code>empty</code>.</p></div>
+<p class="prac">Practise: <a href="#grp-10">binary trees</a></p>
+</section>
+
+<section class="g" id="g-bst">
+<h3>Binary search trees</h3>
+<p>Two facts do most of the work. Reading the labels from left to right gives them in <b>increasing order</b>. And <code>bst-add</code> takes an element and then a tree, so you can pass it straight to a fold.</p>
+<pre class="code" data-rkt>;; Build a tree from a list. foldl, so that the first number is the root.
+(define (list-&gt;bst lon) (foldl bst-add empty lon))
+
+;; Sort with a tree.
+(define (tree-sort lon) (bt-&gt;list (list-&gt;bst lon)))
+
+;; Put every label of one tree into another.
+(define (bst-merge a b) (foldr bst-add b (bt-&gt;list a)))
+
+;; The labels from lo to hi, in order.
+(define (in-range lo hi bst)
+  (filter (lambda (x) (&lt;= lo x hi)) (bt-&gt;list bst)))
+
+;; Is a tree really a BST? Its labels must be increasing.
+(define (bst? bt)
+  (local [(define labels (bt-&gt;list bt))]
+    (or (empty? labels)
+        (empty? (filter (lambda (gap) (&lt;= gap 0))
+                        (map - (rest labels)
+                               (reverse (rest (reverse labels)))))))))
+
+(define t (list-&gt;bst (list 5 2 8 4)))
+(check-expect (get-label t) 5)
+(check-expect (tree-sort (list 5 2 8 4)) (list 2 4 5 8))
+(check-expect (bt-&gt;list (bst-merge t (list-&gt;bst (list 3 5)))) (list 2 3 4 5 8))
+(check-expect (in-range 3 6 t) (list 4 5))
+(check-expect (bst? t) true)
+(check-expect (bst? (mk-node 5 (mk-node 2 empty (mk-node 6 empty empty)) empty)) false)</pre>
+<div class="note trap"><span class="lbl">When not to</span><p>Finding or adding <b>one</b> label should only go down one side. <code>bt-&gt;list</code> visits every node, so it throws away the reason for having a search tree. If the question asks for an efficient search, compare with the label and recur on one side.</p></div>
+<p class="prac">Practise: <a href="#grp-10">binary trees</a></p>
+</section>
+
+<section class="g" id="g-ntree">
+<h3>Nested lists and trees with many children</h3>
+<p>This is where abstract functions help most. The children are already in a list, so the three-case template from L15 shrinks to two lines:</p>
+<pre class="code" data-rkt>(define (f nt)
+  (cond [(number? nt) &lt;answer for one number&gt;]
+        [else (&lt;combine&gt; (map f nt))]))</pre>
+<div class="scroll"><table>
+<tr><th>Question</th><th>For a number</th><th>Combine the children's answers</th></tr>
+<tr><td>add them up</td><td><code>nt</code></td><td><code>(foldr + 0 (map f nt))</code></td></tr>
+<tr><td>how many numbers?</td><td><code>1</code></td><td><code>(foldr + 0 (map f nt))</code></td></tr>
+<tr><td>how deep?</td><td><code>0</code></td><td><code>(add1 (foldr max 0 (map f nt)))</code></td></tr>
+<tr><td>list them all</td><td><code>(list nt)</code></td><td><code>(foldr append empty (map f nt))</code></td></tr>
+<tr><td>change each one</td><td><code>(sqr nt)</code></td><td><code>(map f nt)</code></td></tr>
+<tr><td>is <code>n</code> in it?</td><td><code>(= n nt)</code></td><td><code>(cons? (filter (lambda (c) (f n c)) nt))</code></td></tr>
+<tr><td>are they all positive?</td><td><code>(&gt; nt 0)</code></td><td><code>(empty? (filter (lambda (c) (not (f c))) nt))</code></td></tr>
+</table></div>
+<pre class="code" data-rkt>(define (nt-sum nt)
+  (cond [(number? nt) nt] [else (foldr + 0 (map nt-sum nt))]))
+(define (nt-count nt)
+  (cond [(number? nt) 1] [else (foldr + 0 (map nt-count nt))]))
+(define (nt-depth nt)
+  (cond [(number? nt) 0] [else (add1 (foldr max 0 (map nt-depth nt)))]))
+(define (nt-flatten nt)
+  (cond [(number? nt) (list nt)] [else (foldr append empty (map nt-flatten nt))]))
+(define (nt-square nt)
+  (cond [(number? nt) (sqr nt)] [else (map nt-square nt)]))
+(define (nt-contains? n nt)
+  (cond [(number? nt) (= n nt)]
+        [else (cons? (filter (lambda (c) (nt-contains? n c)) nt))]))
+(define (nt-all-positive? nt)
+  (cond [(number? nt) (&gt; nt 0)]
+        [else (empty? (filter (lambda (c) (not (nt-all-positive? c))) nt))]))
+
+(define N '(6 (8 9 3) (1 (5 2) 7) 4))
+(check-expect (nt-sum N) 45)
+(check-expect (nt-count N) 9)
+(check-expect (nt-depth N) 3)
+(check-expect (nt-flatten N) (list 6 8 9 3 1 5 2 7 4))
+(check-expect (nt-square '(1 (2 (3)))) '(1 (4 (9))))
+(check-expect (nt-contains? 5 N) true)
+(check-expect (nt-all-positive? '(1 (2 (-3)))) false)</pre>
+<h4>When each node has a label and a list of children</h4>
+<p>Now you don't even need a <code>cond</code>. Mapping over an empty list of children stops the recursion.</p>
+<pre class="code" data-rkt>;; A Family is a (list Sym (listof Family))
+(define (size fam)  (add1 (foldr + 0 (map size (second fam)))))
+(define (names fam) (cons (first fam) (foldr append empty (map names (second fam)))))
+(define (generations fam) (add1 (foldr max 0 (map generations (second fam)))))
+
+(define F '(ann ((bob ()) (cat ((dan ()))))))
+(check-expect (size F) 4)
+(check-expect (names F) (list 'ann 'bob 'cat 'dan))
+(check-expect (generations F) 3)</pre>
+<p>Expression trees work like this too: <code>(foldr + 0 (map eval operands))</code>.</p>
+<div class="note trap"><span class="lbl">Trap</span><p>If your function has other parameters, <code>map</code> can't use it directly. Wrap it: <code>(map (lambda (c) (f n c)) nt)</code>.</p></div>
+<p class="prac">Practise: <a href="#grp-11">nested lists and general trees</a></p>
+</section>
+
+<section class="g" id="g-graph">
+<h3>Graphs</h3>
+<h4>Questions about the whole graph: no recursion</h4>
+<p>A graph is a list of entries. <code>(first e)</code> is a node, and <code>(second e)</code> is its list of neighbours.</p>
+<pre class="code" data-rkt>(define g '((A (B C)) (B (D)) (C (D)) (D ())))
+(define (in? s los) (cons? (filter (lambda (x) (symbol=? x s)) los)))
+
+(check-expect (map first g) '(A B C D))                                     ; the nodes
+(check-expect (foldr append empty (map second g)) '(B C D D))               ; where each edge ends
+(check-expect (length (foldr append empty (map second g))) 4)               ; how many edges
+(check-expect (map first (filter (lambda (e) (empty? (second e))) g)) '(D)) ; no way out
+(check-expect (map first (filter (lambda (e) (in? 'D (second e))) g)) '(B C)) ; who points to D?
+(check-expect (map (lambda (e) (list (first e) (length (second e)))) g)     ; edges out of each
+              '((A 2) (B 1) (C 1) (D 0)))
+
+;; Turn every arrow round: for each node, who points to it?
+(define (flip g)
+  (map (lambda (e)
+         (list (first e)
+               (map first (filter (lambda (other) (in? (first e) (second other))) g))))
+       g))
+(check-expect (flip g) '((A ()) (B (A)) (C (A)) (D (B C))))</pre>
+<h4>Searching: one function instead of two</h4>
+<p>L20 uses one function for a node and another for a list of nodes. An abstract function can do the second one's job. These are for graphs with no cycles:</p>
+<pre class="code" data-rkt>(define g '((A (B C)) (B ()) (C (D)) (D ())))
+(define (neighbours v g)
+  (second (first (filter (lambda (e) (symbol=? v (first e))) g))))
+
+;; Is there a path? Can any neighbour get there?
+(define (path? o d g)
+  (or (symbol=? o d)
+      (cons? (filter (lambda (n) (path? n d g)) (neighbours o g)))))
+
+;; Every path: get them from each neighbour, then put o on the front.
+(define (every-path o d g)
+  (cond [(symbol=? o d) (list (list d))]
+        [else (map (lambda (p) (cons o p))
+                   (foldr append empty
+                          (map (lambda (n) (every-path n d g)) (neighbours o g))))]))
+
+;; One path: once you have one, leave it alone.
+(define (find-path o d g)
+  (cond [(symbol=? o d) (list d)]
+        [else (local [(define found
+                        (foldl (lambda (n so-far)
+                                 (cond [(cons? so-far) so-far]
+                                       [else (find-path n d g)]))
+                               empty (neighbours o g)))]
+                (cond [(empty? found) empty]
+                      [else (cons o found)]))]))
+
+(check-expect (path? 'A 'D g) true)
+(check-expect (path? 'B 'D g) false)
+(check-expect (every-path 'A 'D g) '((A C D)))
+(check-expect (find-path 'A 'D g) '(A C D))
+(check-expect (find-path 'B 'D g) empty)</pre>
+<h4>If there can be cycles</h4>
+<p>Carry the nodes you've been through, and stop when you meet one again.</p>
+<pre class="code" data-rkt>(define loop '((A (B)) (B (A C)) (C ())))
+(define (in? s los) (cons? (filter (lambda (x) (symbol=? x s)) los)))
+(define (neighbours v g)
+  (second (first (filter (lambda (e) (symbol=? v (first e))) g))))
+
+(define (path? o d g visited)
+  (cond [(symbol=? o d) true]
+        [(in? o visited) false]
+        [else (cons? (filter (lambda (n) (path? n d g (cons o visited)))
+                             (neighbours o g)))]))
+
+(check-expect (path? 'A 'C loop empty) true)
+(check-expect (path? 'C 'A loop empty) false)</pre>
+<p class="prac">Practise: <a href="#grp-12">graphs and search</a></p>
+</section>
+
+<section class="g" id="g-search">
+<h3>Choices and backtracking</h3>
+<p>"Every way", "every combination" and "find one that works" are graph searches where you make the neighbours yourself.</p>
+<h4>Every way</h4>
+<p>Make each first choice, get every way to finish, and put the choice on the front.</p>
+<pre class="code" data-rkt>;; Every way to make n from the numbers in steps, in any order.
+(define (ways n steps)
+  (cond [(zero? n) (list empty)]
+        [else (foldr append empty
+                     (map (lambda (s) (map (lambda (w) (cons s w)) (ways (- n s) steps)))
+                          (filter (lambda (s) (&lt;= s n)) steps)))]))
+
+(check-expect (ways 3 (list 1 2)) (list (list 1 1 1) (list 1 2) (list 2 1)))
+(check-expect (ways 1 (list 2)) empty)</pre>
+<p>Look at the two kinds of "nothing". <code>(list empty)</code> means there's <b>one</b> way, which is to do nothing. <code>empty</code> means there's <b>no</b> way.</p>
+<h4>Find one that works</h4>
+<p>Fold over the choices. Start from <code>false</code>, and once there's an answer, leave it alone. This is the graph colouring question with the second function folded in:</p>
+<pre class="code" data-rkt>(define (colour g colours)
+  (local [;; Is a neighbour in nbrs already coloured c?
+          (define (clash? c nbrs done)
+            (cons? (filter (lambda (d)
+                             (and (symbol=? c (second d))
+                                  (cons? (filter (lambda (n) (symbol=? n (first d))) nbrs))))
+                           done)))
+          (define (solve todo done)
+            (cond [(empty? todo) done]                              ; finished
+                  [else
+                   (foldl (lambda (c answer)
+                            (cond [(list? answer) answer]           ; already solved
+                                  [(clash? c (second (first todo)) done) answer]
+                                  [else (solve (rest todo)          ; try this colour
+                                               (cons (list (first (first todo)) c) done))]))
+                          false colours)]))]
+    (solve g empty)))
+
+(define triangle '((A (B C)) (B (A C)) (C (A B))))
+(check-expect (colour triangle '(red blue)) false)
+(check-expect (colour triangle '(red blue green)) '((C green) (B blue) (A red)))</pre>
+<p>Every "find one" question has the same three parts: are you finished, what are the choices, and is a choice allowed?</p>
+<p class="prac">Practise: <a href="#grp-12">graphs and search</a></p>
+</section>
+
+    <h2 class="sec" id="questions">Questions</h2>
+    <p class="secnote">They start easy and build up to trees and graphs. Submit checks your answer against hidden tests and shows you where it goes wrong. Unless a question says otherwise, don't use recursion.</p>
+    <div id="rfeed"></div>
+  </main>
+</div>
+<script src="lab-engine.js"></script>
+<script src="lab-editor.js"></script>
+<script src="abstract-problems.js"></script>
+<script>
+document.querySelectorAll('pre[data-rkt]').forEach(p => { p.innerHTML = LabUI.hl(p.textContent); });
+document.getElementById('pcount').textContent = AF_PROBLEMS.length;
+window.LAB = {
+  key: 'cs135-abstract-v1', problems: AF_PROBLEMS, prefix: 'A', file: 'cs135-abstract-progress.json',
+  groups: {
+    '1 Read and predict': 'Work these out by hand first. If you can follow a fold on paper, you can write one.',
+    '2 build-list': 'Find the rule that turns a position into an element. Check position 0 and the last one.',
+    '3 map and filter': 'One answer for each element, or some of the elements.',
+    '4 foldr': 'Say what `r` holds before you write the `lambda`.',
+    '5 foldl and accumulators': 'For when each step needs what came before it.',
+    '6 sort, strings and positions': 'Convert first, then use a list function.',
+    '7 Fix the bug': 'Each one has a mistake people often make. Run it in your head before you change anything.',
+    '8 Write your own': 'Functions that take functions, and the classic "write your own" questions.',
+    '9 Tables and combinations': 'Lists inside lists.',
+    '10 Binary trees': 'Make a list of labels, or fold over the tree.',
+    '11 Nested lists and general trees': 'The children are already in a list, so use `map` on them.',
+    '12 Graphs and search': 'Whole-graph questions first, then paths, then search with no graph given.'
+  }
+};
+</script>
+<script src="lab-ui.js"></script>
+</body>
+</html>

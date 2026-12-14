@@ -1,4 +1,4 @@
-/* Shared by practice.html and exam.html: DOM helper, text formatting, syntax colouring and the code editor. */
+/* Shared by practice.html, abstract.html and exam.html: DOM helper, text formatting, syntax colouring and the code editor. */
 (function () {
 'use strict';
 const CS = window.CS;

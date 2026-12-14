@@ -1,4 +1,4 @@
-/* Shared by practice.html and exam.html: the interpreter, the stepper and the grader. */
+/* Shared by practice.html, abstract.html and exam.html: the interpreter, the stepper and the grader. */
 /* A Beginning Student (with List Abbreviations) interpreter for the CS135 practice lab, with an
    Intermediate Student with lambda mode ({isl: true}) for the problems from L16 on.
    Exact rationals use BigInt. Error messages follow Racket 9.3's htdp/bsl+ wording. */
@@ -1477,7 +1477,7 @@ CS.computeIndents = computeIndents; CS.reindent = reindent;
 function lintRecursion(src, an, p) {
   const issues = [];
   const rules = p.rules || 'v2';
-  if (rules === 'none' && p.isl) return lintNoRecursion(an);
+  if (rules === 'none' && p.isl) return lintNoRecursion(an, givenNames(p));
   for (const g of fnNodes(an)) {
     const params = g.params;
     const calls = [];
@@ -1542,7 +1542,9 @@ function lintRecursion(src, an, p) {
   return issues;
 }
 // "without recursion": no function, global or local, may reach itself
-function lintNoRecursion(an) {
+// functions the question supplies may be recursive
+function givenNames(p) { return new Set(p.prelude ? Array.from(p.prelude.matchAll(/\(define \(([^\s)]+)/g), m => m[1]) : []); }
+function lintNoRecursion(an, given) {
   const fns = new Map();   // name -> { line, uses }
   const addFn = (name, body, line) => { const uses = new Set(); walk(body, n => { if (n.type === 'id') uses.add(n.name); }); fns.set(name, { line, uses }); };
   const locals = root => walk(root, n => { if (n.k === 'local') n.defs.forEach(d => { if (d.params) addFn(d.name, d.body, d.node.line); else if (d.expr.k === 'lambda') addFn(d.name, d.expr.body, d.node.line); }); });
@@ -1551,7 +1553,7 @@ function lintNoRecursion(an) {
   for (const [name, f] of fns) {
     const seen = new Set(), todo = Array.from(f.uses);
     while (todo.length) { const u = todo.pop(); if (seen.has(u) || !fns.has(u)) continue; seen.add(u); todo.push(...fns.get(u).uses); }
-    if (seen.has(name)) issues.push({ sev: 'error', cat: 'rules', line: f.line, msg: '`' + name + '` is recursive, but this problem allows no recursion. Use the abstract list functions instead.' });
+    if (seen.has(name) && !(given && given.has(name))) issues.push({ sev: 'error', cat: 'rules', line: f.line, msg: '`' + name + '` is recursive, but this problem allows no recursion. Use the abstract list functions instead.' });
   }
   return issues;
 }
