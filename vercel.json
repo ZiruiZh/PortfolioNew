@@ -34,6 +34,11 @@
       "source": "/nora-lindqvist",
       "destination": "/nora-lindqvist/",
       "permanent": false
+    },
+    {
+      "source": "/myroom",
+      "destination": "/myroom/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -75,6 +80,15 @@
     },
     {
       "source": "/nora-lindqvist/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/myroom/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
