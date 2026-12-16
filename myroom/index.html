@@ -10,8 +10,10 @@
 <style>
   html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none; }
   body { font: 12px/1.6 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none; }
-  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
   canvas.dragging { cursor: grabbing; }
+  #hint { position: fixed; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom)); text-align: center; z-index: 2; pointer-events: none; text-shadow: 0 0 6px rgba(0,0,0,.5); }
+  .touch #hint, .fps #hint { display: none; }
 
   #load { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: #000; z-index: 3; font-variant-numeric: tabular-nums; }
   #load.gone { display: none; }
@@ -37,7 +39,8 @@
   <button id="toggleHelp" type="button">Controls</button><button id="reset" type="button">Reset</button>
   <div id="help">
     <div class="desk">
-      Drag to look<br>
+      Click to look with the mouse<br>
+      Click again to get the cursor back<br>
       W A S D or arrows to walk<br>
       E / Q to go up / down<br>
       Shift to go faster<br>
@@ -53,6 +56,8 @@
   </div>
 </div>
 
+<div id="hint">Click to look around</div>
+
 <div id="stick" aria-hidden="true"><i></i></div>
 
 <script type="module">
@@ -64,7 +69,8 @@ const START = { pos: [0, 1.5, -2.0], yaw: 180, pitch: -5 };
 const BOUNDS = { min: [-1.65, 0.35, -2.3], max: [1.65, 2.05, 2.25] };
 const WALK_SPEED = 1.1;   // m/s
 const RUN_SPEED = 2.4;
-const LOOK_DEG_PER_PX = 0.18;
+const LOOK_DEG_PER_PX = 0.18;    // dragging with a held button or a pen
+const MOUSE_DEG_PER_PX = 0.12;   // mouse-look while the pointer is locked
 
 const isTouch = matchMedia('(pointer: coarse)').matches;
 document.body.classList.add(isTouch ? 'touch' : 'desk-only');
@@ -173,9 +179,13 @@ canvas.addEventListener('pointerdown', (e) => {
   // A touchscreen laptop reports a fine pointer; switch to touch controls on its first touch.
   if (e.pointerType === 'touch') document.body.classList.replace('desk-only', 'touch');
   canvas.focus();
+  if (e.pointerType === 'mouse') {
+    if (e.button !== 0) return;
+    // In FPS mode any click lets the cursor go.
+    if (locked()) { document.exitPointerLock(); return; }
+  }
   try { canvas.setPointerCapture(e.pointerId); } catch { /* pointer already gone */ }
-  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
-  if (e.pointerType !== 'touch') canvas.classList.add('dragging');
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType, moved: 0 });
   if (touchList().length === 2) { const t = twoFinger(); pinchDist = t.dist; pinchMid = t.mid; }
   interacted();
 });
@@ -184,7 +194,12 @@ canvas.addEventListener('pointermove', (e) => {
   if (!p) return;
   const dx = e.clientX - p.x, dy = e.clientY - p.y;
   p.x = e.clientX; p.y = e.clientY;
-  if (p.type !== 'touch') { look(dx, dy, LOOK_DEG_PER_PX); return; }
+  p.moved += Math.abs(dx) + Math.abs(dy);
+  if (p.type !== 'touch') {
+    // Dragging with the button held also looks around (for browsers that refuse pointer lock).
+    if (p.moved > 4) { canvas.classList.add('dragging'); look(dx, dy, LOOK_DEG_PER_PX); }
+    return;
+  }
   const touches = touchList();
   if (touches.length === 1) {
     // One screen height of drag turns the view about one field of view.
@@ -196,13 +211,38 @@ canvas.addEventListener('pointermove', (e) => {
   }
 });
 const endPointer = (e) => {
+  const p = pointers.get(e.pointerId);
   pointers.delete(e.pointerId);
   canvas.classList.remove('dragging');
+  // A click (no drag) with the mouse enters FPS mode.
+  if (e.type === 'pointerup' && p && p.type === 'mouse' && p.moved <= 4 && !locked()) lockPointer();
   if (touchList().length === 2) { const t = twoFinger(); pinchDist = t.dist; pinchMid = t.mid; }
 };
 canvas.addEventListener('pointerup', endPointer);
 canvas.addEventListener('pointercancel', endPointer);
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+// FPS mode (pointer lock): the mouse turns the view with no button held. Esc also lets go.
+const hint = document.getElementById('hint');
+const locked = () => document.pointerLockElement === canvas;
+function lockPointer() {
+  try {
+    const p = canvas.requestPointerLock();
+    if (p && p.catch) p.catch(() => { /* reported through pointerlockerror */ });
+  } catch { /* pointer lock not supported */ }
+}
+document.addEventListener('pointerlockchange', () => {
+  document.body.classList.toggle('fps', locked());
+  if (locked()) hint.textContent = 'Click to look around';
+});
+// Refused (some embedded browsers, or clicking again right after Esc): dragging still works.
+document.addEventListener('pointerlockerror', () => { hint.textContent = 'Drag to look around'; });
+document.addEventListener('mousemove', (e) => {
+  if (!locked()) return;
+  // Some browsers send one huge jump right after locking; ignore it.
+  if (Math.abs(e.movementX) > 250 || Math.abs(e.movementY) > 250) return;
+  look(e.movementX, e.movementY, MOUSE_DEG_PER_PX);
+});
 canvas.addEventListener('wheel', (e) => {
   e.preventDefault();
   const px = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
