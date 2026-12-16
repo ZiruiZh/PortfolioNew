@@ -45,7 +45,6 @@ sub,sup{line-height:0}
 .pills a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14.5px}
 .pills a:hover{background:var(--acc);color:var(--on)}
 .ch{display:grid;gap:28px 56px;padding:64px 0;border-top:1px solid var(--line)}
-.top+.ch{margin-top:56px}
 @media(min-width:1000px){.ch{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.demo{position:sticky;top:20px;align-self:start}}
 h2{font-size:clamp(28px,3.2vw,38px);line-height:1.05;letter-spacing:-.02em;font-weight:650;margin:0 0 8px}
 .meta{color:var(--mute);font-size:14px;margin:0 0 22px}
@@ -64,7 +63,23 @@ th{font-weight:600}
 td.hot{color:var(--warn);font-weight:700}
 .dl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 18px;margin:0 0 12px}
 .dl dt{color:var(--mute)}.dl dd{margin:0}
-@media(max-width:560px){.dl{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:10px}}
+@media(max-width:560px){.dl,.wd,.sy{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:10px}}
+.wd,.sy{font-size:15.5px;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}
+.wd dt,.sy dt{color:var(--ink);font-weight:600}
+.wd{margin-bottom:22px}
+@media(max-width:560px){.wd,.sy{grid-template-columns:minmax(0,1fr)}}
+.nm{margin:0 0 12px;font-size:15.5px}
+.nm dt{font-weight:600;margin:14px 0 2px;scroll-margin-top:20px}
+.nm .sf,#pop .sf{color:var(--mute);font-weight:400;font-size:13.5px;margin-left:4px;white-space:nowrap}
+.nm dd{margin:0}
+.nm small,#pop small{display:block;color:var(--mute);font-size:14.5px;margin-top:2px}
+.eq small{flex-basis:100%;color:var(--mute);font-size:14.5px;line-height:1.45}
+.why{color:var(--mute)}
+.term{all:unset;display:inline;cursor:pointer;text-decoration:underline dotted var(--acc);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.term:hover{color:var(--acc)}
+.term:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:3px}
+#pop{position:absolute;inset:auto;margin:0;width:min(360px,calc(100vw - 32px));padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55;box-shadow:0 8px 28px light-dark(#11121624,#0009)}
+#pop>b{display:block;margin-bottom:4px}
 .katex{font-size:1.03em}
 .katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
 .demo{background:var(--panel);border-radius:16px;padding:clamp(16px,2.6vw,28px)}
@@ -144,8 +159,10 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 .ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
 .ck input:checked+span{color:var(--mute);text-decoration:line-through}
 .dls{padding:64px 0 0;border-top:1px solid var(--line)}
+.sec{margin-top:56px;padding-bottom:64px}
 .cols{display:grid;gap:8px 56px}
 @media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mas{display:block;columns:2 440px;column-gap:56px}.mas>div{break-inside:avoid}.nms>div{break-inside:auto}.nm dt{break-after:avoid}.nm dd{break-inside:avoid}.mas h3{margin-top:0;padding-top:20px}
 .dlist>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 @media(max-width:460px){.dlist>div{grid-template-columns:minmax(0,1fr)}}
 .dlist small{display:block;color:var(--mute);font-size:13.5px}
@@ -165,11 +182,66 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
  <div class="bar"><span>Sample final 2</span><div class="seg"><i class="s1" style="width:22%">11</i><i class="s2" style="width:20%">10</i><i class="s3" style="width:58%">29</i></div></div>
  <div class="bar"><span>Sample final 3</span><div class="seg"><i class="s1" style="width:22%">11</i><i class="s2" style="width:20%">10</i><i class="s3" style="width:58%">29</i></div></div>
 </div>
-<p class="sub">Quick answers are true/false and multiple choice, 1 mark each with no work. Every proof follows a template, so learn those first. Each chapter below has what to know, the answer structure markers look for, the traps, and a demo to play with. You get a reference sheet with every theorem, so memorize <em>when</em> to use each one and cite it by name (“by DIC”, “by FLT”).</p>
+<p class="sub">Quick answers are true/false and multiple choice, 1 mark each with no work. Every proof follows a template, so learn those first. Each chapter below has what to know, the answer structure markers look for, the traps, and a demo to play with. You get a reference sheet with every theorem, so memorize <em>when</em> to use each one and cite it by name (“by Fermat's Little Theorem”). The short forms in brackets, like FLT, are on the reference sheet too and are fine to cite.</p>
+<p class="sub">New to a symbol or a word? Each chapter starts by defining its own, and anything with a <button class="term" type="button" data-w="coprime">dotted underline</button> opens a short definition when you tap it.</p>
 <ul class="toc">
- <li><a href="#logic">Logic</a></li><li><a href="#proofs">Proofs</a></li><li><a href="#sets">Sets</a></li><li><a href="#induction">Induction</a></li><li><a href="#gcd">GCD</a></li><li><a href="#lde">Primes and LDEs</a></li><li><a href="#congruences">Congruences</a></li><li><a href="#zm">ℤ<sub>m</sub></a></li><li><a href="#flt">FLT</a></li><li><a href="#crt">CRT</a></li><li><a href="#rsa">RSA</a></li><li><a href="#complex">Complex numbers</a></li><li><a href="#roots">Roots</a></li><li><a href="#exam">Exam patterns</a></li><li><a href="#problems">Problems and answers</a></li>
+ <li><a href="#symbols">Symbols</a></li><li><a href="#logic">Logic</a></li><li><a href="#proofs">Proofs</a></li><li><a href="#sets">Sets</a></li><li><a href="#induction">Induction</a></li><li><a href="#gcd">GCD</a></li><li><a href="#lde">Primes and Diophantine equations</a></li><li><a href="#congruences">Congruences</a></li><li><a href="#zm">ℤ<sub>m</sub></a></li><li><a href="#flt">Fermat's Little Theorem</a></li><li><a href="#crt">Chinese Remainder Theorem</a></li><li><a href="#rsa">RSA</a></li><li><a href="#complex">Complex numbers</a></li><li><a href="#roots">Roots</a></li><li><a href="#exam">Exam patterns</a></li><li><a href="#names">Theorem names</a></li><li><a href="#problems">Problems and answers</a></li>
 </ul>
 <div class="pills"><a href="downloads/study-guide.pdf" download>Study guide PDF</a><a href="downloads/all-problems.pdf" download>All problems PDF</a><a href="downloads/all-answers.pdf" download>All answers PDF</a></div>
+</section>
+
+<!-- ============ SYMBOLS ============ -->
+<section class="dls sec" id="symbols">
+<h2>How to read the symbols</h2>
+<p class="meta">Everything in this guide is built from these. Skim it now and come back when one stops you.</p>
+<div class="cols mas">
+<!-- gen:symbols -->
+<div><h3>Numbers and sets</h3>
+<dl class="dl sy">
+<dt>\(\N\)</dt><dd>The natural numbers \(1,2,3,\dots\) There is no 0 in this course.</dd>
+<dt>\(\Z\)</dt><dd>The integers \(\dots,-2,-1,0,1,2,\dots\)</dd>
+<dt>\(\Q\), \(\R\), \(\C\)</dt><dd>\(\Q\) is all fractions of integers. \(\R\) is every number on the number line, like \(\sqrt2\) and \(\pi\). \(\C\) is the complex numbers \(x+yi\).</dd>
+<dt>\(x\in S\)</dt><dd>“\(x\) is in the set \(S\).” So \(x\in\Z\) just means \(x\) is an integer. \(\notin\) means “is not in”.</dd>
+<dt>\(\{x\in\Z:x&gt;3\}\)</dt><dd>Curly braces make a set, and the colon reads “such that”. This is the set of all integers \(x\) such that \(x&gt;3\).</dd>
+<dt>\(\emptyset\)</dt><dd>The empty set: a set with nothing in it.</dd>
+</dl></div>
+<div><h3>Logic</h3>
+<dl class="dl sy">
+<dt>\(\neg A\)</dt><dd>Not \(A\).</dd>
+<dt>\(A\wedge B\), \(A\vee B\)</dt><dd>\(\wedge\) is “and”. \(\vee\) is “or”, meaning at least one of them, maybe both.</dd>
+<dt>\(A\Rightarrow B\)</dt><dd>If \(A\), then \(B\).</dd>
+<dt>\(A\Leftrightarrow B\), iff</dt><dd>“If and only if”: each one forces the other, so they are both true or both false.</dd>
+<dt>\(\forall x\in S\)</dt><dd>“For every \(x\) in \(S\).”</dd>
+<dt>\(\exists x\in S\)</dt><dd>“There is at least one \(x\) in \(S\).”</dd>
+<dt>\(P(x)\)</dt><dd>A sentence about \(x\). If \(P(x)\) is “\(x&gt;2\)”, then \(P(5)\) is “\(5&gt;2\)”, which is true.</dd>
+</dl></div>
+<div><h3>Integers and remainders</h3>
+<dl class="dl sy">
+<dt>\(a\mid b\)</dt><dd>“\(a\) divides \(b\)”: \(b\) is a whole-number multiple of \(a\). It's a true or false claim, not a fraction. \(3\mid12\) is true. \(\nmid\) means “does not divide”.</dd>
+<dt>\(\gcd(a,b)\)</dt><dd>The greatest common divisor: the biggest integer that divides both. \(\gcd(12,18)=6\).</dd>
+<dt>\(a\equiv b\pmod m\)</dt><dd>“\(a\) is congruent to \(b\) mod \(m\)”: \(a\) and \(b\) leave the same remainder when divided by \(m\). \(14\equiv2\pmod{12}\), like a clock.</dd>
+<dt>\(a\bmod m\)</dt><dd>The remainder itself, a number from \(0\) to \(m-1\). \(17\bmod5=2\).</dd>
+<dt>\([a]\)</dt><dd>Square brackets around a number: the whole family of integers with the same remainder as \(a\) when divided by \(m\). Mod 5, \([2]=\{\dots,-3,2,7,12,\dots\}\). It's called a congruence class.</dd>
+<dt>\(\Z_m\)</dt><dd>The set of all \(m\) of those families. \(\Z_5=\{[0],[1],[2],[3],[4]\}\).</dd>
+<dt>\(\lfloor x\rfloor\)</dt><dd>Floor: round down to an integer. \(\lfloor3.7\rfloor=3\) and \(\lfloor-1.2\rfloor=-2\).</dd>
+</dl></div>
+<div><h3>Sums, products and labels</h3>
+<dl class="dl sy">
+<dt>\(\sum_{i=1}^{n}a_i\)</dt><dd>Add up \(a_1+a_2+\dots+a_n\). The letter \(i\) counts from the bottom number to the top one.</dd>
+<dt>\(\prod_{i=1}^{n}a_i\)</dt><dd>The same, but multiply: \(a_1a_2\cdots a_n\).</dd>
+<dt>\(n!\)</dt><dd>\(n\) factorial: \(1\cdot2\cdot3\cdots n\). \(4!=24\).</dd>
+<dt>\(x_0\), \(a_1\), \(a_2\)</dt><dd>The small number is only a name tag, not a calculation. \(x_0\) usually means one particular solution you found.</dd>
+</dl></div>
+<div><h3>Same symbol, different jobs</h3>
+<dl class="dl sy">
+<dt>\(|x|\)</dt><dd>For a number, its size without the sign: \(|-3|=3\). For a set, how many elements it has. For a complex number, its distance from 0.</dd>
+<dt>\(\cj{A}\), \(\cj z\)</dt><dd>A bar over a set is its complement (everything not in it). A bar over a complex number is its conjugate (flip the sign of the \(i\) part).</dd>
+<dt>\(\equiv\)</dt><dd>Between statements: they always have the same truth value. Between integers with \(\pmod m\): same remainder.</dd>
+<dt>\([a]^{-1}\), \(z^{-1}\)</dt><dd>The inverse: what you multiply by to get \([1]\) or \(1\).</dd>
+<dt>[square brackets]</dt><dd>Around a number in Chapter 8 they mean a congruence class. Around words in a proof template they mean “fill this part in yourself”.</dd>
+</dl></div>
+<!-- /gen -->
+</div>
 </section>
 
 <!-- ============ LOGIC ============ -->
@@ -177,22 +249,38 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Logic</h2>
 <p class="meta">Ch. 1–2 · Practice: <a href="downloads/01-logic-problems.pdf" download>problems</a> · <a href="downloads/01-logic-answers.pdf" download>answers</a></p>
-<p>A <b>statement</b> is definitely true or false. An <b>open sentence</b> depends on a variable, like \(x^2>4\). Commands (“Prove that…”) are not statements. Here \(\N=\{1,2,3,\dots\}\), with no 0.</p>
+<!-- gen:words logic -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-statement">Statement</dt><dd>A sentence that is definitely true or definitely false. \(2+3=6\) is a statement (a false one). A command like “Prove that…” is not.</dd>
+<dt id="w-open">Open sentence</dt><dd>A sentence with a variable in it, like \(x^2&gt;4\). It's only true or false once you know \(x\).</dd>
+<dt id="w-quantifier">Quantifier</dt><dd>“For all” (\(\forall\)) or “there exists” (\(\exists\)). Putting one in front turns an open sentence into a statement.</dd>
+<dt id="w-domain">Domain</dt><dd>The set a variable is allowed to come from. In \(\forall x\in\R\), the domain is \(\R\).</dd>
+<dt id="w-implication">Implication</dt><dd>“If \(A\), then \(B\)”. \(A\) is the hypothesis (what you assume) and \(B\) is the conclusion (what you get).</dd>
+<dt id="w-negation">Negation</dt><dd>The opposite statement. It's true exactly when the original is false.</dd>
+<dt id="w-equiv">Logically equivalent</dt><dd>Two statements that are always both true or both false, so you can swap one for the other. Written \(A\equiv B\).</dd>
+<dt id="w-counterexample">Counterexample</dt><dd>One specific value that makes a “for all” statement false. \(x=0\) is a counterexample to “\(x^2&gt;0\) for all \(x\in\R\)”.</dd>
+</dl>
+<!-- /gen -->
+<h3>Truth table</h3>
+<p>Each row is one combination of true (T) and false (F) for \(A\) and \(B\). Read across to see what each compound statement becomes.</p>
 <div class="scroll"><table>
 <thead><tr><th>\(A\)</th><th>\(B\)</th><th>\(A\wedge B\)</th><th>\(A\vee B\)</th><th>\(A\Rightarrow B\)</th><th>\(A\Leftrightarrow B\)</th></tr></thead>
 <tbody><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td class="hot">F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody>
 </table></div>
-<p>\(A\Rightarrow B\) is false only when T ⇒ F.</p>
+<p>\(A\Rightarrow B\) is false in only one row: \(A\) true and \(B\) false. Think of it as a promise. “If it rains, I'll bring an umbrella” is broken only when it rains and I don't bring one. If it never rains, I haven't broken it, so it counts as true.</p>
 <h3>Equivalences that do all the work</h3>
+<p>Here \(\equiv\) means “always has the same truth value as”, so you can replace one side with the other.</p>
 <ul class="eq">
-<li>\(A\Rightarrow B\equiv\neg B\Rightarrow\neg A\)<span>contrapositive</span></li>
-<li>\(\neg(A\Rightarrow B)\equiv A\wedge\neg B\)<span>negated implication</span></li>
-<li>\(\neg(A\wedge B)\equiv\neg A\vee\neg B\)<span>De Morgan</span></li>
-<li>\(\neg(A\vee B)\equiv\neg A\wedge\neg B\)<span>De Morgan</span></li>
-<li>\(A\Rightarrow(B\vee C)\equiv(A\wedge\neg B)\Rightarrow C\)<span>elimination</span></li>
-<li>\(A\Rightarrow B\equiv\neg A\vee B\)</li>
+<li>\(A\Rightarrow B\equiv\neg B\Rightarrow\neg A\)<span>contrapositive</span><small>“If it rains, the ground is wet” says the same as “if the ground is dry, it isn't raining”.</small></li>
+<li>\(\neg(A\Rightarrow B)\equiv A\wedge\neg B\)<span>negated implication</span><small>The only way to break “if \(A\) then \(B\)”: \(A\) happens and \(B\) doesn't.</small></li>
+<li>\(\neg(A\wedge B)\equiv\neg A\vee\neg B\)<span>De Morgan</span><small>“Not both” means at least one is false.</small></li>
+<li>\(\neg(A\vee B)\equiv\neg A\wedge\neg B\)<span>De Morgan</span><small>“Neither” means both are false.</small></li>
+<li>\(A\Rightarrow(B\vee C)\equiv(A\wedge\neg B)\Rightarrow C\)<span>elimination</span><small>To prove “\(B\) or \(C\)”, you may assume \(B\) fails and show \(C\).</small></li>
+<li>\(A\Rightarrow B\equiv\neg A\vee B\)<span>implication as “or”</span><small>Either \(A\) didn't happen, or \(B\) did.</small></li>
 </ul>
 <h3>Template: parts of an implication (on every midterm)</h3>
+<p>Starting from “If \(P\), then \(Q\)”:</p>
 <div class="tpl"><dl class="dl">
 <dt>Hypothesis</dt><dd>\(P\), with no “if” and no quantifiers</dd>
 <dt>Conclusion</dt><dd>\(Q\)</dd>
@@ -203,7 +291,8 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <h3>Negating quantifiers</h3>
 <p>Flip every quantifier, then negate the inside. Keep the domains the same.</p>
 \[\neg\big(\forall x\in S,\ \exists y\in T,\ P(x,y)\big)\equiv\exists x\in S,\ \forall y\in T,\ \neg P(x,y)\]
-<p>\(&lt;\) becomes \(\ge\), \(=\) becomes \(\ne\), \(\mid\) becomes \(\nmid\), “and” becomes “or”.</p>
+<p>In words: the opposite of “every \(x\) has a \(y\) that works” is “some \(x\) has no \(y\) that works”.</p>
+<p>Inside, \(&lt;\) becomes \(\ge\), \(=\) becomes \(\ne\), \(\mid\) becomes \(\nmid\), “and” becomes “or”.</p>
 <h3 class="pic">Picture it</h3>
 <p>\(\forall x\,\exists y\) is a game: your opponent picks \(x\) first, then you answer with a \(y\) that may depend on \(x\). “Everyone has a mother.” \(\exists y\,\forall x\) means you pick one \(y\) before seeing any \(x\), and it has to beat all of them. “One woman is everyone's mother.” Order matters.</p>
 <h3>Tips</h3>
@@ -228,18 +317,33 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Proof toolbox and divisibility</h2>
 <p class="meta">Ch. 3 · Practice: <a href="downloads/02-proofs-and-sets-problems.pdf" download>problems</a> · <a href="downloads/02-proofs-and-sets-answers.pdf" download>answers</a></p>
-<p>Match the method to the <b>shape</b> of the statement. The picker shows the skeleton for each shape.</p>
+<!-- gen:words proofs -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-divides">Divides, \(a\mid b\)</dt><dd>\(b=ka\) for some integer \(k\). \(3\mid12\) because \(12=4\cdot3\). Then \(a\) is a divisor (or factor) of \(b\), and \(b\) is a multiple of \(a\).</dd>
+<dt id="w-combination">Integer combination</dt><dd>Multiply two numbers by any integers and add: \(bx+cy\). For example, \(2\cdot10-3\cdot4=8\) is an integer combination of 10 and 4.</dd>
+<dt id="w-parity">Parity</dt><dd>Whether an integer is even (\(2k\)) or odd (\(2k+1\)).</dd>
+<dt id="w-arbitrary">Arbitrary</dt><dd>“Let \(x\in S\) be arbitrary” means: take any element and assume nothing special about it. What you prove then holds for every element of \(S\).</dd>
+<dt id="w-contrapositive">Contrapositive</dt><dd>For \(P\Rightarrow Q\) it's \(\neg Q\Rightarrow\neg P\). It says the same thing, so you can prove it instead.</dd>
+<dt id="w-contradiction">Contradiction</dt><dd>A proof that assumes the opposite of what you want, then reaches something impossible. So the opposite was wrong.</dd>
+<dt id="w-rational">Rational, irrational</dt><dd>Rational means it can be written as a fraction \(\frac ab\) of integers with \(b\ne0\). Irrational means it can't, like \(\sqrt2\).</dd>
+<dt id="w-theorem">Theorem, lemma, corollary</dt><dd>All are proven facts you may cite. A lemma is usually a stepping stone, and a corollary follows quickly from another result.</dd>
+</dl>
+<!-- /gen -->
+<h3>Choosing a method</h3>
+<p>Match the method to the <b>shape</b> of the statement. The picker shows the skeleton for each shape. Words in [square brackets] are gaps for you to fill in.</p>
 <h3>Divisibility</h3>
-<p>\(a\mid b\iff \exists k\in\Z,\ b=ka\). So \(a\mid 0\) always, and \(0\mid b\) only if \(b=0\).</p>
+<p>\(a\mid b\iff \exists k\in\Z,\ b=ka\). Read it as: “\(a\) divides \(b\) exactly when there is an integer \(k\) with \(b=ka\).” In a proof, swap \(a\mid b\) for \(b=ka\) and you have an equation to work with.</p>
+<p>So \(a\mid 0\) always (take \(k=0\)), and \(0\mid b\) only if \(b=0\).</p>
 <dl class="dl">
-<dt>TD</dt><dd>\(a\mid b\) and \(b\mid c\) ⇒ \(a\mid c\)</dd>
-<dt>DIC</dt><dd>\(a\mid b\) and \(a\mid c\) ⇒ \(a\mid(bx+cy)\) for any integers \(x,y\)</dd>
-<dt>BBD</dt><dd>\(b\mid a\) and \(a\ne0\) ⇒ \(b\le|a|\). “\(p\) can't divide something smaller than \(p\).”</dd>
+<dt>Transitivity of Divisibility (TD)</dt><dd>\(a\mid b\) and \(b\mid c\) ⇒ \(a\mid c\). Divisibility passes along a chain: \(3\mid6\) and \(6\mid24\), so \(3\mid24\).</dd>
+<dt>Divisibility of Integer Combinations (DIC)</dt><dd>\(a\mid b\) and \(a\mid c\) ⇒ \(a\mid(bx+cy)\) for any integers \(x,y\). If \(a\) goes into two numbers, it goes into any mix of them.</dd>
+<dt>Bounds By Divisibility (BBD)</dt><dd>\(b\mid a\) and \(a\ne0\) ⇒ \(b\le|a|\). A divisor can't be bigger than the number. “\(p\) can't divide something smaller than \(p\).”</dd>
 </dl>
 <h3>Tips</h3>
 <ul>
-<li><b>DIC hack:</b> write the target as a combination of things \(a\) divides. From \(a\mid(b+2)\) and \(a\mid(b+7)\): \(a\mid(b+7)-(b+2)=5\). Solve for the coefficients like a mini system of equations.</li>
-<li><b>Parity and case proofs:</b> split into \(n=2k\) and \(n=2k+1\) (or \(3k,3k+1,3k+2\)), then factor out at the end: “\(=2(\text{integer})\)”. Say why the bracket is an integer.</li>
+<li><b>Combination trick:</b> write the target as a combination of things \(a\) divides. If \(a\mid(b+2)\) and \(a\mid(b+7)\), then \(a\) divides their difference, \((b+7)-(b+2)=5\), by Divisibility of Integer Combinations. Solve for the coefficients like a mini system of equations.</li>
+<li><b>Parity and case proofs:</b> split into \(n=2k\) and \(n=2k+1\) (or \(3k,3k+1,3k+2\)), then factor out at the end: “\(=2(\text{integer})\)”. Say why the part in brackets is an integer.</li>
 <li><b>Inequalities:</b> start from facts like \((\text{something})^2\ge0\) and add them up. Absolute values: split into cases by sign. Never start from what you want to prove.</li>
 <li>\(p^2-q^2=10\) type: factor \((p-q)(p+q)\). The two factors have the same parity, so the product is odd or a multiple of 4.</li>
 </ul>
@@ -256,8 +360,28 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Sets</h2>
 <p class="meta">Ch. 5 · Practice: <a href="downloads/02-proofs-and-sets-problems.pdf" download>problems</a> · <a href="downloads/02-proofs-and-sets-answers.pdf" download>answers</a></p>
-<p>\(A\cup B\) (or), \(A\cap B\) (and), \(A-B\) (in \(A\), not \(B\)), \(\cj{A}=\mathcal U-A\) (complement), \(|A|\) = number of elements. Two ways to build a set: \(\{x\in\Z: 3\mid x\}\) (filter) and \(\{3k:k\in\Z\}\) (formula). Both are the multiples of 3.</p>
+<!-- gen:words sets -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-element">Element</dt><dd>One of the things in a set. \(x\in A\) says \(x\) is an element of \(A\).</dd>
+<dt id="w-union">Union, \(A\cup B\)</dt><dd>Everything in \(A\) or \(B\) (or both).</dd>
+<dt id="w-intersection">Intersection, \(A\cap B\)</dt><dd>Everything in both \(A\) and \(B\).</dd>
+<dt id="w-difference">Difference, \(A-B\)</dt><dd>Everything in \(A\) that is not in \(B\).</dd>
+<dt id="w-complement">Complement, \(\cj A\)</dt><dd>Everything not in \(A\). “Everything” means the universe \(\mathcal U\), the big set you are working inside.</dd>
+<dt id="w-subset">Subset, \(A\subseteq B\)</dt><dd>Every element of \(A\) is also in \(B\).</dd>
+<dt id="w-proper">Proper subset, \(A\subsetneq B\)</dt><dd>\(A\) is a subset of \(B\), and \(B\) has at least one extra element.</dd>
+<dt id="w-disjoint">Disjoint</dt><dd>No elements in common: \(A\cap B=\emptyset\).</dd>
+<dt id="w-size">Size, \(|A|\)</dt><dd>The number of elements in \(A\). \(|\{4,7,9\}|=3\).</dd>
+</dl>
+<!-- /gen -->
+<h3>Two ways to write a set</h3>
+<ul>
+<li><b>Filter:</b> \(\{x\in\Z: 3\mid x\}\). Start with all integers and keep the ones where 3 divides \(x\).</li>
+<li><b>Formula:</b> \(\{3k:k\in\Z\}\). Let \(k\) run through all integers and collect every \(3k\).</li>
+</ul>
+<p>Both are the multiples of 3: \(\dots,-3,0,3,6,\dots\)</p>
 <h3>Templates</h3>
+<p>Words in [square brackets] are gaps for you to fill in.</p>
 <div class="tpl"><dl class="dl">
 <dt>\(A\subseteq B\)</dt><dd>“Let \(x\in A\) be arbitrary. [Unpack the definition of \(A\).] … so \(x\) satisfies [the definition of \(B\)]. Thus \(x\in B\).”</dd>
 <dt>\(A=B\)</dt><dd>Prove \(A\subseteq B\) and \(B\subseteq A\), or a chain of \(\iff\) on \(x\in A\).</dd>
@@ -286,33 +410,52 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Sums, products and induction</h2>
 <p class="meta">Ch. 4 · Practice: <a href="downloads/03-induction-problems.pdf" download>problems</a> · <a href="downloads/03-induction-answers.pdf" download>answers</a></p>
-<p>\(\sum_{i=m}^{n}a_i=a_m+\dots+a_n\) (empty if \(n&lt;m\)). Split off the last term: \(\sum_{i=1}^{n+1}a_i=\big(\sum_{i=1}^{n}a_i\big)+a_{n+1}\). Also \(\prod_{i=1}^{n}i(i+1)=n!\,(n+1)!\).</p>
+<!-- gen:words induction -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-sum">Sum, \(\sum\)</dt><dd>\(\sum_{i=1}^{3}i^2=1^2+2^2+3^2=14\). The index \(i\) starts at the bottom number and goes up by 1 until it reaches the top one.</dd>
+<dt id="w-product">Product, \(\prod\)</dt><dd>The same idea with multiplication: \(\prod_{i=1}^{3}(i+1)=2\cdot3\cdot4=24\).</dd>
+<dt id="w-factorial">Factorial, \(n!\)</dt><dd>\(n!=1\cdot2\cdots n\), so \(4!=24\). Also \(0!=1\).</dd>
+<dt id="w-recurrence">Recurrence</dt><dd>A rule that builds each term from earlier ones, plus some starting values. \(x_1=1\) and \(x_m=2x_{m-1}+1\) gives \(1,3,7,15,\dots\)</dd>
+<dt id="w-pn">\(P(n)\), \(P(k+1)\)</dt><dd>\(P(n)\) is the claim you are proving, for the number \(n\). \(P(k+1)\) is the same claim with every \(n\) replaced by \(k+1\).</dd>
+<dt id="w-base">Base case</dt><dd>The first value or values of \(n\), checked by hand.</dd>
+<dt id="w-ih">Inductive hypothesis (IH)</dt><dd>What you assume in the middle of the proof: that \(P(k)\) is true. You then use it to reach \(P(k+1)\).</dd>
+<dt id="w-step">Inductive step</dt><dd>The part that proves “if \(P(k)\) is true, then \(P(k+1)\) is true”.</dd>
+<dt id="w-lhs">LHS, RHS</dt><dd>Left-hand side and right-hand side of an equation.</dd>
+</dl>
+<!-- /gen -->
+<h3>The move in almost every sum proof</h3>
+\[\sum_{i=1}^{n+1}a_i=\Big(\sum_{i=1}^{n}a_i\Big)+a_{n+1}\]
+<p>The sum up to \(n+1\) is the sum up to \(n\), plus one more term. That turns \(P(k+1)\) into something containing \(P(k)\), which you are allowed to use.</p>
+<p>A product to know: \(\prod_{i=1}^{n}i(i+1)=n!\,(n+1)!\). The \(i\)'s multiply to \(n!\), and the \((i+1)\)'s multiply to \(2\cdot3\cdots(n+1)=(n+1)!\)</p>
 <h3 class="pic">Picture it</h3>
 <p>Induction is dominoes. The base case knocks over the first one. The inductive step proves “if domino \(k\) falls, domino \(k+1\) falls.” Strong induction is when each domino needs <em>several</em> earlier ones, like \(x_{k+1}=4x_k-3x_{k-1}\), so you need that many base cases.</p>
-<h3>Template: POMI (regular induction)</h3>
+<h3>Template: regular induction</h3>
+<p>Its official name is the Principle of Mathematical Induction (POMI).</p>
 <div class="tpl">
 <p>Let \(P(n)\) be the statement “[formula]”.</p>
-<p><b>Base case.</b> Check \(P(n_0)\) for the smallest \(n\) in the claim. Compute LHS and RHS separately.</p>
-<p><b>Inductive step.</b> Let \(k\ge n_0\) and assume \(P(k)\) (the IH). Start from the LHS of \(P(k+1)\), split off the last term, use the IH (write “by IH”), simplify to the RHS.</p>
+<p><b>Base case.</b> Check \(P(n_0)\) for the smallest \(n\) in the claim. Compute the left-hand side (LHS) and right-hand side (RHS) separately.</p>
+<p><b>Inductive step.</b> Let \(k\ge n_0\) and assume \(P(k)\). This assumption is the inductive hypothesis (IH). Start from the left-hand side of \(P(k+1)\), split off the last term, use the assumption (write “by IH”), and simplify until you get the right-hand side.</p>
 <p><b>Conclusion.</b> “By POMI, \(P(n)\) is true for all \(n\ge n_0\).”</p>
 </div>
-<h3>Template: POSI for recurrences like \(x_m=a\,x_{m-1}+b\,x_{m-2}\)</h3>
+<h3>Template: strong induction for recurrences like \(x_m=a\,x_{m-1}+b\,x_{m-2}\)</h3>
+<p>Its official name is the Principle of Strong Induction (POSI). Use it when a term depends on more than just the one before it.</p>
 <div class="tpl">
 <p><b>Base cases.</b> Check \(P(1)\) and \(P(2)\): as many as the recurrence looks back.</p>
-<p><b>Inductive step.</b> Let \(k\ge2\) and assume \(P(i)\) for all \(1\le i\le k\). Since \(k+1\ge3\), the recurrence applies: \(x_{k+1}=a x_k+b x_{k-1}\overset{\text{IH}}{=}\dots\) Then factor out the smallest power, like \(3^{k-1}\) or \((-1)^{k-1}\).</p>
+<p><b>Inductive step.</b> Let \(k\ge2\) and assume \(P(i)\) for all \(1\le i\le k\). Since \(k+1\ge3\), the recurrence applies: \(x_{k+1}=a x_k+b x_{k-1}\overset{\text{IH}}{=}\dots\) (IH above the \(=\) says this step uses the inductive hypothesis). Then factor out the smallest power, like \(3^{k-1}\) or \((-1)^{k-1}\).</p>
 <p><b>Conclusion.</b> “By POSI, … for all \(n\in\N\).”</p>
 </div>
 <h3 class="trap">Traps</h3>
 <ul>
 <li>The step starts at \(k\ge\) the largest base case. With bases \(n=1,2\), assume \(k\ge2\) so \(k-1\ge1\).</li>
-<li>Don't start from \(P(k+1)\) and “work backwards” to something true. Go from LHS to RHS.</li>
+<li>Don't start from \(P(k+1)\) and “work backwards” to something true. Go from the left-hand side to the right-hand side.</li>
 <li>Powers: \(3^{k-1}=3^{k+1}/9\) and \((-1)^{k-1}=(-1)^{k+1}\). Rewrite everything in the target exponent.</li>
-<li>Inequality induction (\(3^n>3n+2\), \(|z_n|&lt;2^n\)): use the IH to get “\(>\) something”, then show that something \(\ge\) the target.</li>
+<li>Inequality induction (\(3^n>3n+2\), \(|z_n|&lt;2^n\)): use the inductive hypothesis to get “\(>\) something”, then show that something \(\ge\) the target.</li>
 </ul>
 </div>
 <div class="demo" id="dom">
 <p class="lab">Choose what you have proven. The dominoes fall the way the proof would.</p>
-<div class="row" id="d-m"><button data-m="1">Regular (POMI)</button><button data-m="2">Strong: needs the last two</button></div>
+<div class="row" id="d-m"><button data-m="1">Regular induction</button><button data-m="2">Strong: needs the last two</button></div>
 <div class="row" id="d-t"></div>
 <svg id="d-s" viewBox="0 0 500 165" role="img" aria-label="A row of twelve dominoes"></svg>
 <div class="row" style="margin-top:10px"><button class="go" id="d-go">Push again</button></div>
@@ -325,27 +468,43 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>The greatest common divisor</h2>
 <p class="meta">Ch. 6.1–6.5 · Practice: <a href="downloads/04-gcd-problems.pdf" download>problems</a> · <a href="downloads/04-gcd-answers.pdf" download>answers</a></p>
-<p><b>Division Algorithm (DA):</b> \(a=qb+r\) with \(0\le r&lt;b\). Remainders are never negative: \(-17=5(-4)+3\).</p>
-<p>\(\gcd(a,b)\) is the largest common divisor, always \(\ge0\). \(\gcd(a,0)=|a|\), \(\gcd(0,0)=0\), \(\gcd(a,b)=\gcd(|a|,|b|)\).</p>
-<h3>The EEA table</h3>
+<!-- gen:words gcd -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-quotient">Quotient, remainder</dt><dd>Dividing \(a\) by \(b\) gives \(a=qb+r\). The quotient \(q\) is how many times \(b\) fits. The remainder \(r\) is what's left, with \(0\le r&lt;b\), so it's never negative: \(-17=5(-4)+3\).</dd>
+<dt id="w-gcdw">\(\gcd(a,b)\)</dt><dd>The largest integer that divides both \(a\) and \(b\). It's never negative. \(\gcd(a,0)=|a|\), \(\gcd(0,0)=0\), and signs don't matter: \(\gcd(a,b)=\gcd(|a|,|b|)\).</dd>
+<dt id="w-coprime">Coprime</dt><dd>\(\gcd(a,b)=1\): the two numbers share no factor bigger than 1. 8 and 15 are coprime, even though neither is prime.</dd>
+<dt id="w-st">\(s\) and \(t\)</dt><dd>Integers with \(as+bt=\gcd(a,b)\). They can be negative. They act as a certificate: anyone can multiply them out to check your gcd.</dd>
+<dt id="w-floor">Floor, \(\lfloor x\rfloor\)</dt><dd>Round down. \(\lfloor\frac{286}{99}\rfloor=2\), because 99 fits into 286 twice.</dd>
+</dl>
+<!-- /gen -->
+<p><b>Division Algorithm (DA):</b> every \(a\) can be written as \(a=qb+r\) with \(0\le r&lt;b\), in exactly one way.</p>
+<h3>The Extended Euclidean Algorithm (EEA)</h3>
+<p>A table that finds \(\gcd(a,b)\) and the integers \(s,t\) at the same time. Every row is a true equation, \(a\cdot x+b\cdot y=r\). You start with two obvious ones and keep subtracting until \(r\) reaches 0.</p>
 <div class="tpl">
-<p>Rows \((x,\ y,\ r,\ q)\). Start with \((1,0,a,0)\) and \((0,1,b,0)\). New \(q=\lfloor r_{\text{two up}}/r_{\text{one up}}\rfloor\), then new row = (row two up) \(-\ q\times\) (row one up). Stop when \(r=0\). The last nonzero \(r\) is the gcd, and its \(x,y\) give \(ax+by=\gcd\).</p>
+<ol>
+<li>The columns are \(x,\ y,\ r,\ q\). Start with the rows \((1,0,a,0)\) and \((0,1,b,0)\). <span class="why">They say \(a\cdot1+b\cdot0=a\) and \(a\cdot0+b\cdot1=b\).</span></li>
+<li>New \(q=\lfloor r_{\text{two up}}/r_{\text{one up}}\rfloor\). <span class="why">How many times the last \(r\) fits into the one before it.</span></li>
+<li>New row = (row two up) \(-\ q\times\) (row one up), for \(x\), \(y\) and \(r\).</li>
+<li>Stop when \(r=0\). The last nonzero \(r\) is the gcd, and the \(x,y\) beside it are your \(s,t\).</li>
+</ol>
+<p>For 286 and 99, the row with \(r=11\) has \(x=-1\), \(y=3\). So \(286(-1)+99(3)=11=\gcd(286,99)\). The table in the demo shows every row.</p>
 </div>
 <h3>Which theorem do I use?</h3>
 <dl class="dl">
-<dt>\(\gcd(a,b)=d\) for a specific \(d\)</dt><dd><b>GCD CT:</b> check \(d\ge0\), \(d\mid a\), \(d\mid b\), and find \(s,t\) with \(as+bt=d\).</dd>
-<dt>\(\gcd(a,b)=1\)</dt><dd><b>CCT:</b> find \(as+bt=1\), e.g. \((9a+4)(-2)+(2a+1)(9)=1\).</dd>
-<dt>Using a gcd you know</dt><dd><b>BL:</b> \(\gcd(a,b)=d\) gives \(s,t\) with \(as+bt=d\). Then multiply, cube or rearrange.</dd>
-<dt>\(c\mid\gcd(a,b)\)</dt><dd><b>CDD GCD:</b> show \(c\mid a\) and \(c\mid b\).</dd>
-<dt>\(c\mid b\) from \(c\mid ab\)</dt><dd><b>CAD:</b> needs \(\gcd(a,c)=1\). Prime version: <b>EL</b>.</dd>
-<dt>gcd of expressions</dt><dd><b>GCD WR:</b> \(\gcd(a,b)=\gcd(b,a-qb)\). Subtract multiples to simplify.</dd>
-<dt>\(\gcd(a/d,\,b/d)\)</dt><dd><b>DB GCD:</b> it's 1.</dd>
+<dt>\(\gcd(a,b)=d\) for a specific \(d\)</dt><dd><b>GCD Characterization Theorem (GCD CT):</b> check \(d\ge0\), \(d\mid a\), \(d\mid b\), and find \(s,t\) with \(as+bt=d\).</dd>
+<dt>\(\gcd(a,b)=1\)</dt><dd><b>Coprimeness Characterization Theorem (CCT):</b> find integers with \(as+bt=1\), e.g. \((9a+4)(-2)+(2a+1)(9)=1\).</dd>
+<dt>Using a gcd you know</dt><dd><b>Bézout's Lemma (BL):</b> \(\gcd(a,b)=d\) gives you integers \(s,t\) with \(as+bt=d\). Then multiply, cube or rearrange.</dd>
+<dt>\(c\mid\gcd(a,b)\)</dt><dd><b>Common Divisor Divides GCD (CDD GCD):</b> show \(c\mid a\) and \(c\mid b\).</dd>
+<dt>\(c\mid b\) from \(c\mid ab\)</dt><dd><b>Coprimeness and Divisibility (CAD):</b> needs \(\gcd(a,c)=1\). If \(c\) is prime, use <b>Euclid's Lemma (EL)</b>.</dd>
+<dt>gcd of expressions</dt><dd><b>GCD With Remainders (GCD WR):</b> \(\gcd(a,b)=\gcd(b,a-qb)\). Subtract multiples to simplify.</dd>
+<dt>\(\gcd(a/d,\,b/d)\)</dt><dd><b>Division by the GCD (DB GCD):</b> it's 1. Once you divide out everything they share, nothing is left in common.</dd>
 </dl>
 <h3>Tips</h3>
 <ul>
 <li>Want \(286a-99b=\gcd(286,-99)\)? Same gcd (11). Reuse \(s=-1,t=3\) as \(a=s\), \(b=-t\). Signs just move into the coefficients.</li>
-<li>“\(\gcd(\text{expr}_1,\text{expr}_2)\in\{1,3\}\)” proofs: let \(d\) be the gcd, use DIC to show \(d\mid3\), then list the divisors.</li>
-<li>\(u^2s+wt^3=1\)? Regroup as \(u(us)+t(wt^2)=1\), so \(\gcd(u,t)=1\) by CCT. Any expression equal to 1 hides a CCT.</li>
+<li>“\(\gcd(\text{expr}_1,\text{expr}_2)\in\{1,3\}\)” proofs: let \(d\) be the gcd, use Divisibility of Integer Combinations to show \(d\mid3\), then list the divisors of 3, which are 1 and 3.</li>
+<li>\(u^2s+wt^3=1\)? Regroup as \(u(us)+t(wt^2)=1\), so \(\gcd(u,t)=1\) by the Coprimeness Characterization Theorem. Whenever a combination equals 1, think of this theorem.</li>
 <li>\(\gcd(a,b)\) divides every combination \(ax+by\), so \(\gcd(a,b)\mid c\) is needed for \(ax+by=c\).</li>
 </ul>
 </div>
@@ -363,26 +522,40 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Primes and linear Diophantine equations</h2>
 <p class="meta">Ch. 6.6–7 · Practice: <a href="downloads/05-primes-and-lde-problems.pdf" download>problems</a> · <a href="downloads/05-primes-and-lde-answers.pdf" download>answers</a></p>
+<!-- gen:words lde -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-prime">Prime, composite</dt><dd>A prime is an integer bigger than 1 whose only positive divisors are 1 and itself: \(2,3,5,7,11,\dots\) Any other integer bigger than 1 is composite. 1 is neither.</dd>
+<dt id="w-factorization">Prime factorization</dt><dd>A number written as a product of primes: \(360=2^3\cdot3^2\cdot5\).</dd>
+<dt id="w-alpha">\(\prod p_i^{\alpha_i}\)</dt><dd>Shorthand for \(p_1^{\alpha_1}p_2^{\alpha_2}\cdots\): \(p_1,p_2,\dots\) are the primes and \(\alpha_i\) (alpha) counts how many times \(p_i\) appears. For 360 the exponents are \(3,2,1\).</dd>
+<dt id="w-lcm">lcm</dt><dd>Least common multiple: the smallest positive number both divide. \(\operatorname{lcm}(4,6)=12\).</dd>
+<dt id="w-square">Perfect square</dt><dd>The square of an integer: \(0,1,4,9,16,\dots\)</dd>
+<dt id="w-lde">Linear Diophantine equation</dt><dd>An equation \(ax+by=c\) where \(x\) and \(y\) must be integers. “Linear” means no powers or products of the unknowns.</dd>
+<dt id="w-particular">Particular solution, \((x_0,y_0)\)</dt><dd>Any one solution you can find. Every other solution is built from it.</dd>
+</dl>
+<!-- /gen -->
+<h3>Facts about primes</h3>
 <dl class="dl">
-<dt>EL</dt><dd>\(p\) prime, \(p\mid ab\) ⇒ \(p\mid a\) or \(p\mid b\). Fails for non-primes: \(6\mid2\cdot3\).</dd>
-<dt>UFT</dt><dd>Prime factorization is unique.</dd>
-<dt>FPF</dt><dd>A composite \(n\) has a prime factor \(\le\sqrt n\). Only test primes up to \(\sqrt n\).</dd>
+<dt>Euclid's Lemma (EL)</dt><dd>\(p\) prime, \(p\mid ab\) ⇒ \(p\mid a\) or \(p\mid b\). Fails for non-primes: \(6\mid2\cdot3\).</dd>
+<dt>Unique Factorization Theorem (UFT)</dt><dd>Every integer above 1 breaks into primes in exactly one way. \(60=2^2\cdot3\cdot5\) and nothing else.</dd>
+<dt>Finding a Prime Factor (FPF)</dt><dd>A composite \(n\) has a prime factor \(\le\sqrt n\). Only test primes up to \(\sqrt n\).</dd>
 </dl>
 <h3>Prime factorization formulas</h3>
-<p>Write \(a=\prod p_i^{\alpha_i}\), \(b=\prod p_i^{\beta_i}\), allowing exponent 0.</p>
+<p>Write both numbers over the same list of primes: \(a=\prod p_i^{\alpha_i}\), \(b=\prod p_i^{\beta_i}\). If a prime is missing from one of them, give it exponent 0.</p>
 <ul>
-<li><b>Number of positive divisors:</b> \((\alpha_1+1)(\alpha_2+1)\cdots(\alpha_k+1)\). \(36900=2^2 3^2 5^2 41\) has \(3\cdot3\cdot3\cdot2=54\).</li>
-<li><b>GCD PF:</b> \(\gcd(a,b)=\prod p_i^{\min(\alpha_i,\beta_i)}\); lcm uses max. \(\gcd(a^2,b^2)=\gcd(a,b)^2\).</li>
+<li><b>Number of positive divisors:</b> \((\alpha_1+1)(\alpha_2+1)\cdots(\alpha_k+1)\). \(36900=2^2 3^2 5^2 41\) has \(3\cdot3\cdot3\cdot2=54\). <span class="why">Each divisor picks how many 2s (0, 1 or 2), how many 3s, and so on.</span></li>
+<li><b>GCD From Prime Factorization (GCD PF):</b> \(\gcd(a,b)=\prod p_i^{\min(\alpha_i,\beta_i)}\). For each prime, take the smaller exponent. For the lcm, take the larger one. \(\gcd(a^2,b^2)=\gcd(a,b)^2\).</li>
 <li>Squares have all exponents even, cubes all multiples of 3. Great for “not a perfect square” proofs.</li>
 <li>Power of \(p\) in \(n!\): \(\lfloor n/p\rfloor+\lfloor n/p^2\rfloor+\dots\). Sevens in \(100!\): \(14+2=16\).</li>
 </ul>
 <h3>Template: solve \(ax+by=c\)</h3>
 <div class="tpl"><ol>
-<li>\(d=\gcd(a,b)\) by EEA. If \(d\nmid c\): no solution by LDET 1.</li>
-<li>Particular solution: EEA gives \(as+bt=d\); multiply by \(c/d\). Or spot one by eye.</li>
-<li>By LDET 2, all solutions: \(x=x_0+\dfrac bd n,\ \ y=y_0-\dfrac ad n,\ \ n\in\Z\).</li>
-<li>Restrictions (\(x>0\), \(y\ge0\)): turn each into an inequality on \(n\), intersect, list the \(n\), plug back in.</li>
-</ol></div>
+<li>Find \(d=\gcd(a,b)\). If \(d\nmid c\), there is no solution. <span class="why">This is the Linear Diophantine Equation Theorem, Part 1 (LDET 1).</span></li>
+<li>Find one particular solution \((x_0,y_0)\), by eye or with the Extended Euclidean Algorithm: it gives \(as+bt=d\), and multiplying everything by \(c/d\) turns the right side into \(c\).</li>
+<li>Write all solutions. <span class="why">This is Part 2 (LDET 2).</span> \(x=x_0+\dfrac bd n,\ \ y=y_0-\dfrac ad n,\ \ n\in\Z\).<br><span class="why">It works because the extra parts cancel: \(a\cdot\frac bd n-b\cdot\frac ad n=0\).</span></li>
+<li>Restrictions (\(x>0\), \(y\ge0\)): turn each into an inequality on \(n\), find the integers \(n\) that satisfy all of them, and plug those back in.</li>
+</ol>
+<p><b>Example:</b> \(10x+3y=46\) with \(x,y\ge0\). The gcd is 1, so solutions exist, and \((4,2)\) works. All solutions: \(x=4+3n\), \(y=2-10n\). Non-negative needs \(n\ge-\frac43\) and \(n\le\frac15\), so \(n=-1\) or \(0\): \((1,12)\) and \((4,2)\).</p></div>
 <h3 class="pic">Picture it</h3>
 <p>The integer solutions are evenly spaced fence posts on a line, one step of \(\big(\frac bd,-\frac ad\big)\) apart. “Non-negative solutions” means counting the posts inside the first quadrant.</p>
 <h3>Tips</h3>
@@ -405,29 +578,54 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Congruences</h2>
 <p class="meta">Ch. 8.1–8.5 · Practice: <a href="downloads/06-congruences-problems.pdf" download>problems</a> · <a href="downloads/06-congruences-answers.pdf" download>answers</a></p>
-<p>\(a\equiv b\pmod m\iff m\mid(a-b)\iff\) same remainder mod \(m\) (CISR).</p>
+<!-- gen:words congruences -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-congruent">\(a\equiv b\pmod m\)</dt><dd>\(a\) and \(b\) leave the same remainder when divided by \(m\). Equivalently, \(m\mid(a-b)\). \(17\equiv2\pmod{15}\) because \(17-2=15\).</dd>
+<dt id="w-modulus">Modulus, \(m\)</dt><dd>The number you divide by: the number of hours on the clock.</dd>
+<dt id="w-reduce">Reduce mod \(m\)</dt><dd>Swap a number for a smaller one with the same remainder. Mod 15, 17 becomes 2 and 44 becomes \(-1\).</dd>
+<dt id="w-lincong">Linear congruence</dt><dd>An equation like \(18x\equiv12\pmod{21}\), where you solve for the integers \(x\).</dd>
+<dt id="w-solmod">“Solutions mod \(m\)”</dt><dd>If \(x\) works, so does \(x+m\), so solutions come in families. We list one from each family, usually between \(0\) and \(m-1\).</dd>
+<dt id="w-digits">Digits, \(a=\sum d_i10^i\)</dt><dd>\(d_0\) is the last digit, \(d_1\) the tens digit, and so on: \(352=2+5\cdot10+3\cdot10^2\).</dd>
+</dl>
+<!-- /gen -->
 <h3 class="pic">Picture it</h3>
-<p>Mod \(m\) is clock arithmetic: on a 12-hour clock, \(14\equiv2\). You can swap any number for another at the same clock position, negatives included: \(44\equiv-1\pmod{15}\). Using \(-1\) makes powers trivial.</p>
+<p>Mod \(m\) is clock arithmetic: on a 12-hour clock, \(14\equiv2\). You can swap any number for another at the same clock position, negatives included: \(44\equiv-1\pmod{15}\), because 44 is one less than 45. Using \(-1\) makes powers easy, since \((-1)^n\) is just \(1\) or \(-1\).</p>
 <h3>Rules</h3>
 <ul>
-<li>Add, subtract, multiply and take powers freely (<b>CAM, CP</b>).</li>
-<li>Divide \(ac\equiv bc\pmod m\) by \(c\) <b>only if \(\gcd(c,m)=1\)</b> (<b>CD</b>). Otherwise it fails: \(3\cdot4\equiv3\cdot2\pmod6\) but \(4\not\equiv2\).</li>
-<li>Remainder = the unique \(r\) with \(0\le r&lt;m\) and \(a\equiv r\) (<b>CTR</b>).</li>
+<li>Add, subtract, multiply and take powers freely. Cite <b>Congruence Add and Multiply (CAM)</b> or <b>Congruence Power (CP)</b>.</li>
+<li>Divide \(ac\equiv bc\pmod m\) by \(c\) <b>only if \(\gcd(c,m)=1\)</b>. Cite <b>Congruence Divide (CD)</b>. Otherwise it can fail: \(3\cdot4\equiv3\cdot2\pmod6\) but \(4\not\equiv2\).</li>
+<li>The remainder is the one number \(r\) with \(0\le r&lt;m\) and \(a\equiv r\pmod m\). Cite <b>Congruent To Remainder (CTR)</b>.</li>
+<li>Two numbers are congruent exactly when their remainders match. Cite <b>Congruent Iff Same Remainder (CISR)</b>.</li>
 </ul>
 <h3>Template: remainder of a huge power</h3>
-<div class="tpl"><p>\(17^{100}+44\bmod15\): reduce the base (\(17\equiv2\), \(44\equiv-1\)). Find a small power that is \(\pm1\) (\(2^4=16\equiv1\)). Split the exponent: \(2^{100}=(2^4)^{25}\equiv1\). Answer: \(1-1\equiv0\). If the modulus is prime, FLT hands you the power.</p></div>
-<h3>Divisibility tests (all from \(10\equiv\) something)</h3>
+<p>Example: the remainder when \(17^{100}+44\) is divided by 15. Everything below is mod 15.</p>
+<div class="tpl"><ol>
+<li><b>Shrink the numbers.</b> \(17\equiv2\) and \(44\equiv-1\).</li>
+<li><b>Find a small power equal to 1 or \(-1\).</b> \(2^4=16\equiv1\).</li>
+<li><b>Split the exponent into groups of that size.</b> \(2^{100}=(2^4)^{25}\equiv1^{25}=1\).</li>
+<li><b>Put it together.</b> \(17^{100}+44\equiv1+(-1)=0\). The remainder is 0.</li>
+</ol><p>If the modulus is prime, Fermat's Little Theorem hands you the power in step 2.</p></div>
+<h3>Divisibility tests</h3>
+<p>A number is its digits times powers of 10, so see what 10 becomes mod \(m\).</p>
 <ul>
-<li><b>3, 9:</b> \(10\equiv1\), so \(n\equiv\) digit sum. <b>11:</b> \(10\equiv-1\), so \(n\equiv\) alternating digit sum from the right.</li>
+<li><b>3, 9:</b> \(10\equiv1\), so \(n\equiv\) the sum of its digits. <b>11:</b> \(10\equiv-1\), so \(n\equiv\) the digits added with alternating signs from the right: \(352\to2-5+3=0\), so \(11\mid352\).</li>
 <li><b>4:</b> \(100\equiv0\), so only the last two digits matter. <b>2, 5, 10:</b> last digit.</li>
-<li>Proof: “Since \(10\equiv1\pmod9\), by CP \(10^i\equiv1\). By CAM \(a=\sum d_i10^i\equiv\sum d_i\pmod 9\).”</li>
+<li>Proof: “Since \(10\equiv1\pmod9\), by Congruence Power \(10^i\equiv1\). By Congruence Add and Multiply, \(a=\sum d_i10^i\equiv\sum d_i\pmod 9\).”</li>
 </ul>
-<h3>Template: solve \(ax\equiv c\pmod m\) (LCT)</h3>
-<div class="tpl"><p>\(d=\gcd(a,m)\). If \(d\nmid c\): no solution. Otherwise there are \(d\) solutions mod \(m\): find one \(x_0\), then \(x\equiv x_0\pmod{m/d}\). Fast way: divide everything by \(d\), multiply by an inverse. \(18x\equiv12\ (21)\to6x\equiv4\ (7)\to x\equiv3\ (7)\to x\in\{3,10,17\}\).</p></div>
-<p><b>Non-linear, small modulus</b> (\(x^2+2x+2\equiv0\pmod5\)): make a table of \(x=0,\dots,m-1\) and check each.</p>
+<h3>Template: solve \(ax\equiv c\pmod m\)</h3>
+<p>The theorem to cite is the Linear Congruence Theorem (LCT). Example: \(18x\equiv12\pmod{21}\).</p>
+<div class="tpl"><ol>
+<li><b>Find \(d=\gcd(a,m)\).</b> \(\gcd(18,21)=3\).</li>
+<li><b>Check \(d\mid c\).</b> If not, there is no solution. Here \(3\mid12\), so there are \(d=3\) solutions mod 21.</li>
+<li><b>Divide everything by \(d\), the modulus too.</b> \(6x\equiv4\pmod7\).</li>
+<li><b>Multiply by the inverse of the number in front of \(x\).</b> \(6\cdot6=36\equiv1\pmod7\), so multiply both sides by 6: \(x\equiv24\equiv3\pmod7\).</li>
+<li><b>List the answers mod \(m\).</b> Start at 3 and keep adding 7: \(x\equiv3,10,17\pmod{21}\).</li>
+</ol></div>
+<p><b>Non-linear, small modulus</b> (\(x^2+2x+2\equiv0\pmod5\)): only the remainder of \(x\) matters, so try \(x=0,1,\dots,m-1\) in a table and keep the ones that work.</p>
 <h3>Tips</h3>
 <ul>
-<li>Squares mod 3: \(\{0,1\}\). Mod 4: \(\{0,1\}\). Mod 5: \(\{0,1,4\}\). Mod 7: \(\{0,1,2,4\}\). Mod 8: odd squares \(\equiv1\). Mod 9: \(\{0,1,4,7\}\).</li>
+<li>A square can only leave certain remainders. Mod 3: \(\{0,1\}\). Mod 4: \(\{0,1\}\). Mod 5: \(\{0,1,4\}\). Mod 7: \(\{0,1,2,4\}\). Mod 8: odd squares \(\equiv1\). Mod 9: \(\{0,1,4,7\}\).</li>
 <li>“Prove no integer solution” (\(x^2-y!=2001\), \(49\nmid x^2-2x+8\)): reduce mod a clever number and check every remainder.</li>
 <li>Day-of-week problems: work mod 7.</li>
 </ul>
@@ -446,16 +644,36 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>\(\Z_m\) and inverses</h2>
 <p class="meta">Ch. 8.6 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a></p>
-<p>\(\Z_m=\{[0],[1],\dots,[m-1]\}\): the clock positions as objects. \([a]+[b]=[a+b]\), \([a][b]=[ab]\). An equation in \(\Z_m\) is just a congruence mod \(m\).</p>
-<dl class="dl">
-<dt>MAT</dt><dd>\([a][x]=[c]\) has a solution \(\iff d=\gcd(a,m)\mid c\), and then exactly \(d\) solutions \([x_0],[x_0+\tfrac md],\dots\)</dd>
-<dt>INV \(\Z_m\)</dt><dd>\([a]^{-1}\) exists \(\iff\gcd(a,m)=1\), and it's unique.</dd>
-<dt>In \(\Z_p\)</dt><dd>Every nonzero class has an inverse, so \([a][b]=[0]\Rightarrow[a]=[0]\) or \([b]=[0]\).</dd>
-<dt>Find an inverse</dt><dd>Solve \(ax\equiv1\) by eye (\([3]^{-1}=[9]\) in \(\Z_{13}\), since \(27=26+1\)) or by EEA on \((a,m)\).</dd>
+<!-- gen:words zm -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-class">Congruence class, \([a]\)</dt><dd>The set of <b>all</b> integers with the same remainder as \(a\) when divided by \(m\). Mod 5, \([2]=\{\dots,-8,-3,2,7,12,\dots\}\). The brackets turn one number into that whole family.</dd>
+<dt id="w-names">\([2]=[7]=[-3]\)</dt><dd>One class has many names: in \(\Z_5\) these are all the same family. Use the name from \(0\) to \(m-1\) for your final answer.</dd>
+<dt id="w-zmset">\(\Z_m\)</dt><dd>The set of all \(m\) classes: \(\Z_m=\{[0],[1],\dots,[m-1]\}\). \(\Z_5\) has exactly 5 elements.</dd>
+<dt id="w-arith">\([a]+[b]\), \([a][b]\)</dt><dd>Work inside the brackets, then reduce. In \(\Z_5\): \([3]+[4]=[7]=[2]\) and \([3][4]=[12]=[2]\).</dd>
+<dt id="w-axc">\([a][x]=[c]\)</dt><dd>“Which class \([x]\), times \([a]\), gives \([c]\)?” It's the same question as \(ax\equiv c\pmod m\).</dd>
+<dt id="w-inverse">Inverse, \([a]^{-1}\)</dt><dd>The class you multiply \([a]\) by to get \([1]\). It does the job of “dividing by \(a\)”. In \(\Z_5\), \([2]^{-1}=[3]\) because \(2\cdot3=6\equiv1\).</dd>
 </dl>
+<!-- /gen -->
+<h3 class="pic">Picture it</h3>
+<p>\([a]\) is a position on the clock, and the integers in it are all the numbers that land there. On a 12-hour clock, 2, 14, 26 and \(-10\) all land on the 2, so \([2]=[14]=[26]=[-10]\). \(\Z_{12}\) is the 12 positions.</p>
+<h3>Solving in \(\Z_m\)</h3>
+<dl class="dl">
+<dt>Modular Arithmetic Theorem (MAT)</dt><dd>\([a][x]=[c]\) has a solution exactly when \(d=\gcd(a,m)\) divides \(c\). Then there are \(d\) of them. Find one, \([x_0]\), and keep adding \(\frac md\): \([x_0],\ [x_0+\tfrac md],\ [x_0+\tfrac{2m}d],\dots\)</dd>
+<dt>Inverses in \(\Z_m\) (INV)</dt><dd>\([a]\) has an inverse exactly when \(\gcd(a,m)=1\), and it has only one.</dd>
+<dt>When \(m=p\) is prime</dt><dd>Every class except \([0]\) has an inverse, so \([a][b]=[0]\Rightarrow[a]=[0]\) or \([b]=[0]\).</dd>
+<dt>Find an inverse</dt><dd>Solve \(ax\equiv1\) by eye (\([3]^{-1}=[9]\) in \(\Z_{13}\), since \(27=26+1\)) or with the Extended Euclidean Algorithm: \(as+mt=1\) gives \([a]^{-1}=[s]\).</dd>
+</dl>
+<h3>Example: solve \([3][x]+[5]=[11]\) in \(\Z_{15}\)</h3>
+<div class="tpl"><ol>
+<li><b>Move the constant.</b> \([3][x]=[11]-[5]=[6]\).</li>
+<li><b>Read it as a congruence.</b> \(3x\equiv6\pmod{15}\).</li>
+<li><b>Count the solutions.</b> \(\gcd(3,15)=3\), and \(3\mid6\), so there are 3.</li>
+<li><b>Find one.</b> \(x=2\) works.</li>
+<li><b>Keep adding \(\frac{15}3=5\).</b> \([x]\in\{[2],[7],[12]\}\).</li>
+</ol></div>
 <h3>Tips</h3>
 <ul>
-<li>Move constants first: \([3][x]+[5]=[11]\to[3][x]=[6]\).</li>
 <li>Systems in \(\Z_p\): eliminate like normal algebra, but “divide” by multiplying by inverses.</li>
 <li>Answer format: list the classes, like \(\{[4],[9],[14]\}\) in \(\Z_{15}\).</li>
 </ul>
@@ -473,23 +691,44 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Fermat's Little Theorem</h2>
 <p class="meta">Ch. 8.7 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a></p>
+<!-- gen:words flt -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-expo">Base, exponent</dt><dd>In \(a^n\), \(a\) is the base and \(n\) is the exponent.</dd>
+<dt id="w-pnota">\(p\nmid a\)</dt><dd>\(a\) is not a multiple of \(p\). In other words, \(a\not\equiv0\pmod p\).</dd>
+<dt id="w-redexp">Reducing an exponent</dt><dd>Since \(a^{p-1}\equiv1\), every block of \(p-1\) copies of \(a\) multiplies to 1 and can be dropped. Only the leftover exponent matters.</dd>
+</dl>
+<!-- /gen -->
 <div class="tpl">
-<p><b>FLT:</b> \(p\) prime and \(p\nmid a\) ⇒ \(a^{p-1}\equiv1\pmod p\).</p>
-<p><b>CFLT:</b> \(a^p\equiv a\pmod p\) for <em>all</em> \(a\).</p>
-<p>So mod \(p\), exponents reduce mod \(p-1\) (when \(p\nmid a\)): \(9^{62}\equiv2^{62}=(2^6)^{10}2^2\equiv4\pmod7\).</p>
+<p><b>Fermat's Little Theorem (FLT):</b> if \(p\) is prime and \(p\nmid a\), then \(a^{p-1}\equiv1\pmod p\).</p>
+<p><b>Corollary (CFLT):</b> if \(p\) is prime, then \(a^p\equiv a\pmod p\) for <em>every</em> integer \(a\).</p>
 </div>
+<h3>Example: \(9^{62}\) mod 7</h3>
+<div class="tpl"><ol>
+<li><b>Shrink the base.</b> \(9\equiv2\pmod7\), so \(9^{62}\equiv2^{62}\).</li>
+<li><b>Use the theorem.</b> 7 is prime and \(7\nmid2\), so \(2^6\equiv1\pmod7\).</li>
+<li><b>Divide the exponent by \(p-1=6\).</b> \(62=6\cdot10+2\).</li>
+<li><b>Drop the full groups.</b> \(2^{62}=(2^6)^{10}\cdot2^2\equiv1\cdot4=4\pmod7\).</li>
+</ol></div>
 <h3 class="pic">Picture it</h3>
 <p>Mod \(p\), powers of \(a\) repeat every \(p-1\) steps, like a clock with \(p-1\) hours for the exponent.</p>
-<h3>Template: exponent tricks</h3>
-<div class="tpl"><p>“If \(x^7\equiv3\pmod{23}\) then \(x\equiv6\).” First show \(23\nmid x\) (if \(x\equiv0\) then \(x^7\equiv0\not\equiv3\)). FLT: \(x^{22}\equiv1\). Raise the given congruence to a power so the exponent becomes \(\equiv1\pmod{22}\): \((x^7)^3=x^{21}\), so \(x^{22}\equiv27x\), giving \(1\equiv4x\), so \(x\equiv6\).</p></div>
+<h3>Template: solve for the base of a power</h3>
+<p>Example: prove that if \(x^7\equiv3\pmod{23}\), then \(x\equiv6\pmod{23}\). Everything below is mod 23.</p>
+<div class="tpl"><ol>
+<li><b>Show \(23\nmid x\).</b> If \(x\equiv0\), then \(x^7\equiv0\), not 3. So \(x\not\equiv0\).</li>
+<li><b>Use Fermat's Little Theorem.</b> \(x^{22}\equiv1\).</li>
+<li><b>Get the given power close to 22.</b> Cube both sides of \(x^7\equiv3\): \(x^{21}\equiv27\equiv4\).</li>
+<li><b>Multiply by \(x\).</b> \(x^{22}\equiv4x\). But \(x^{22}\equiv1\), so \(4x\equiv1\).</li>
+<li><b>Multiply by the inverse of 4.</b> \(4\cdot6=24\equiv1\), so \(x\equiv6\).</li>
+</ol></div>
 <h3 class="trap">Traps</h3>
 <ul>
-<li>FLT needs \(p\) prime <b>and</b> \(p\nmid a\). State both. Handle \(p\mid a\) separately (it's usually trivial).</li>
-<li>Composite modulus like 33 or 15: split into primes with SMT, then use FLT on each piece.</li>
+<li>Fermat's Little Theorem needs \(p\) prime <b>and</b> \(p\nmid a\). State both. Handle \(p\mid a\) separately (it's usually trivial).</li>
+<li>Composite modulus like 33 or 15: split it into primes with the Splitting Modulus Theorem, then use Fermat's Little Theorem on each piece.</li>
 </ul>
 </div>
 <div class="demo" id="fd">
-<p class="lab">Follow the powers \(1\to a\to a^2\to\cdots\) around the nonzero classes mod \(p\).</p>
+<p class="lab">Follow the powers \(1\to a\to a^2\to\cdots\) around the nonzero classes mod \(p.\)</p>
 <div class="row"><label>p <select id="f-p"></select></label><label>a <input id="f-a" type="number" value="3"></label><label>exponent N <input id="f-n" type="number" value="62" min="0"></label></div>
 <svg id="f-s" viewBox="0 0 260 260" style="width:100%;max-width:320px;margin:0 auto 14px" role="img" aria-label="Powers of a mod p drawn as a cycle"></svg>
 <div class="chips" id="f-c"></div>
@@ -500,19 +739,42 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <!-- ============ CRT ============ -->
 <section class="ch" id="crt">
 <div>
-<h2>CRT and splitting the modulus</h2>
-<p class="meta">Ch. 8.8–8.9 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a>, and <a href="downloads/08-smt-and-rsa-problems.pdf" download>SMT problems</a> · <a href="downloads/08-smt-and-rsa-answers.pdf" download>answers</a></p>
+<h2>Chinese Remainder Theorem and splitting the modulus</h2>
+<p class="meta">Ch. 8.8–8.9 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a>, and <a href="downloads/08-smt-and-rsa-problems.pdf" download>splitting problems</a> · <a href="downloads/08-smt-and-rsa-answers.pdf" download>answers</a></p>
+<!-- gen:words crt -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-system">System of congruences</dt><dd>Two or more congruences that the same number \(n\) must satisfy at once.</dd>
+<dt id="w-subs">\(a_1,m_1\) and \(a_2,m_2\)</dt><dd>The little number says which congruence it belongs to: \(a_1\) and \(m_1\) are from the first one.</dd>
+<dt id="w-copmod">Coprime moduli</dt><dd>\(\gcd(m_1,m_2)=1\). Both theorems here need this. (“Moduli” is the plural of “modulus”.)</dd>
+<dt id="w-uniq">Unique mod \(m_1m_2\)</dt><dd>There is exactly one answer from \(0\) to \(m_1m_2-1\). Every other answer is that one plus a multiple of \(m_1m_2\).</dd>
+</dl>
+<!-- /gen -->
 <div class="tpl">
-<p><b>CRT:</b> if \(\gcd(m_1,m_2)=1\), then \(n\equiv a_1\ (m_1)\), \(n\equiv a_2\ (m_2)\) has a <b>unique</b> solution mod \(m_1m_2\).</p>
-<p><b>SMT:</b> if \(\gcd(m_1,m_2)=1\): \(n\equiv a\ (m_1m_2)\iff n\equiv a\ (m_1)\) and \(n\equiv a\ (m_2)\). Same \(a\) on both.</p>
+<p><b>Chinese Remainder Theorem (CRT):</b> if \(\gcd(m_1,m_2)=1\), then the system \(n\equiv a_1\pmod{m_1}\), \(n\equiv a_2\pmod{m_2}\) has exactly one solution mod \(m_1m_2\).</p>
+<p>It joins two congruences into one.</p>
+<p><b>Splitting Modulus Theorem (SMT):</b> if \(\gcd(m_1,m_2)=1\), then \(n\equiv a\pmod{m_1m_2}\) exactly when \(n\equiv a\pmod{m_1}\) and \(n\equiv a\pmod{m_2}\).</p>
+<p>It breaks one congruence into two easier ones, with the same \(a\) in both.</p>
 </div>
-<h3>Template: solve a CRT system by substitution</h3>
-<div class="tpl"><p>Clean each congruence to \(n\equiv\cdot\) (use CD or inverses). Write \(n=a_1+m_1k\), substitute into the second, solve \(k\equiv k_0\pmod{m_2}\). Then \(n=a_1+m_1k_0+m_1m_2j\), so \(n\equiv n_0\pmod{m_1m_2}\). <b>Check the answer in both.</b></p>
-<p>\(n\equiv2\ (23)\), \(n\equiv6\ (10)\): \(2+23k\equiv6\ (10)\Rightarrow3k\equiv4\Rightarrow k\equiv8\), so \(n\equiv186\pmod{230}\).</p></div>
+<h3>Template: solve a system by substitution</h3>
+<p>Example: \(n\equiv2\pmod{23}\) and \(n\equiv6\pmod{10}\).</p>
+<div class="tpl"><ol>
+<li><b>Turn the first congruence into an equation.</b> \(n=2+23k\) for some integer \(k\). <span class="why">That's what having remainder 2 means.</span></li>
+<li><b>Put it into the second.</b> \(2+23k\equiv6\pmod{10}\). Since \(23\equiv3\), this is \(3k\equiv4\pmod{10}\).</li>
+<li><b>Solve for \(k\).</b> \(3\cdot7=21\equiv1\), so multiply by 7: \(k\equiv28\equiv8\pmod{10}\).</li>
+<li><b>Go back to \(n\).</b> \(k=8\) gives \(n=2+23\cdot8=186\). The answer is \(n\equiv186\pmod{230}\), because \(23\cdot10=230\).</li>
+<li><b>Check both.</b> \(186=23\cdot8+2\), and 186 ends in 6.</li>
+</ol><p>If a congruence starts as \(2n\equiv4\), clean it up to \(n\equiv\dots\) first, with Congruence Divide or an inverse.</p></div>
 <h3>Template: non-linear with a composite modulus</h3>
-<div class="tpl"><p>\(x^2+25x\equiv54\pmod{63}\): by SMT, solve mod 7 and mod 9 with tables (mod 7: \(x\equiv1,2\); mod 9: \(x\equiv0,2\)). Combine every pair with CRT: \(2\times2=4\) solutions, \(x\equiv2,9,29,36\pmod{63}\).</p></div>
+<p>Example: \(x^2+25x\equiv54\pmod{63}\). Trying 63 values is slow, but \(63=7\cdot9\).</p>
+<div class="tpl"><ol>
+<li><b>Split</b> with the Splitting Modulus Theorem: solve it mod 7 and mod 9.</li>
+<li><b>Mod 7</b> it becomes \(x^2+4x\equiv5\). A table of \(x=0,\dots,6\) gives \(x\equiv1,2\).</li>
+<li><b>Mod 9</b> it becomes \(x^2+7x\equiv0\). A table gives \(x\equiv0,2\).</li>
+<li><b>Join every pair</b> with the Chinese Remainder Theorem. There are \(2\times2=4\) pairs, so 4 solutions: \(x\equiv2,9,29,36\pmod{63}\).</li>
+</ol></div>
 <h3 class="trap">Trap</h3>
-<ul><li>Moduli <b>not coprime</b> (4 and 6): CRT and SMT don't apply. \(x\equiv3\ (4)\) and \(x\equiv3\ (6)\) gives \(x\equiv3\pmod{12}\), the lcm, not mod 24. Such a system is solvable iff \(\gcd(m_1,m_2)\mid(a_1-a_2)\).</li></ul>
+<ul><li>If the moduli are <b>not coprime</b> (like 4 and 6), neither theorem applies. \(x\equiv3\pmod4\) and \(x\equiv3\pmod6\) gives \(x\equiv3\pmod{12}\), where 12 is the lcm. It does not give mod 24. Such a system has a solution only if \(\gcd(m_1,m_2)\mid(a_1-a_2)\).</li></ul>
 </div>
 <div class="demo" id="cd">
 <p class="lab">Each number \(n\) sits at row \(n\bmod m_1\), column \(n\bmod m_2\). Coprime moduli fill every cell exactly once. Click a cell to solve that system.</p>
@@ -527,20 +789,44 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>RSA</h2>
 <p class="meta">Ch. 9 · Practice: <a href="downloads/08-smt-and-rsa-problems.pdf" download>problems</a> · <a href="downloads/08-smt-and-rsa-answers.pdf" download>answers</a></p>
+<!-- gen:words rsa -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-encrypt">Encrypt, decrypt</dt><dd>Encrypt: scramble a message. Decrypt: get the original back.</dd>
+<dt id="w-mc">\(M\), \(C\), \(R\)</dt><dd>\(M\) is the message (a number), \(C\) is the scrambled version (ciphertext), and \(R\) is what comes out after decrypting. It should equal \(M\).</dd>
+<dt id="w-pubkey">Public key, \((e,n)\)</dt><dd>The pair everyone can see. Used to encrypt.</dd>
+<dt id="w-privkey">Private key, \((d,n)\)</dt><dd>The pair only the owner knows. Used to decrypt.</dd>
+<dt id="w-phi">\(\phi\) (phi)</dt><dd>Just a name for the number \((p-1)(q-1)\).</dd>
+<dt id="w-ed">\(ed\equiv1\pmod\phi\)</dt><dd>\(d\) is the inverse of \(e\) mod \(\phi\). That's why decrypting undoes encrypting.</dd>
+</dl>
+<!-- /gen -->
 <h3 class="pic">Picture it</h3>
-<p>RSA is a padlock. The public key \((e,n)\) is an open padlock anyone can snap shut (encrypt). Only the owner has the key \((d,n)\) that opens it. Making \(d\) needs \(p\) and \(q\), and getting them from \(n\) means factoring a huge number, which nobody can do fast.</p>
+<p>RSA is a way to send secret messages, named after Rivest, Shamir and Adleman. It works like a padlock. The public key \((e,n)\) is an open padlock anyone can snap shut (encrypt). Only the owner has the key \((d,n)\) that opens it. Making \(d\) needs \(p\) and \(q\), and getting them from \(n\) means factoring a huge number, which nobody can do fast.</p>
 <h3>Recipe</h3>
 <div class="tpl">
-<p><b>Setup:</b> primes \(p\ne q\); \(n=pq\); \(\phi=(p-1)(q-1)\); pick \(e\) with \(\gcd(e,\phi)=1\), \(1&lt;e&lt;\phi\); find \(d\) with \(ed\equiv1\pmod\phi\), \(1&lt;d&lt;\phi\) (EEA on \(e,\phi\)).</p>
+<p><b>Setup:</b> primes \(p\ne q\); \(n=pq\); \(\phi=(p-1)(q-1)\); pick \(e\) with \(\gcd(e,\phi)=1\), \(1&lt;e&lt;\phi\); find \(d\) with \(ed\equiv1\pmod\phi\), \(1&lt;d&lt;\phi\). So \(d\) is the inverse of \(e\) mod \(\phi\), and the Extended Euclidean Algorithm finds it.</p>
 <p><b>Public key</b> \((e,n)\), <b>private key</b> \((d,n)\).</p>
-<p><b>Encrypt:</b> \(C\equiv M^e\pmod n\), \(0\le C&lt;n\). <b>Decrypt:</b> \(R\equiv C^d\pmod n\), and RSA Works says \(R=M\).</p>
-<p><b>Why:</b> \(ed=1+k\phi\), so \(M^{ed}=M\cdot(M^{p-1})^{k(q-1)}\equiv M\pmod p\) by FLT (or both are 0 if \(p\mid M\)). Same mod \(q\). SMT gives mod \(n\).</p>
+<p><b>Encrypt:</b> \(C\equiv M^e\pmod n\), \(0\le C&lt;n\). <b>Decrypt:</b> \(R\equiv C^d\pmod n\), and the theorem called RSA Works says \(R=M\).</p>
 </div>
+<h3>Example: \(p=11\), \(q=13\), \(e=7\), message \(M=9\)</h3>
+<div class="tpl"><ol>
+<li>\(n=11\cdot13=143\) and \(\phi=10\cdot12=120\).</li>
+<li>\(7\cdot103=721=6\cdot120+1\), so \(d=103\).</li>
+<li>Encrypt: \(9^7\equiv48\pmod{143}\), so \(C=48\).</li>
+<li>Decrypt: \(48^{103}\equiv9\pmod{143}\). The message is back.</li>
+</ol></div>
+<h3>Why decrypting gives the message back</h3>
+<div class="tpl"><ol>
+<li>Encrypting then decrypting computes \((M^e)^d=M^{ed}\).</li>
+<li>\(ed\equiv1\pmod\phi\) means \(ed=1+k\phi=1+k(p-1)(q-1)\) for some integer \(k\).</li>
+<li>So \(M^{ed}=M\cdot(M^{p-1})^{k(q-1)}\). Mod \(p\), Fermat's Little Theorem makes \(M^{p-1}\equiv1\), leaving \(M\). (If \(p\mid M\), both sides are 0.)</li>
+<li>The same works mod \(q\). The Splitting Modulus Theorem joins the two: \(M^{ed}\equiv M\pmod n\).</li>
+</ol></div>
 <h3>Tips</h3>
 <ul>
-<li>By hand: compute \(C^d\) mod \(p\) and mod \(q\) separately (reduce exponents by FLT), then CRT. Only the owner can, since only they know \(p,q\).</li>
+<li>By hand: compute \(C^d\) mod \(p\) and mod \(q\) separately (shrink the exponents with Fermat's Little Theorem), then join the two with the Chinese Remainder Theorem. Only the owner can, since only they know \(p,q\).</li>
 <li>Finding \(d\) fast: test small multiples. \(43d\equiv1\pmod{60}\): \(43\cdot7=301=5\cdot60+1\).</li>
-<li>T/F traps: \(e\) not coprime to \(\phi\) (like \(e=15\), \(\phi=120\)) is invalid. \(d\) must be coprime to \(\phi\) too. \(M=0,1,n-1\) always encrypt to themselves.</li>
+<li>True/false traps: \(e\) not coprime to \(\phi\) (like \(e=15\), \(\phi=120\)) is invalid. \(d\) must be coprime to \(\phi\) too. \(M=0,1,n-1\) always encrypt to themselves.</li>
 </ul>
 </div>
 <div class="demo" id="sd">
@@ -556,31 +842,52 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Complex numbers</h2>
 <p class="meta">Ch. 10.1–10.4 · Practice: <a href="downloads/09-complex-numbers-problems.pdf" download>problems</a> · <a href="downloads/09-complex-numbers-answers.pdf" download>answers</a> · Hard set on 10.4–10.8: <a href="downloads/10-complex-hard-problems.pdf" download>problems</a> · <a href="downloads/10-complex-hard-answers.pdf" download>answers</a></p>
-<p>\(z=x+yi\), \(\operatorname{Re}z=x\), \(\operatorname{Im}z=y\) (a real number). \(\cj z=x-yi\), \(|z|=\sqrt{x^2+y^2}\).</p>
+<!-- gen:words complex -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-i">\(i\)</dt><dd>A number with \(i^2=-1\).</dd>
+<dt id="w-standard">Standard form, \(x+yi\)</dt><dd>\(x\) is the real part, \(\operatorname{Re}(z)\). \(y\) is the imaginary part, \(\operatorname{Im}(z)\), and it's a real number: \(\operatorname{Im}(3+4i)=4\), not \(4i\).</dd>
+<dt id="w-plane">Complex plane</dt><dd>Draw \(x+yi\) as the point \((x,y)\): real part across, imaginary part up.</dd>
+<dt id="w-conjugate">Conjugate, \(\cj z\)</dt><dd>Flip the sign of the imaginary part: \(\cj{3+4i}=3-4i\). On the plane, it's a mirror image in the horizontal axis.</dd>
+<dt id="w-modz">Modulus, \(|z|\)</dt><dd>The distance from 0: \(|x+yi|=\sqrt{x^2+y^2}\), so \(|3+4i|=5\). (Not the same as the modulus \(m\) in a congruence.)</dd>
+<dt id="w-imag">Purely imaginary</dt><dd>Real part 0, like \(5i\).</dd>
+<dt id="w-argument">Argument, \(\theta\)</dt><dd>The angle from the positive real axis, counterclockwise, in radians. \(\pi\) radians is 180°, so \(\frac\pi2\) is 90°.</dd>
+<dt id="w-polar">Polar form, \(r(\cos\theta+i\sin\theta)\)</dt><dd>Describes \(z\) by its length \(r=|z|\) and angle \(\theta\) instead of \(x\) and \(y\).</dd>
+<dt id="w-cis">\(\operatorname{cis}\theta\)</dt><dd>Shorthand for \(\cos\theta+i\sin\theta\). The course notes write it out in full, so do that on the exam.</dd>
+</dl>
+<!-- /gen -->
 <h3>Must-know facts</h3>
 <ul>
-<li>\(z\cj z=|z|^2\): the master key.</li>
-<li>\(\dfrac1z=\dfrac{\cj z}{|z|^2}\). To divide, multiply top and bottom by the conjugate of the bottom.</li>
+<li>\(z\cj z=|z|^2\): a number times its conjugate is its length squared. \((3+4i)(3-4i)=25=5^2\). Most modulus proofs start here.</li>
+<li>\(\dfrac1z=\dfrac{\cj z}{|z|^2}\). To divide, multiply top and bottom by the conjugate of the bottom, which makes the bottom real.</li>
 <li>\(z\) real \(\iff z=\cj z\); purely imaginary \(\iff z=-\cj z\).</li>
 <li>\(z+\cj z=2\operatorname{Re}z\), \(z-\cj z=2i\operatorname{Im}z\).</li>
 <li>\(\cj{zw}=\cj z\,\cj w\), \(\cj{z+w}=\cj z+\cj w\), \(|zw|=|z||w|\). \(|z|=1\iff\cj z=1/z\).</li>
-<li>\(|z-a|\) is the distance from \(z\) to \(a\); \(|z-a|\le r\) is a filled disc.</li>
-<li>\(i^2=-1,\ i^3=-i,\ i^4=1\): reduce exponents of \(i\) mod 4. TIQ: \(|z+w|\le|z|+|w|\).</li>
+<li>\(|z-a|\) is the distance from \(z\) to \(a\), so \(|z-a|\le r\) is a filled disc with centre \(a\) and radius \(r\).</li>
+<li>\(i^2=-1,\ i^3=-i,\ i^4=1\): the powers of \(i\) repeat every 4, so reduce the exponent mod 4.</li>
+<li><b>Triangle Inequality (TIQ):</b> \(|z+w|\le|z|+|w|\).</li>
 </ul>
-<h3>Polar form \(z=r\cis\theta\), where \(\cis\theta=\cos\theta+i\sin\theta\)</h3>
-<p>\(r=|z|\). Find \(\theta\) from \(\cos\theta=x/r\), \(\sin\theta=y/r\), <b>checking the quadrant</b>.</p>
+<h3>Polar form: \(z=r(\cos\theta+i\sin\theta)\)</h3>
+<p>\(r\) is the length and \(\theta\) is the angle. This guide shortens \(\cos\theta+i\sin\theta\) to \(\cis\theta\).</p>
+<div class="tpl"><ol>
+<li><b>Length.</b> \(r=|z|\). For \(z=-1+i\): \(r=\sqrt{1+1}=\sqrt2\).</li>
+<li><b>Angle.</b> Solve \(\cos\theta=\frac xr\) and \(\sin\theta=\frac yr\). Here \(\cos\theta=-\frac1{\sqrt2}\) and \(\sin\theta=\frac1{\sqrt2}\).</li>
+<li><b>Check the quadrant.</b> \(-1+i\) is up and to the left, so \(\theta=\frac{3\pi}4\), and \(z=\sqrt2\cis\frac{3\pi}4\).</li>
+</ol></div>
 <div class="scroll"><table>
 <thead><tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\pi/6\)</th><th>\(\pi/4\)</th><th>\(\pi/3\)</th><th>\(\pi/2\)</th></tr></thead>
 <tbody><tr><td>\(\cos\)</td><td>1</td><td>\(\sqrt3/2\)</td><td>\(\sqrt2/2\)</td><td>\(1/2\)</td><td>0</td></tr><tr><td>\(\sin\)</td><td>0</td><td>\(1/2\)</td><td>\(\sqrt2/2\)</td><td>\(\sqrt3/2\)</td><td>1</td></tr></tbody>
 </table></div>
 <p>Know: \(1+i=\sqrt2\cis\tfrac\pi4\), \(\sqrt3+i=2\cis\tfrac\pi6\), \(1+\sqrt3i=2\cis\tfrac\pi3\).</p>
-<p><b>PMC:</b> \(r_1\cis\theta_1\cdot r_2\cis\theta_2=r_1r_2\cis(\theta_1+\theta_2)\). <b>DMT:</b> \((r\cis\theta)^n=r^n\cis(n\theta)\).</p>
+<p><b>Polar Multiplication in \(\C\) (PMC):</b> \(r_1\cis\theta_1\cdot r_2\cis\theta_2=r_1r_2\cis(\theta_1+\theta_2)\).</p>
+<p><b>De Moivre's Theorem (DMT):</b> \((r\cis\theta)^n=r^n\cis(n\theta)\).</p>
 <h3 class="pic">Picture it</h3>
 <p>Multiplying means multiply the lengths and add the angles. So \(z^n\) has length \(r^n\) and angle \(n\theta\). Dividing divides lengths and subtracts angles.</p>
+<p>Example: \(1+i\) has length \(\sqrt2\) and angle \(\frac\pi4\). So \((1+i)^8\) has length \((\sqrt2)^8=16\) and angle \(8\cdot\frac\pi4=2\pi\), a full turn. The answer is 16.</p>
 <h3>Templates</h3>
 <div class="tpl"><dl class="dl">
 <dt>Modulus equations</dt><dd>(\(|z-i|=|z+i|\), \(|z+ai|=|z-3ai|\)): square both sides, write \(|w|^2=w\cj w\), expand with conjugate rules, cancel. Or set \(z=a+bi\) and compare.</dd>
-<dt>Show it's real</dt><dd>Show it equals its own conjugate.</dd>
+<dt>Show a number is real</dt><dd>Show it equals its own conjugate. Flipping the sign of the \(i\) part changes nothing only when there is no \(i\) part.</dd>
 <dt>Sketch a region</dt><dd>Set \(z=x+yi\), get \((x-h)^2+(y-k)^2\le r^2\), draw, shade, label centre and radius. \(|\cj z+i|=|z-i|\) (conjugate the inside).</dd>
 </dl></div>
 </div>
@@ -597,25 +904,53 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div>
 <h2>Roots and polynomials</h2>
 <p class="meta">Ch. 10.5–10.8 · Hard practice: <a href="downloads/10-complex-hard-problems.pdf" download>problems</a> · <a href="downloads/10-complex-hard-answers.pdf" download>answers</a></p>
-<h3>Template: solve \(z^n=a\) (CNRT)</h3>
-<div class="tpl"><p>Write \(a=r\cis\theta\). Roots: \(z_k=\sqrt[n]{r}\,\cis\dfrac{\theta+2k\pi}{n}\), \(k=0,1,\dots,n-1\). Convert to standard form if asked. For \((\text{expression in }z)^n=a\): let \(u\) be the expression, find the \(n\) values of \(u\), then solve each for \(z\).</p></div>
+<!-- gen:words roots -->
+<h3>Words and symbols</h3>
+<dl class="dl wd">
+<dt id="w-polynomial">Polynomial</dt><dd>Powers of \(x\) times numbers, added up: \(2x^3-5x+1\). The numbers \(2,0,-5,1\) are the coefficients.</dd>
+<dt id="w-degree">Degree</dt><dd>The highest power of \(x\) that appears. \(2x^3-5x+1\) has degree 3.</dd>
+<dt id="w-root">Root</dt><dd>A number \(c\) that makes the polynomial zero: \(f(c)=0\).</dd>
+<dt id="w-factor">Factor</dt><dd>A polynomial that divides another with nothing left over. \(x-2\) is a factor of \(x^2-5x+6\).</dd>
+<dt id="w-nthroot">\(n\)-th roots of \(a\)</dt><dd>All the numbers \(z\) with \(z^n=a\). In \(\C\) there are exactly \(n\) of them when \(a\ne0\).</dd>
+<dt id="w-repeat">Repeated root</dt><dd>A root that shows up in more than one factor. \((x-1)^2(x+3)\) has the root 1 twice.</dd>
+<dt id="w-over">Over \(\R\), over \(\C\)</dt><dd>Which numbers you may use as coefficients. \(x^2+1\) can't be split over \(\R\), but over \(\C\) it's \((x-i)(x+i)\).</dd>
+<dt id="w-disc">Discriminant</dt><dd>The number \(b^2-4ac\) for \(ax^2+bx+c\). If it's negative, a real quadratic has no real roots.</dd>
+<dt id="w-irreducible">Irreducible</dt><dd>Can't be factored any further with the coefficients you're allowed.</dd>
+</dl>
+<!-- /gen -->
+<h3>Template: solve \(z^n=a\)</h3>
+<p><b>Complex \(n\)-th Roots Theorem (CNRT):</b> if \(a=r\cis\theta\), the solutions are</p>
+\[z_k=\sqrt[n]{r}\,\cis\frac{\theta+2k\pi}{n},\qquad k=0,1,\dots,n-1\]
+<p>The \(2k\pi\) is there because adding a full turn to \(\theta\) gives the same \(a\), but a different angle after you divide by \(n\). Example: \(z^3=8i\).</p>
+<div class="tpl"><ol>
+<li><b>Write the right side in polar form.</b> \(8i=8\cis\frac\pi2\).</li>
+<li><b>Length.</b> \(\sqrt[3]8=2\).</li>
+<li><b>Angles.</b> \(\frac{\pi/2+2k\pi}3\) for \(k=0,1,2\): \(\frac\pi6,\ \frac{5\pi}6,\ \frac{3\pi}2\).</li>
+<li><b>Standard form.</b> \(\sqrt3+i,\ -\sqrt3+i,\ -2i\).</li>
+</ol><p>For \((\text{expression in }z)^n=a\): call the expression \(u\), find the \(n\) values of \(u\), then solve each one for \(z\).</p></div>
 <h3 class="pic">Picture it</h3>
 <p>The \(n\) roots are pizza slices: evenly spaced on a circle of radius \(\sqrt[n]{r}\), \(\frac{2\pi}{n}\) apart. If a multiple-choice angle isn't on that grid, it isn't a root.</p>
 <h3>Quadratics and polynomials</h3>
 <dl class="dl">
-<dt>QF</dt><dd>\(z=\dfrac{-b\pm w}{2a}\) where \(w^2=b^2-4ac\). For complex \(D=p+qi\): set \(w=s+ti\), solve \(s^2-t^2=p\), \(2st=q\) (guess small integers).</dd>
-<dt>FT</dt><dd>\((x-c)\mid f(x)\iff f(c)=0\).</dd>
-<dt>CPN</dt><dd>Degree \(n\) means exactly \(n\) complex roots (with repeats): \(n\) linear factors over \(\C\).</dd>
-<dt>CJRT</dt><dd><b>Real coefficients</b> and \(c\) a root ⇒ \(\cj c\) is a root. Then \((x-c)(x-\cj c)=x^2-2\operatorname{Re}(c)x+|c|^2\) is a real quadratic factor.</dd>
-<dt>RFRP</dt><dd>Over \(\R\), everything factors into linears and irreducible quadratics (negative discriminant).</dd>
+<dt>Quadratic Formula (QF)</dt><dd>\(az^2+bz+c=0\) has solutions \(z=\dfrac{-b\pm w}{2a}\), where \(w\) is any number with \(w^2=b^2-4ac\).<br>If \(b^2-4ac\) is complex, set \(w=s+ti\). Then \(w^2=(s^2-t^2)+2st\,i\), so match the two parts. For \(w^2=3+4i\): \(s^2-t^2=3\) and \(2st=4\), so \(s=2\), \(t=1\) and \(w=2+i\).</dd>
+<dt>Factor Theorem (FT)</dt><dd>\((x-c)\mid f(x)\iff f(c)=0\). A root \(c\) always gives you a factor \(x-c\), and the other way round.</dd>
+<dt>Complex Polynomials of Degree \(n\) Have \(n\) Roots (CPN)</dt><dd>Count repeated roots and you always get exactly \(n\). So over \(\C\) the polynomial splits into \(n\) factors of the form \(x-c\), times a constant.</dd>
+<dt>Conjugate Roots Theorem (CJRT)</dt><dd><b>Real coefficients</b> and \(c\) a root ⇒ \(\cj c\) is a root. Then \((x-c)(x-\cj c)=x^2-2\operatorname{Re}(c)x+|c|^2\) is a real quadratic factor.</dd>
+<dt>Real Factors of Real Polynomials (RFRP)</dt><dd>Over \(\R\), every real polynomial splits into pieces of degree 1 and degree 2. The degree-2 pieces that can't split further have \(b^2-4ac&lt;0\).</dd>
 </dl>
 <h3>Template: “\(2+i\) is a root of real \(f\); factor over \(\R\) and \(\C\)”</h3>
-<div class="tpl"><p>CJRT: \(2-i\) is a root, so \(x^2-4x+5\) divides \(f\). Long-divide. Factor the quotient (try \(\pm\) factors of constant over leading coefficient). Over \(\R\) keep \(x^2-4x+5\); over \(\C\) split it into \((x-2-i)(x-2+i)\), and split things like \(x^2-3=(x-\sqrt3)(x+\sqrt3)\).</p></div>
+<div class="tpl"><ol>
+<li><b>Get the second root.</b> \(f\) has real coefficients, so by the Conjugate Roots Theorem \(2-i\) is a root too.</li>
+<li><b>Multiply the two factors.</b> \((x-(2+i))(x-(2-i))=x^2-4x+5\), so this divides \(f\).</li>
+<li><b>Long-divide</b> \(f\) by \(x^2-4x+5\).</li>
+<li><b>Factor what's left.</b> To find a root, try \(\pm\) a factor of the constant term over a factor of the leading coefficient (the number on the highest power).</li>
+<li><b>Over \(\R\)</b>, keep \(x^2-4x+5\) whole. <b>Over \(\C\)</b>, split it into \((x-2-i)(x-2+i)\). Something like \(x^2-3=(x-\sqrt3)(x+\sqrt3)\) splits over both.</li>
+</ol></div>
 <h3>Tips</h3>
 <ul>
 <li>Group to factor: \(z^8+4z^6-8iz^2-32i=(z^2+4)(z^6-8i)\).</li>
-<li>MC “which is the factorization over \(\C\)”: degree-1 factors only, as many as the degree.</li>
-<li>CJRT needs <em>real</em> coefficients. It can't be used on \(z^3+8i\).</li>
+<li>Multiple choice “which is the factorization over \(\C\)?”: only factors of degree 1, and as many as the degree.</li>
+<li>The Conjugate Roots Theorem needs <em>real</em> coefficients. It can't be used on \(z^3+8i\).</li>
 </ul>
 </div>
 <div class="demo" id="td">
@@ -634,26 +969,26 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <h3>Almost guaranteed</h3>
 <ul>
 <li>Strong induction on a recurrence, or a gcd/modulus fact by induction</li>
-<li>RSA: find \(d\), or encrypt/decrypt with SMT and FLT</li>
-<li>Solve in \(\Z_m\) or a linear congruence; count solutions with MAT</li>
-<li>Factor a real polynomial given one complex root (CJRT and long division)</li>
+<li>RSA: find \(d\), or encrypt and decrypt with the Splitting Modulus Theorem and Fermat's Little Theorem</li>
+<li>Solve in \(\Z_m\) or a linear congruence; count solutions with the Modular Arithmetic Theorem</li>
+<li>Factor a real polynomial given one complex root (Conjugate Roots Theorem and long division)</li>
 <li>De Moivre powers or \(n\)-th roots, often multiple choice</li>
-<li>LDE: all solutions, non-negative solutions, or “for which \(c\) is it solvable”</li>
-<li>Remainder of a huge power (FLT, maybe SMT)</li>
+<li>Linear Diophantine equations: all solutions, non-negative solutions, or “for which \(c\) is it solvable”</li>
+<li>Remainder of a huge power (Fermat's Little Theorem, maybe splitting the modulus)</li>
 <li>“Squares mod \(m\)” table proofs (mod 3, 4, 7, 8, 24)</li>
-<li>A gcd proof (GCD CT, CCT, CDD GCD, CAD)</li>
+<li>A gcd proof (GCD Characterization Theorem, Coprimeness Characterization Theorem, Common Divisor Divides GCD, or Coprimeness and Divisibility)</li>
 <li>A complex modulus or conjugate proof</li>
-<li>CRT existence and uniqueness</li>
+<li>Chinese Remainder Theorem: show a solution exists and is unique</li>
 <li>Number of divisors, or gcd from prime factorizations</li>
 <li>Symbolic translation of an English sentence (multiple choice)</li>
 </ul>
 <h3 class="trap">Common ways to lose marks</h3>
 <ul>
-<li>Not citing the theorem (“by FLT”, “by CD since \(\gcd(2,23)=1\)”).</li>
+<li>Not citing the theorem (“by Fermat's Little Theorem”, “by Congruence Divide, since \(\gcd(2,23)=1\)”).</li>
 <li>Dividing a congruence without checking \(\gcd(c,m)=1\).</li>
-<li>Using FLT without saying \(p\nmid a\).</li>
-<li>Using CRT or SMT with moduli that aren't coprime.</li>
-<li>Induction: wrong number of base cases, never writing “by IH”, no conclusion line.</li>
+<li>Using Fermat's Little Theorem without saying \(p\nmid a\).</li>
+<li>Using the Chinese Remainder Theorem or the Splitting Modulus Theorem with moduli that aren't coprime.</li>
+<li>Induction: wrong number of base cases, never writing “by the inductive hypothesis”, no conclusion line.</li>
 <li>Proving the converse by accident in an \(\iff\). Label (⇒) and (⇐).</li>
 <li>Writing the negation of an implication as an implication.</li>
 <li>Arguing backwards from the conclusion.</li>
@@ -676,10 +1011,89 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 </div>
 </section>
 
+<!-- ============ THEOREM NAMES ============ -->
+<section class="dls sec" id="names" style="margin-top:0">
+<h2>Every theorem by name</h2>
+<p class="meta">What each one says, with a small example. The short form beside the name is the one on the exam reference sheet.</p>
+<div class="mas nms">
+<!-- gen:theorems -->
+<div><h3>Divisibility (Ch. 3)</h3>
+<dl class="nm">
+<dt id="t-TD">Transitivity of Divisibility <span class="sf">TD</span></dt><dd>If \(a\mid b\) and \(b\mid c\), then \(a\mid c\).<small>Example: \(3\mid6\) and \(6\mid24\), so \(3\mid24\).</small></dd>
+<dt id="t-DIC">Divisibility of Integer Combinations <span class="sf">DIC</span></dt><dd>If \(a\mid b\) and \(a\mid c\), then \(a\mid(bx+cy)\) for all integers \(x,y\). If \(a\) divides two numbers, it divides every combination of them.<small>Example: \(7\mid14\) and \(7\mid21\), so \(7\mid(5\cdot14-2\cdot21)\), which is 28.</small></dd>
+</dl></div>
+<div><h3>Induction and sums (Ch. 4)</h3>
+<dl class="nm">
+<dt id="t-POMI">Principle of Mathematical Induction <span class="sf">POMI</span></dt><dd>If \(P(1)\) is true, and \(P(k)\) implies \(P(k+1)\) for every \(k\ge1\), then \(P(n)\) is true for every \(n\in\N\). The starting point can be any integer.<small>Example: For \(1+2+\dots+n=\frac{n(n+1)}2\), check \(n=1\), then show that if it works for \(k\) it works for \(k+1\).</small></dd>
+<dt id="t-POSI">Principle of Strong Induction <span class="sf">POSI</span></dt><dd>Like regular induction, but in the inductive step you may assume \(P(1),\dots,P(k)\) all hold. Check as many base cases as the step reaches back.<small>Example: \(x_{k+1}=4x_k-3x_{k-1}\) uses the last two terms, so check \(n=1\) and \(n=2\).</small></dd>
+<dt id="t-PS">Properties of Summation <span class="sf">PS</span></dt><dd>Constants factor out of a sum, two sums over the same range add term by term, the index can be shifted, and a sum can be split, for example to peel off its last term.<small>Example: \(\sum_{i=1}^{n}(3i+2)=3\sum_{i=1}^{n}i+2n\).</small></dd>
+</dl></div>
+<div><h3>GCD and primes (Ch. 6)</h3>
+<dl class="nm">
+<dt id="t-DA">Division Algorithm <span class="sf">DA</span></dt><dd>For integers \(a\) and \(b&gt;0\) there are unique integers \(q,r\) with \(a=qb+r\) and \(0\le r&lt;b\).<small>Example: \(-17=5(-4)+3\), so the remainder is 3.</small></dd>
+<dt id="t-BBD">Bounds By Divisibility <span class="sf">BBD</span></dt><dd>If \(b\mid a\) and \(a\ne0\), then \(b\le|a|\). A divisor of a nonzero number is no bigger than it.<small>Example: If \(b\mid6\), then \(b\le6\).</small></dd>
+<dt id="t-GCD-WR">GCD With Remainders <span class="sf">GCD WR</span></dt><dd>If \(a=qb+r\), then \(\gcd(a,b)=\gcd(b,r)\). You can swap the bigger number for the remainder.<small>Example: \(286=2\cdot99+88\), so \(\gcd(286,99)=\gcd(99,88)\).</small></dd>
+<dt id="t-GCD-CT">GCD Characterization Theorem <span class="sf">GCD CT</span></dt><dd>If \(d\ge0\), \(d\mid a\), \(d\mid b\), and \(as+bt=d\) for some integers \(s,t\), then \(d=\gcd(a,b)\).<small>Example: 11 divides 286 and 99, and \(286(-1)+99(3)=11\), so \(\gcd(286,99)=11\).</small></dd>
+<dt id="t-BL">Bézout's Lemma <span class="sf">BL</span></dt><dd>For all integers \(a,b\) there are integers \(s,t\) with \(as+bt=\gcd(a,b)\).<small>Example: \(\gcd(10,6)=2\), and \(10(-1)+6(2)=2\).</small></dd>
+<dt id="t-EEA">Extended Euclidean Algorithm <span class="sf">EEA</span></dt><dd>The table method that finds \(\gcd(a,b)\) together with integers \(s,t\) such that \(as+bt=\gcd(a,b)\).</dd>
+<dt id="t-CDD-GCD">Common Divisor Divides GCD <span class="sf">CDD GCD</span></dt><dd>If \(c\mid a\) and \(c\mid b\), then \(c\mid\gcd(a,b)\).<small>Example: 6 divides 24 and 36, so 6 divides \(\gcd(24,36)=12\).</small></dd>
+<dt id="t-CCT">Coprimeness Characterization Theorem <span class="sf">CCT</span></dt><dd>\(\gcd(a,b)=1\) if and only if \(as+bt=1\) for some integers \(s,t\).<small>Example: \(8(2)+5(-3)=1\), so 8 and 5 are coprime.</small></dd>
+<dt id="t-CAD">Coprimeness and Divisibility <span class="sf">CAD</span></dt><dd>If \(c\mid ab\) and \(\gcd(a,c)=1\), then \(c\mid b\).<small>Example: If \(4\mid9b\), then \(4\mid b\), because \(\gcd(9,4)=1\).</small></dd>
+<dt id="t-DB-GCD">Division by the GCD <span class="sf">DB GCD</span></dt><dd>If \(a,b\) are not both \(0\) and \(d=\gcd(a,b)\), then \(\gcd\left(\frac ad,\frac bd\right)=1\).<small>Example: \(\gcd(12,18)=6\), and \(\gcd(2,3)=1\).</small></dd>
+<dt id="t-EL">Euclid's Lemma <span class="sf">EL</span></dt><dd>If a prime \(p\) divides \(ab\), then \(p\mid a\) or \(p\mid b\).<small>Example: If \(7\mid n^2\), then \(7\mid n\).</small></dd>
+<dt id="t-UFT">Unique Factorization Theorem <span class="sf">UFT</span></dt><dd>Every integer \(n&gt;1\) is a product of primes in exactly one way, apart from the order of the factors.<small>Example: \(60=2^2\cdot3\cdot5\), and no other set of primes multiplies to 60.</small></dd>
+<dt id="t-FPF">Finding a Prime Factor <span class="sf">FPF</span></dt><dd>Every integer \(n&gt;1\) is prime or has a prime factor \(p\le\sqrt n\). So to test whether \(n\) is prime, try only the primes up to \(\sqrt n\).<small>Example: \(\sqrt{97}&lt;10\), and 2, 3, 5, 7 don't divide 97, so 97 is prime.</small></dd>
+<dt id="t-DFPF">Divisors From Prime Factorization <span class="sf">DFPF</span></dt><dd>If \(n=p_1^{\alpha_1}\cdots p_k^{\alpha_k}\), its positive divisors are exactly the numbers \(p_1^{\beta_1}\cdots p_k^{\beta_k}\) with \(0\le\beta_i\le\alpha_i\).<small>Example: \(12=2^2\cdot3\), so its divisors are \(2^a3^b\) with \(a\le2\), \(b\le1\): 1, 2, 4, 3, 6, 12.</small></dd>
+<dt id="t-GCD-PF">GCD From Prime Factorization <span class="sf">GCD PF</span></dt><dd>Write \(a\) and \(b\) over the same primes. Then \(\gcd(a,b)\) takes each prime to the smaller of its two exponents.<small>Example: \(\gcd(2^3\cdot3,\ 2^2\cdot3^2)=2^2\cdot3=12\).</small></dd>
+</dl></div>
+<div><h3>Diophantine equations (Ch. 7)</h3>
+<dl class="nm">
+<dt id="t-LDET">Linear Diophantine Equation Theorem <span class="sf">LDET 1, LDET 2</span></dt><dd>Part 1: \(ax+by=c\) has an integer solution if and only if \(d=\gcd(a,b)\) divides \(c\). Part 2: if \((x_0,y_0)\) is one solution, all solutions are \(x=x_0+\frac bd n\), \(y=y_0-\frac ad n\) for \(n\in\Z\).<small>Example: \(10x+3y=46\) has the solution \((4,2)\), so all solutions are \(x=4+3n\), \(y=2-10n\).</small></dd>
+</dl></div>
+<div><h3>Congruences and \(\Z_m\) (Ch. 8)</h3>
+<dl class="nm">
+<dt id="t-CER">Congruence Is an Equivalence Relation <span class="sf">CER</span></dt><dd>Congruence mod \(m\) is reflexive (\(a\equiv a\)), symmetric (you can flip it) and transitive (you can chain it), so \(\equiv\) steps link up just like \(=\) steps.<small>Example: If \(a\equiv7\) and \(7\equiv2\pmod5\), then \(a\equiv2\pmod5\).</small></dd>
+<dt id="t-CAM">Congruence Add and Multiply <span class="sf">CAM</span></dt><dd>If \(a\equiv b\) and \(c\equiv d\pmod m\), then \(a+c\equiv b+d\) and \(ac\equiv bd\pmod m\), and the same for any number of terms.<small>Example: \(17\equiv2\) and \(44\equiv-1\pmod{15}\), so \(17\cdot44\equiv-2\pmod{15}\).</small></dd>
+<dt id="t-CP">Congruence Power <span class="sf">CP</span></dt><dd>If \(a\equiv b\pmod m\), then \(a^n\equiv b^n\pmod m\) for every \(n\in\N\).<small>Example: \(17\equiv2\), so \(17^4\equiv2^4=16\equiv1\pmod{15}\).</small></dd>
+<dt id="t-CD">Congruence Divide <span class="sf">CD</span></dt><dd>If \(ac\equiv bc\pmod m\) and \(\gcd(c,m)=1\), then \(a\equiv b\pmod m\). You may cancel \(c\) only when it is coprime to \(m\).<small>Example: \(3x\equiv12\pmod5\) gives \(x\equiv4\pmod5\), because \(\gcd(3,5)=1\).</small></dd>
+<dt id="t-CISR">Congruent Iff Same Remainder <span class="sf">CISR</span></dt><dd>\(a\equiv b\pmod m\) if and only if \(a\) and \(b\) leave the same remainder when divided by \(m\).<small>Example: 14 and 2 both leave remainder 2 when divided by 12, so \(14\equiv2\pmod{12}\).</small></dd>
+<dt id="t-CTR">Congruent To Remainder <span class="sf">CTR</span></dt><dd>If \(0\le b&lt;m\), then \(a\equiv b\pmod m\) if and only if \(b\) is the remainder when \(a\) is divided by \(m\).<small>Example: \(37\equiv2\pmod5\) and \(0\le2&lt;5\), so 37 leaves remainder 2.</small></dd>
+<dt id="t-LCT">Linear Congruence Theorem <span class="sf">LCT</span></dt><dd>\(ax\equiv c\pmod m\) has a solution if and only if \(d=\gcd(a,m)\) divides \(c\). Then the solutions are \(x\equiv x_0\pmod{m/d}\), which is \(d\) solutions mod \(m\).<small>Example: \(18x\equiv12\pmod{21}\): \(d=3\) divides 12, so there are 3 solutions, \(x\equiv3,10,17\).</small></dd>
+<dt id="t-MAT">Modular Arithmetic Theorem <span class="sf">MAT</span></dt><dd>\([a][x]=[c]\) in \(\Z_m\) has a solution if and only if \(d=\gcd(a,m)\) divides \(c\). Then it has exactly \(d\) solutions: \([x_0],[x_0+\frac md],\dots,[x_0+(d-1)\frac md]\).<small>Example: \([6][x]=[4]\) in \(\Z_{10}\): \(d=2\), so there are 2 solutions, \([4]\) and \([9]\).</small></dd>
+<dt id="t-INV-Zm">Inverses in \(\Z_m\) <span class="sf">INV</span></dt><dd>\([a]\) has a multiplicative inverse in \(\Z_m\) if and only if \(\gcd(a,m)=1\), and then the inverse is unique.<small>Example: In \(\Z_{10}\), \([3]^{-1}=[7]\) since \(3\cdot7=21\equiv1\). \([4]\) has none.</small></dd>
+<dt id="t-INV-Zp">Inverses in \(\Z_p\) <span class="sf">INV</span></dt><dd>If \(p\) is prime, every nonzero \([a]\) in \(\Z_p\) has a unique inverse.<small>Example: In \(\Z_5\), \([2]^{-1}=[3]\) and \([4]^{-1}=[4]\).</small></dd>
+<dt id="t-FLT">Fermat's Little Theorem <span class="sf">FLT</span></dt><dd>If \(p\) is prime and \(p\nmid a\), then \(a^{p-1}\equiv1\pmod p\).<small>Example: \(2^6=64=9\cdot7+1\), so \(2^6\equiv1\pmod7\).</small></dd>
+<dt id="t-CFLT">Corollary to Fermat's Little Theorem <span class="sf">CFLT</span></dt><dd>If \(p\) is prime, then \(a^p\equiv a\pmod p\) for every integer \(a\), including multiples of \(p\).<small>Example: \(3^5=243\equiv3\pmod5\).</small></dd>
+<dt id="t-CRT">Chinese Remainder Theorem <span class="sf">CRT</span></dt><dd>If \(\gcd(m_1,m_2)=1\), the pair \(n\equiv a_1\pmod{m_1}\), \(n\equiv a_2\pmod{m_2}\) has exactly one solution mod \(m_1m_2\).<small>Example: \(n\equiv2\pmod3\) and \(n\equiv3\pmod5\) together mean \(n\equiv8\pmod{15}\).</small></dd>
+<dt id="t-SMT">Splitting Modulus Theorem <span class="sf">SMT</span></dt><dd>If \(\gcd(m_1,m_2)=1\), then \(n\equiv a\pmod{m_1m_2}\) if and only if \(n\equiv a\pmod{m_1}\) and \(n\equiv a\pmod{m_2}\).<small>Example: \(n\equiv1\pmod{15}\) exactly when \(n\equiv1\pmod3\) and \(n\equiv1\pmod5\).</small></dd>
+</dl></div>
+<div><h3>RSA (Ch. 9)</h3>
+<dl class="nm">
+<dt id="t-RSA">RSA Works <span class="sf">RSA</span></dt><dd>If \(p\ne q\) are primes, \(n=pq\), \(ed\equiv1\pmod{(p-1)(q-1)}\) and \(0\le M&lt;n\), then decrypting \(C\equiv M^e\) gives the message back: \(C^d\equiv M\pmod n\). RSA, after Rivest, Shamir and Adleman, is also the name of the whole scheme.<small>Example: With \(n=143\), \(e=7\), \(d=103\): the message 9 becomes 48, and 48 decrypts to 9.</small></dd>
+</dl></div>
+<div><h3>Complex numbers and polynomials (Ch. 10)</h3>
+<dl class="nm">
+<dt id="t-PCJ">Properties of Conjugate <span class="sf">PCJ</span></dt><dd>\(\cj{\cj z}=z\), \(\cj{z+w}=\cj z+\cj w\), \(\cj{zw}=\cj z\,\cj w\), \(\cj{z/w}=\cj z/\cj w\), \(z+\cj z=2\operatorname{Re}(z)\) and \(z-\cj z=2i\operatorname{Im}(z)\).<small>Example: \(\cj{(1+2i)(3-i)}=(1-2i)(3+i)\).</small></dd>
+<dt id="t-PM">Properties of Modulus <span class="sf">PM</span></dt><dd>\(|z|=0\) only for \(z=0\), \(|\cj z|=|z|\), \(z\cj z=|z|^2\), \(|zw|=|z||w|\) and \(|z^{-1}|=|z|^{-1}\).<small>Example: \(|3+4i|=5\), so \(|(3+4i)^2|=25\).</small></dd>
+<dt id="t-TIQ">Triangle Inequality <span class="sf">TIQ</span></dt><dd>\(|z+w|\le|z|+|w|\) for all \(z,w\in\C\). One side of a triangle is never longer than the other two together.<small>Example: \(|3+4i|=5\le3+4\).</small></dd>
+<dt id="t-PMC">Polar Multiplication in \(\C\) <span class="sf">PMC</span></dt><dd>To multiply in polar form, multiply the lengths and add the angles: \(r_1(\cos\theta_1+i\sin\theta_1)\cdot r_2(\cos\theta_2+i\sin\theta_2)=r_1r_2(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2))\).<small>Example: Lengths 2 and 3 with angles \(\frac\pi6\) and \(\frac\pi3\) give length 6 and angle \(\frac\pi2\), which is \(6i\).</small></dd>
+<dt id="t-DMT">De Moivre's Theorem <span class="sf">DMT</span></dt><dd>\((\cos\theta+i\sin\theta)^n=\cos n\theta+i\sin n\theta\) for every integer \(n\). So a power raises the length to the \(n\) and multiplies the angle by \(n\).<small>Example: \(1+i\) has length \(\sqrt2\) and angle \(\frac\pi4\), so \((1+i)^8\) has length 16 and angle \(2\pi\): it's 16.</small></dd>
+<dt id="t-CNRT">Complex \(n\)-th Roots Theorem <span class="sf">CNRT</span></dt><dd>The \(n\) solutions of \(z^n=r(\cos\theta+i\sin\theta)\) are \(\sqrt[n]r\left(\cos\frac{\theta+2k\pi}n+i\sin\frac{\theta+2k\pi}n\right)\) for \(k=0,1,\dots,n-1\).<small>Example: \(z^3=8i\) has the 3 solutions \(\sqrt3+i\), \(-\sqrt3+i\) and \(-2i\).</small></dd>
+<dt id="t-QF">Quadratic Formula <span class="sf">QF</span></dt><dd>For complex \(a\ne0\), \(b\), \(c\), the solutions of \(az^2+bz+c=0\) are \(z=\frac{-b\pm w}{2a}\), where \(w\) is a solution of \(w^2=b^2-4ac\).<small>Example: \(z^2-4z+5=0\): \(w^2=-4\), so \(w=2i\) and \(z=2\pm i\).</small></dd>
+<dt id="t-FT">Factor Theorem <span class="sf">FT</span></dt><dd>\(x-c\) is a factor of the polynomial \(f(x)\) if and only if \(f(c)=0\).<small>Example: \(f(x)=x^2-5x+6\) has \(f(2)=0\), so \(x-2\) is a factor.</small></dd>
+<dt id="t-FTA">Fundamental Theorem of Algebra <span class="sf">FTA</span></dt><dd>Every complex polynomial of degree at least 1 has a complex root.<small>Example: \(x^2+1\) has no real root, but it has the complex roots \(\pm i\).</small></dd>
+<dt id="t-CPN">Complex Polynomials of Degree \(n\) Have \(n\) Roots <span class="sf">CPN</span></dt><dd>A complex polynomial of degree \(n\ge1\) factors as \(c(z-c_1)\cdots(z-c_n)\), so it has exactly \(n\) roots counted with repetition.<small>Example: \(z^4-1=(z-1)(z+1)(z-i)(z+i)\).</small></dd>
+<dt id="t-CJRT">Conjugate Roots Theorem <span class="sf">CJRT</span></dt><dd>If \(f(x)\) has real coefficients and \(c\) is a root, then \(\cj c\) is also a root. Together they give the real factor \((x-c)(x-\cj c)=x^2-2\operatorname{Re}(c)x+|c|^2\).<small>Example: If \(2+i\) is a root of a real polynomial, so is \(2-i\), and \(x^2-4x+5\) is a factor.</small></dd>
+<dt id="t-RFRP">Real Factors of Real Polynomials <span class="sf">RFRP</span></dt><dd>Every real polynomial of positive degree is a product of real linear and real quadratic factors.<small>Example: \(x^4-1=(x-1)(x+1)(x^2+1)\).</small></dd>
+</dl></div>
+<!-- /gen -->
+</div>
+</section>
+
 <!-- ============ DOWNLOADS ============ -->
 <section class="dls" id="problems">
 <h2>Problems and answers</h2>
-<p class="meta">Every problem from the assignments, extra practice, sample quizzes, both midterms and all three sample finals, with their original labels (like EP8.R6 or SF2.Q17). The answers match label for label. Assignment W0 (course logistics) is left out. The hard set on 10.4–10.8 (labels HC) was written for this guide, and its answers were checked by computer.</p>
+<p class="meta">Every problem from the assignments, extra practice, sample quizzes, both midterms and all three sample finals, with their original labels (like EP8.R6 or SF2.Q17). The answers match label for label. Assignment W0 (course logistics) is left out. The hard set on 10.4–10.8 (labels HC) was written for this guide, and its answers were checked by computer. Each topic's problem sheet starts with the words and symbols it uses, and each answer sheet lists the theorems it cites.</p>
 <div class="cols">
 <div>
 <h3>By topic</h3>
@@ -690,7 +1104,7 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 <div><span>The greatest common divisor<small>Extra practice 5, sample quiz 5</small></span><span class="pills"><a href="downloads/04-gcd-problems.pdf" download>Problems</a><a href="downloads/04-gcd-answers.pdf" download>Answers</a></span></div>
 <div><span>Primes and linear Diophantine equations<small>Extra practice 6, sample quiz 6</small></span><span class="pills"><a href="downloads/05-primes-and-lde-problems.pdf" download>Problems</a><a href="downloads/05-primes-and-lde-answers.pdf" download>Answers</a></span></div>
 <div><span>Congruences<small>Extra practice 7, sample quiz 7</small></span><span class="pills"><a href="downloads/06-congruences-problems.pdf" download>Problems</a><a href="downloads/06-congruences-answers.pdf" download>Answers</a></span></div>
-<div><span>ℤ<sub>m</sub>, inverses, FLT and CRT<small>Extra practice 8, sample quiz 8</small></span><span class="pills"><a href="downloads/07-zm-flt-crt-problems.pdf" download>Problems</a><a href="downloads/07-zm-flt-crt-answers.pdf" download>Answers</a></span></div>
+<div><span>ℤ<sub>m</sub>, inverses, Fermat's Little Theorem and the Chinese Remainder Theorem<small>Extra practice 8, sample quiz 8</small></span><span class="pills"><a href="downloads/07-zm-flt-crt-problems.pdf" download>Problems</a><a href="downloads/07-zm-flt-crt-answers.pdf" download>Answers</a></span></div>
 <div><span>Splitting the modulus and RSA<small>Extra practice 9, sample quiz 9</small></span><span class="pills"><a href="downloads/08-smt-and-rsa-problems.pdf" download>Problems</a><a href="downloads/08-smt-and-rsa-answers.pdf" download>Answers</a></span></div>
 <div><span>Complex numbers<small>Extra practice 10, sample quiz 10</small></span><span class="pills"><a href="downloads/09-complex-numbers-problems.pdf" download>Problems</a><a href="downloads/09-complex-numbers-answers.pdf" download>Answers</a></span></div>
 <div><span>Complex numbers II: the hard stuff<small>Ch. 10.4–10.8 · 35 problems written for this guide</small></span><span class="pills"><a href="downloads/10-complex-hard-problems.pdf" download>Problems</a><a href="downloads/10-complex-hard-answers.pdf" download>Answers</a></span></div>
@@ -708,15 +1122,17 @@ svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
 </div>
 <h3>Everything in one file</h3>
 <div class="dlist">
-<div><span>Condensed study guide<small>9 pages</small></span><span class="pills"><a href="downloads/study-guide.pdf" download>Download</a></span></div>
-<div><span>All problems<small>18 pages</small></span><span class="pills"><a href="downloads/all-problems.pdf" download>Download</a></span></div>
-<div><span>All answers<small>18 pages</small></span><span class="pills"><a href="downloads/all-answers.pdf" download>Download</a></span></div>
+<div><span>Condensed study guide<small>17 pages</small></span><span class="pills"><a href="downloads/study-guide.pdf" download>Download</a></span></div>
+<div><span>All problems<small>22 pages</small></span><span class="pills"><a href="downloads/all-problems.pdf" download>Download</a></span></div>
+<div><span>All answers<small>20 pages</small></span><span class="pills"><a href="downloads/all-answers.pdf" download>Download</a></span></div>
 </div>
 </div>
 </div>
 </section>
 
 </main>
+
+<div id="pop" popover role="dialog" aria-label="Definition"></div>
 
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -842,7 +1258,7 @@ run('dom',()=>{
   (m===1?[b1]:[b1,b2]).forEach((on,i)=>{if(on)s+=`<text class="bl" x="${x0+i*gap+dw/2}" y="${base+40}" text-anchor="middle">base</text>`});
   s+=`<text class="mt" x="${x0+N*gap-8}" y="${base-6}">…</text>`;
   sv.innerHTML=s};
- const msg=n=>{if(n===N)return m===1?'All of them fall. Base case plus inductive step gives P(n) for every n ≥ 1: that is POMI.':'All of them fall. Each domino needed the two before it, so you needed two base cases: that is POSI.';
+ const msg=n=>{if(n===N)return m===1?'All of them fall. Base case plus inductive step gives P(n) for every n ≥ 1: that is the Principle of Mathematical Induction (POMI).':'All of them fall. Each domino needed the two before it, so you needed two base cases: that is the Principle of Strong Induction (POSI).';
   if(!n)return st?'Nothing falls. The step promises “if k falls, so does k + 1”, but nobody knocked over the first one. No base case, no proof.':'Nothing falls.';
   if(!st)return'Only the base case'+(n>1?'s fall':' falls')+'. Without the inductive step nothing carries forward.';
   return'The chain stops early: domino 3 needs both 1 and 2 down. A recurrence that looks back two steps needs two base cases.'};
@@ -890,7 +1306,7 @@ run('lde',()=>{
   h+=`<line x1="0" x2="${S}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${S}" stroke="var(--mute)"/>`;
   for(let i=-Math.floor(R/tk)*tk;i<=R;i+=tk)if(i)h+=`<text class="mt" x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${f(i)}</text><text class="mt" x="${X(0)-5}" y="${Y(i)+4}" text-anchor="end">${f(i)}</text>`;
   h+=`<line x1="${X(-R)}" y1="${Y((c+a*R)/b)}" x2="${X(R)}" y2="${Y((c-a*R)/b)}" stroke="var(--ink)" stroke-width="1.5"/>`;
-  if(!ok){sv.innerHTML=h;o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∤ ${f(c)}, so there are <b>no integer solutions</b> (LDET 1). The line misses every lattice point.`;return}
+  if(!ok){sv.innerHTML=h;o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∤ ${f(c)}, so there are <b>no integer solutions</b> (Linear Diophantine Equation Theorem, Part 1). The line misses every point with integer coordinates.`;return}
   const k=c/d,x0=s*k,y0=t*k,dx=b/d,dy=-a/d,xs=mod(x0,Math.abs(dx)),ys=y0+dy*((xs-x0)/dx),P=[];
   for(let n=-700;n<=700;n++){const x=xs+dx*n,y=ys+dy*n;if(Math.abs(x)<=R&&Math.abs(y)<=R)P.push([x,y])}
   const NN=P.filter(([x,y])=>x>=0&&y>=0);
@@ -899,7 +1315,7 @@ run('lde',()=>{
   h+=NN.slice(0,6).map(([x,y])=>`<text x="${X(x)+10}" y="${Y(y)-8}" style="font-weight:600">(${f(x)}, ${f(y)})</text>`).join('');
   sv.innerHTML=h;
   const nn=a*b>0?(NN.length?`Non-negative solutions: <b>${NN.map(([x,y])=>`(${f(x)}, ${f(y)})`).join(', ')}</b>.`:'No solution has both x ≥ 0 and y ≥ 0.'):'Infinitely many solutions have x, y ≥ 0: the line climbs through the shaded quadrant forever.';
-  o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∣ ${f(c)}, so solutions exist (LDET 1). One solution: x = ${f(xs)}, y = ${f(ys)}.<br>All solutions (LDET 2): <b>x = ${lin(xs,dx)}, y = ${lin(ys,dy)}</b>, n ∈ ℤ. Neighbouring dots are one step of (${f(dx)}, ${f(dy)}) apart (orange arrow).<br>${nn}`};
+  o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∣ ${f(c)}, so solutions exist (Linear Diophantine Equation Theorem, Part 1). One solution: x = ${f(xs)}, y = ${f(ys)}.<br>All solutions (Part 2): <b>x = ${lin(xs,dx)}, y = ${lin(ys,dy)}</b>, n ∈ ℤ. Neighbouring dots are one step of (${f(dx)}, ${f(dy)}) apart (orange arrow).<br>${nn}`};
  [ia,ib,ic].forEach(e=>e.addEventListener('input',draw));sv._d=draw;RO.observe(sv);draw();
 });
 
@@ -931,7 +1347,7 @@ run('zm',()=>{
   gv.innerHTML=h;
   const d=gcd(sa,m),X=[];for(let x=0;x<m;x++)if(sa*x%m===sc)X.push(x);
   let t=`<b>[${sa}][x] = [${sc}]</b> in ℤ${sub(m)}: gcd(${sa}, ${m}) = ${d}. `;
-  t+=sc%d?`${d} ∤ ${sc}, so there is no solution: row ${sa} never shows ${sc} (MAT).`:`${d} ∣ ${sc}, so there ${d>1?'are exactly '+d+' solutions':'is exactly 1 solution'}: x ∈ {${X.map(x=>'['+x+']').join(', ')}} (ringed; MAT).`;
+  t+=sc%d?`${d} ∤ ${sc}, so there is no solution: row ${sa} never shows ${sc} (Modular Arithmetic Theorem).`:`${d} ∣ ${sc}, so there ${d>1?'are exactly '+d+' solutions':'is exactly 1 solution'}: x ∈ {${X.map(x=>'['+x+']').join(', ')}} (ringed). That is the Modular Arithmetic Theorem.`;
   t+=`<br>${gcd(sa,m)===1?`[${sa}] has an inverse: [${sa}]⁻¹ = [${(()=>{for(let x=0;x<m;x++)if(sa*x%m===1)return x})()}].`:`[${sa}] has no inverse, since gcd(${sa}, ${m}) ≠ 1.`}`;
   const noInv=[];for(let a=1;a<m;a++)if(gcd(a,m)!==1)noInv.push(a);
   t+='<br>'+(prime(m)?`${m} is prime, so every nonzero row contains a 1 (every [a] ≠ [0] has an inverse).`:`Rows with no 1 (no inverse): ${noInv.join(', ')}. Each shares a factor with ${m}, and the orange 0s are products of nonzero classes that give [0].`);
@@ -952,9 +1368,9 @@ run('flt',()=>{
   if(ar){let v=1;do{vis.add(v);const w=v*ar%p;if(v!==w){const[x1,y1]=pos(v),[x2,y2]=pos(w),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;s+=`<line x1="${x1+ux*nr}" y1="${y1+uy*nr}" x2="${x2-ux*(nr+2)}" y2="${y2-uy*(nr+2)}" stroke="var(--acc)" stroke-width="1.6" marker-end="url(#fah)"/>`}v=w;ord++}while(v!==1&&ord<p)}
   for(let v=1;v<p;v++){const[x,y]=pos(v),one=v===1&&vis.has(1);s+=`<circle cx="${x}" cy="${y}" r="${nr}" fill="${one?'var(--acc)':vis.has(v)?'var(--acc2)':'var(--bg)'}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${Math.min(13,nr*1.05)}px;fill:${one?'var(--on)':'var(--ink)'}">${v}</text>`}
   sv.innerHTML=s;
-  if(!ar){o.innerHTML=`${p} ∣ ${f(a)}, so FLT does not apply: every positive power is 0 mod ${p}. Always check p ∤ a first.`;return}
+  if(!ar){o.innerHTML=`${p} ∣ ${f(a)}, so Fermat's Little Theorem does not apply: every positive power is 0 mod ${p}. Always check p ∤ a first.`;return}
   const e=N%(p-1),r=pm(a,N,p);
-  o.innerHTML=`${a===ar?'':`${f(a)} ≡ ${ar} (mod ${p}). `}Powers of ${ar} repeat every ${ord} step${ord>1?'s':''}${ord===p-1?', visiting every nonzero class':`, and ${ord} divides p − 1 = ${p-1}`}. Either way <b>${ar}${sup(p-1)} ≡ 1 (mod ${p})</b>: that is FLT.<br>So exponents only matter mod ${p-1}: ${N} = ${Math.floor(N/(p-1))} · ${p-1} + ${e}, giving ${ar}${sup(N)} ≡ ${ar}${sup(e)} ≡ <b>${r}</b> (mod ${p}).`};
+  o.innerHTML=`${a===ar?'':`${f(a)} ≡ ${ar} (mod ${p}). `}Powers of ${ar} repeat every ${ord} step${ord>1?'s':''}${ord===p-1?', visiting every nonzero class':`, and ${ord} divides p − 1 = ${p-1}`}. Either way <b>${ar}${sup(p-1)} ≡ 1 (mod ${p})</b>: that is Fermat's Little Theorem.<br>So exponents only matter mod ${p-1}: ${N} = ${Math.floor(N/(p-1))} · ${p-1} + ${e}, giving ${ar}${sup(N)} ≡ ${ar}${sup(e)} ≡ <b>${r}</b> (mod ${p}).`};
  [ip,ia,iN].forEach(e=>e.addEventListener('input',draw));draw();
 });
 
@@ -968,7 +1384,7 @@ run('crt',()=>{
   for(let i=0;i<m1;i++){h+=`<span class="hd">${i}</span>`;for(let j=0;j<m2;j++){const n=at[i+','+j],reach=(i-j)%d===0;h+=`<button class="${i===s1&&j===s2?'sel':n!==undefined?'lit':!reach?'empty':''}" data-i="${i}" data-j="${j}" aria-label="n ≡ ${i} mod ${m1}, n ≡ ${j} mod ${m2}">${n??''}</button>`}}
   gv.innerHTML=h;
   let n=-1;for(let v=0;v<L;v++)if(v%m1===s1&&v%m2===s2){n=v;break}
-  if(d===1){let k=0;while((s1+m1*k)%m2!==s2)k++;o.innerHTML=`n ≡ ${s1} (mod ${m1}) and n ≡ ${s2} (mod ${m2}). Write n = ${s1} + ${m1}k; then ${s1} + ${m1}k ≡ ${s2} (mod ${m2}) gives k ≡ ${k}, so <b>n ≡ ${n} (mod ${m1*m2})</b>.<br>gcd(${m1}, ${m2}) = 1, so every cell gets exactly one number: that is CRT.`}
+  if(d===1){let k=0;while((s1+m1*k)%m2!==s2)k++;o.innerHTML=`n ≡ ${s1} (mod ${m1}) and n ≡ ${s2} (mod ${m2}). Write n = ${s1} + ${m1}k; then ${s1} + ${m1}k ≡ ${s2} (mod ${m2}) gives k ≡ ${k}, so <b>n ≡ ${n} (mod ${m1*m2})</b>.<br>gcd(${m1}, ${m2}) = 1, so every cell gets exactly one number: that is the Chinese Remainder Theorem.`}
   else if(n<0)o.innerHTML=`gcd(${m1}, ${m2}) = ${d} and ${d} ∤ (${s1} − ${s2}), so this system has <b>no solution</b> (hatched cells). Moduli that share a factor only ever reach ${L} of the ${m1*m2} cells.`;
   else o.innerHTML=`n ≡ ${n} (mod ${L}). The moduli share the factor ${d}, so the answer is only unique mod lcm(${m1}, ${m2}) = ${L}, not mod ${m1*m2}. ${m1*m2-L} cells are never reached.`};
  gv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s1=+b.dataset.i;s2=+b.dataset.j;draw()});
@@ -989,7 +1405,7 @@ run('rsa',()=>{
   iM.max=n-1;const M=val(iM,0,n-1,9),[,s]=ext(e,ph),d=mod(s,ph),k=(e*d-1)/ph,C=pm(M,e,n),R=pm(C,d,n);
   fl.innerHTML=`<div class="tok"><small>message M</small><b>${M}</b></div><div class="arr">lock: M<sup>e</sup> mod n<br>public (${e}, ${n})</div><div class="tok k"><small>ciphertext C</small><b>${C}</b></div><div class="arr">unlock: C<sup>d</sup> mod n<br>private (${d}, ${n})</div><div class="tok"><small>decrypted R</small><b>${R}</b></div>`;
   const cp=C%p,cq=C%q,dp=d%(p-1),dq=d%(q-1),rp=cp?pm(cp,dp,p):0,rq=cq?pm(cq,dq,q):0;
-  o.innerHTML=`n = p · q = ${n}, φ = (p − 1)(q − 1) = ${ph}.<br>d = e⁻¹ mod φ = <b>${d}</b>, because ${e} · ${d} = ${e*d} = ${k} · ${ph} + 1.<br>Encrypt: C = ${M}<sup>${e}</sup> mod ${n} = <b>${C}</b>. Decrypt: ${C}<sup>${d}</sup> mod ${n} = <b>${R}</b>${R===M?', the original message':''}.<br>By hand, the owner splits the modulus: mod ${p}, C ≡ ${cp} and d ≡ ${dp} (mod ${p-1}), so C<sup>d</sup> ≡ ${cp}<sup>${dp}</sup> ≡ ${rp}. Mod ${q}, C ≡ ${cq} and d ≡ ${dq} (mod ${q-1}), so C<sup>d</sup> ≡ ${cq}<sup>${dq}</sup> ≡ ${rq}. CRT puts ${rp} and ${rq} back together as ${R}.`};
+  o.innerHTML=`n = p · q = ${n}, φ = (p − 1)(q − 1) = ${ph}.<br>d = e⁻¹ mod φ = <b>${d}</b>, because ${e} · ${d} = ${e*d} = ${k} · ${ph} + 1.<br>Encrypt: C = ${M}<sup>${e}</sup> mod ${n} = <b>${C}</b>. Decrypt: ${C}<sup>${d}</sup> mod ${n} = <b>${R}</b>${R===M?', the original message':''}.<br>By hand, the owner splits the modulus: mod ${p}, C ≡ ${cp} and d ≡ ${dp} (mod ${p-1}), so C<sup>d</sup> ≡ ${cp}<sup>${dp}</sup> ≡ ${rp}. Mod ${q}, C ≡ ${cq} and d ≡ ${dq} (mod ${q-1}), so C<sup>d</sup> ≡ ${cq}<sup>${dq}</sup> ≡ ${rq}. The Chinese Remainder Theorem puts ${rp} and ${rq} back together as ${R}.`};
  [ip,iq,ie,iM].forEach(e=>e.addEventListener('input',draw));draw();
 });
 
@@ -1009,7 +1425,7 @@ run('cx',()=>{
    t=`${Z}<br>w = ${cx(wx,wy)} = ${md(wx,wy)} cis ${ang(aw)}<br><b>z · w = ${cx(rx,ry)} = ${md(rx,ry)} cis ${ang(ar)}</b>${Math.max(Math.abs(rx),Math.abs(ry))>R?' (off the plane)':''}<br>Lengths multiply: ${dec(Math.hypot(zx,zy))} × ${dec(Math.hypot(wx,wy))} = ${dec(Math.hypot(rx,ry))}. Angles add (the three arcs).`}
   else if(mode==='add'){const rx=zx+wx,ry=zy+wy;
    h+=`<line x1="${X(zx)}" y1="${Y(zy)}" x2="${X(rx)}" y2="${Y(ry)}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${X(wx)}" y1="${Y(wy)}" x2="${X(rx)}" y2="${Y(ry)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`+seg(zx,zy,'var(--acc)')+seg(wx,wy,'var(--mute)')+seg(rx,ry,'var(--warn)')+pt(rx,ry,'var(--warn)','z+w');
-   t=`<b>z + w = ${cx(rx,ry)}</b>${Math.max(Math.abs(rx),Math.abs(ry))>R?' (off the plane)':''}: add like arrows, tip to tail.<br>TIQ: |z + w| = ${dec(Math.hypot(rx,ry))} ≤ |z| + |w| = ${dec(Math.hypot(zx,zy)+Math.hypot(wx,wy))}.`}
+   t=`<b>z + w = ${cx(rx,ry)}</b>${Math.max(Math.abs(rx),Math.abs(ry))>R?' (off the plane)':''}: add like arrows, tip to tail.<br>Triangle Inequality: |z + w| = ${dec(Math.hypot(rx,ry))} ≤ |z| + |w| = ${dec(Math.hypot(zx,zy)+Math.hypot(wx,wy))}.`}
   else if(mode==='conj'){h+=`<line x1="${X(zx)}" y1="${Y(zy)}" x2="${X(zx)}" y2="${Y(-zy)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`+seg(zx,zy,'var(--acc)')+seg(zx,-zy,'var(--warn)')+pt(zx,-zy,'var(--warn)','z̄');
    t=`${Z}<br><b>z̄ = ${cx(zx,-zy)}</b>: reflect z in the real axis. Same length, angle −θ.<br>z · z̄ = |z|² = ${dec(zx*zx+zy*zy)}, always real. That's why you multiply by the conjugate to divide.`}
   else{const q=zx*zx+zy*zy;if(!q){t='z = 0 has no inverse.';h+=seg(zx,zy,'var(--acc)')}else{const rx=zx/q,ry=-zy/q;h+=seg(zx,zy,'var(--acc)')+seg(rx,ry,'var(--warn)')+pt(rx,ry,'var(--warn)','1/z');t=`${Z}<br><b>1/z = z̄ / |z|² = ${cx(rx,ry)}</b>: length 1/|z| = ${dec(1/Math.sqrt(q))}, angle −θ. Inside the unit circle if |z| &gt; 1.`}}
@@ -1043,7 +1459,41 @@ run('ck',()=>{const bx=[...document.querySelectorAll('.ck input')];try{const s=J
  $('#k-r').addEventListener('click',()=>{bx.forEach(b=>b.checked=false);save()})});
 
 /* ---------- Math typesetting ---------- */
-addEventListener('DOMContentLoaded',()=>{window.renderMathInElement?.(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\N':'\\mathbb{N}','\\Z':'\\mathbb{Z}','\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\cis':'\\operatorname{cis}','\\cj':'\\overline{#1}'},throwOnError:false,ignoredClasses:['flow','out','qg','qs','zt','cg','chips']})});
+addEventListener('DOMContentLoaded',()=>{window.renderMathInElement?.(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\N':'\\mathbb{N}','\\Q':'\\mathbb{Q}','\\Z':'\\mathbb{Z}','\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\cis':'\\operatorname{cis}','\\cj':'\\overline{#1}'},throwOnError:false,ignoredClasses:['flow','out','qg','qs','zt','cg','chips']})});
+/* ---------- Tap a word or a theorem name to see what it means ---------- */
+addEventListener('DOMContentLoaded',()=>run('terms',()=>{
+ const W={"open": ["open sentences?"], "quantifier": ["quantifiers?"], "domain": ["domains?"], "implication": ["implications?"], "negation": ["negations?"], "equiv": ["logically equivalent"], "counterexample": ["counterexamples?"], "combination": ["integer combinations?"], "parity": ["parity"], "arbitrary": ["arbitrary"], "contrapositive": ["contrapositive"], "contradiction": ["contradiction"], "rational": ["irrational", "rational"], "theorem": ["corollary", "lemma"], "complement": ["complement"], "subset": ["subsets?"], "proper": ["proper subset"], "disjoint": ["disjoint"], "recurrence": ["recurrences?"], "base": ["base cases?"], "ih": ["inductive hypothesis", "IH"], "step": ["inductive step"], "lhs": ["LHS", "RHS"], "quotient": ["quotient"], "coprime": ["coprime"], "st": ["certificate"], "prime": ["primes?", "composite"], "factorization": ["prime factorizations?"], "lcm": ["lcm"], "square": ["perfect squares?"], "lde": ["linear Diophantine equations?"], "particular": ["particular solution"], "lincong": ["linear congruences?"], "class": ["congruence class(?:es)?", "class(?:es)?"], "inverse": ["inverses?"], "standard": ["standard form"], "conjugate": ["conjugates?"], "imag": ["purely imaginary"], "polar": ["polar form"], "polynomial": ["polynomials?"], "degree": ["degree"], "disc": ["discriminant"], "irreducible": ["irreducible"]};
+ const T={"TD": ["Transitivity of Divisibility", "TD"], "DIC": ["Divisibility of Integer Combinations", "DIC"], "POMI": ["Principle of Mathematical Induction", "POMI"], "POSI": ["Principle of Strong Induction", "POSI"], "PS": ["Properties of Summation", "PS"], "DA": ["Division Algorithm", "DA"], "BBD": ["Bounds By Divisibility", "BBD"], "GCD-WR": ["GCD With Remainders", "GCD WR"], "GCD-CT": ["GCD Characterization Theorem", "GCD CT"], "BL": ["Bézout's Lemma", "BL"], "EEA": ["Extended Euclidean Algorithm", "EEA"], "CDD-GCD": ["Common Divisor Divides GCD", "CDD GCD", "CDDGCD"], "CCT": ["Coprimeness Characterization Theorem", "CCT"], "CAD": ["Coprimeness and Divisibility", "CAD"], "DB-GCD": ["Division by the GCD", "DB GCD"], "EL": ["Euclid's Lemma", "EL"], "UFT": ["Unique Factorization Theorem", "UFT"], "FPF": ["Finding a Prime Factor", "FPF"], "DFPF": ["Divisors From Prime Factorization", "DFPF"], "GCD-PF": ["GCD From Prime Factorization", "GCD PF"], "LDET": ["Linear Diophantine Equation Theorem", "LDET 1", "LDET 2"], "CER": ["Congruence Is an Equivalence Relation", "CER"], "CAM": ["Congruence Add and Multiply", "CAM"], "CP": ["Congruence Power", "CP"], "CD": ["Congruence Divide", "CD"], "CISR": ["Congruent Iff Same Remainder", "CISR"], "CTR": ["Congruent To Remainder", "CTR"], "LCT": ["Linear Congruence Theorem", "LCT"], "MAT": ["Modular Arithmetic Theorem", "MAT"], "FLT": ["Fermat's Little Theorem", "FLT"], "CFLT": ["Corollary to Fermat's Little Theorem", "CFLT"], "CRT": ["Chinese Remainder Theorem", "CRT"], "SMT": ["Splitting Modulus Theorem", "SMT"], "PCJ": ["Properties of Conjugate", "PCJ"], "PM": ["Properties of Modulus", "PM"], "TIQ": ["Triangle Inequality", "TIQ"], "PMC": ["PMC"], "DMT": ["De Moivre's Theorem", "DMT"], "CNRT": ["CNRT"], "QF": ["Quadratic Formula", "QF"], "FT": ["Factor Theorem", "FT"], "FTA": ["Fundamental Theorem of Algebra", "FTA"], "CPN": ["CPN"], "CJRT": ["Conjugate Roots Theorem", "CJRT"], "RFRP": ["Real Factors of Real Polynomials", "RFRP"]};
+ const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/'/g,"['’]"),L=[];
+ for(const[k,v]of Object.entries(T))for(const t of v)L.push([esc(t),'t-'+k,t.length,/^[A-Z ]+[12]?$/.test(t)?'':'i']);
+ for(const[k,v]of Object.entries(W))for(const t of v)L.push([t,'w-'+k,t.length,/^[A-Z]+$/.test(t)?'':'i']);
+ L.sort((a,b)=>b[2]-a[2]);
+ const all=new RegExp('(?<![\\w-])(?:'+L.map(l=>l[0]).join('|')+')(?![\\w-])','gi');
+ const one=L.map(([p,k,,f])=>[new RegExp('^(?:'+p+')$',f),k]);
+ const skip='.katex,a,button,h2,h3,dt,.wd,.sy,.nm,.out,.lab,.meta,svg,script,label:not(.ck label)';
+ document.querySelectorAll('.ch').forEach(ch=>{
+  const seen=new Set(),w=document.createTreeWalker(ch,NodeFilter.SHOW_TEXT),nodes=[];
+  while(w.nextNode())if(!w.currentNode.parentElement.closest(skip))nodes.push(w.currentNode);
+  for(const n of nodes){
+   const t=n.data,fr=document.createDocumentFragment();let at=0;
+   for(const m of t.matchAll(all)){
+    const k=one.find(([r])=>r.test(m[0]))?.[1];
+    if(!k||seen.has(k)||!document.getElementById(k))continue;
+    seen.add(k);const b=document.createElement('span');b.role='button';b.tabIndex=0;b.className='term';b.dataset.w=k;b.textContent=m[0];
+    fr.append(t.slice(at,m.index),b);at=m.index+m[0].length}
+   if(at){fr.append(t.slice(at));n.replaceWith(fr)}}});
+ const pop=$('#pop');let from=null;
+ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches?.('.term')){e.preventDefault();e.target.click()}});
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('.term');if(!b)return;
+  const id=b.dataset.w,dt=document.getElementById(id)||document.getElementById('w-'+id);if(!dt)return;
+  const h=document.createElement('b'),d=document.createElement('div');
+  h.append(...dt.cloneNode(true).childNodes);d.append(...dt.nextElementSibling.cloneNode(true).childNodes);
+  pop.replaceChildren(h,d);from=b;pop.showPopover?.();
+  const r=b.getClientRects()[0],x=Math.max(16,Math.min(r.left,document.documentElement.clientWidth-pop.offsetWidth-16));
+  const up=r.bottom+10+pop.offsetHeight>innerHeight&&r.top-10-pop.offsetHeight>0;
+  pop.style.left=x+scrollX+'px';pop.style.top=(up?r.top-8-pop.offsetHeight:r.bottom+8)+scrollY+'px'});
+}));
 }
 </script>
 </body>
