@@ -39,6 +39,11 @@
       "source": "/myroom",
       "destination": "/myroom/",
       "permanent": false
+    },
+    {
+      "source": "/math135study",
+      "destination": "/math135study/",
+      "permanent": false
     }
   ],
   "headers": [
@@ -89,6 +94,15 @@
     },
     {
       "source": "/myroom/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/math135study/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

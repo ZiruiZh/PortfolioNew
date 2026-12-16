@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MATH 135 final prep</title>
+<meta name="claude:search" content="An interactive study guide for an introductory algebra and proofs course: logic, proof methods, sets, induction, gcd, linear Diophantine equations, congruences, Fermat's little theorem, the Chinese remainder theorem, RSA and complex numbers. Each chapter pairs condensed notes and answer templates with a hands-on demo such as a Venn diagram, falling dominoes, a modular clock or a draggable complex plane. Clean white page with one blue accent; practice problems and answers download as PDFs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1013);--ink:light-dark(#111216,#ececef);--mute:light-dark(#5f626b,#9c9fa8);
+--line:light-dark(#e3e4e8,#2a2c33);--panel:light-dark(#f4f5f7,#17181d);--chip:light-dark(#e6e7ec,#2a2c33);
+--acc:light-dark(#2347ff,#8ea3ff);--acc2:light-dark(#dfe5ff,#232c55);--on:light-dark(#fff,#0f1013);
+--warn:light-dark(#cf4310,#ff905f);--warn2:light-dark(#fde5da,#4a2619)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+main{max-width:1200px;margin:0 auto;padding:clamp(28px,6vw,72px) max(4vw,16px) 96px}
+a{color:var(--acc);text-underline-offset:3px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:5px 0}
+b,strong{font-weight:600}
+sub,sup{line-height:0}
+.lede{font-size:clamp(28px,3.8vw,42px);line-height:1.08;letter-spacing:-.022em;font-weight:650;max-width:20ch;margin:0 0 30px}
+.sub{color:var(--mute);max-width:64ch;margin:22px 0 0}
+.bars{display:grid;gap:10px;max-width:780px}
+.bar{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bar>span{color:var(--mute)}
+.seg,.keys{display:flex}
+.seg{height:36px;border-radius:8px;overflow:hidden}
+.seg i{font-style:normal;display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.keys span{padding:0 10px;font-size:13px;line-height:1.25;color:var(--mute)}
+.s1{background:var(--chip)}.s2{background:var(--acc2);color:var(--acc)}.s3{background:var(--acc);color:var(--on)}
+.toc{display:flex;flex-wrap:wrap;gap:2px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:15px}
+.toc li{margin:0}
+.toc a{color:var(--ink);text-decoration:none;display:inline-block;padding:8px 0}
+.toc a:hover{color:var(--acc)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.pills a{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14.5px}
+.pills a:hover{background:var(--acc);color:var(--on)}
+.ch{display:grid;gap:28px 56px;padding:64px 0;border-top:1px solid var(--line)}
+.top+.ch{margin-top:56px}
+@media(min-width:1000px){.ch{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}.demo{position:sticky;top:20px;align-self:start}}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.05;letter-spacing:-.02em;font-weight:650;margin:0 0 8px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 22px}
+h3{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 8px}
+h3.pic{color:var(--acc)}h3.trap{color:var(--warn)}
+.trap+ul li::marker{color:var(--warn)}
+.tpl{background:var(--panel);border-radius:12px;padding:16px 18px;margin:0 0 12px}
+.tpl>:last-child{margin-bottom:0}
+.eq{list-style:none;padding:0}
+.eq li{display:flex;flex-wrap:wrap;gap:2px 14px;justify-content:space-between;align-items:baseline}
+.eq span{color:var(--mute);font-size:14px}
+.scroll{overflow-x:auto;margin:0 0 12px}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{font-weight:600}
+td.hot{color:var(--warn);font-weight:700}
+.dl{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px 18px;margin:0 0 12px}
+.dl dt{color:var(--mute)}.dl dd{margin:0}
+@media(max-width:560px){.dl{grid-template-columns:minmax(0,1fr);gap:2px}.dl dd{margin-bottom:10px}}
+.katex{font-size:1.03em}
+.katex-display{margin:14px 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.demo{background:var(--panel);border-radius:16px;padding:clamp(16px,2.6vw,28px)}
+.lab{font-size:14.5px;color:var(--mute);margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 14px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:15px;cursor:pointer}
+button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+label{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+input[type=number],select{font-size:16px;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]{width:5.6em}
+input[type=range]{accent-color:var(--acc);min-height:44px;width:min(200px,100%)}
+output{color:var(--ink);font-weight:600;min-width:1.6em}
+.out{font-size:15.5px;margin:14px 0 0}
+.out b{color:var(--acc)}
+svg{display:block;max-width:100%}
+svg text{fill:var(--ink);font:13px Inter,system-ui,sans-serif}
+svg .mt{fill:var(--mute);font-size:12px}
+.plane{width:100%;max-width:440px;aspect-ratio:1;margin:0 auto;touch-action:none;background:var(--bg);border-radius:12px;cursor:crosshair}
+.plane .hd{cursor:grab}
+.qg{display:grid;grid-template-columns:2.8em repeat(5,minmax(0,1fr));gap:5px;max-width:400px}
+.qg .h{display:grid;place-items:center;font-size:13px;color:var(--mute)}
+.qg button{padding:0;border:0;border-radius:8px;background:var(--bg);color:var(--mute);font-weight:600}
+.qg .t{background:var(--acc2);color:var(--acc)}
+.qg .ok{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.qg .bad{background:var(--warn2);color:var(--warn)}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:16px 0 0}
+.qs button{border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px}
+.pk .tpl{background:var(--bg)}
+.pk .tpl p{margin:0}
+.pk i{color:var(--mute)}
+.vp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.vp{grid-template-columns:minmax(0,1fr)}}
+.vp canvas{width:100%;aspect-ratio:300/232;display:block;border-radius:10px}
+figure{margin:0}figcaption{font-size:14.5px;text-align:center;margin-top:6px}
+.dm{fill:var(--ink);transform-box:fill-box;transform-origin:100% 100%;transition:transform .3s cubic-bezier(.55,0,.85,.35),fill .2s}
+.dm.f{transform:rotate(54deg);fill:var(--acc)}
+#d-s text{font-size:15px}#d-s .bl{font-size:13px}
+.arc{fill:none;stroke:var(--acc);stroke-width:1.5}
+svg .bl{fill:var(--warn);font-size:12px;font-weight:600}
+#g-s{width:100%;height:auto;max-height:260px;margin:0 0 14px}
+.eea th,.eea td{padding:4px 14px;text-align:right}
+.eea tr.g td{color:var(--acc);font-weight:700}
+.eea tr.n td{background:var(--acc2)}
+.zt{display:grid;gap:2px;max-width:480px}
+.zt>*{aspect-ratio:1;display:grid;place-items:center;border-radius:4px;padding:0;min-height:0;border:0;font-size:12px;font-variant-numeric:tabular-nums}
+.zt button{background:var(--bg);color:var(--mute)}
+.zt .hd{background:none;color:var(--mute);font-weight:600}
+.zt .u{color:var(--acc)}
+.zt .one{background:var(--acc);color:var(--on)}
+.zt .z0{background:var(--warn2);color:var(--warn)}
+.zt .sol{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.chips span{display:grid;justify-items:center;min-width:44px;padding:6px 8px;border-radius:8px;background:var(--bg);font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums}
+.chips small{font-size:12px;color:var(--mute)}
+.chips .one{background:var(--acc);color:var(--on)}.chips .one small{color:inherit;opacity:.8}
+.cg{display:grid;gap:3px;max-width:520px}
+.cg button{min-height:40px;padding:0;border-radius:6px;border:0;background:var(--bg);font-variant-numeric:tabular-nums}
+.cg .hd{font-size:12px;color:var(--mute);display:grid;place-items:center}
+.cg .lit{background:var(--acc2);color:var(--acc)}
+.cg .empty{background:repeating-linear-gradient(45deg,var(--warn2) 0 4px,var(--bg) 4px 8px)}
+.cg .sel{background:var(--acc);color:var(--on)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:4px 0 6px}
+.tok{background:var(--bg);border-radius:12px;padding:10px 16px;text-align:center;line-height:1.2}
+.tok small{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.tok b{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums}
+.tok.k b{color:var(--acc)}
+.arr{color:var(--mute);font-size:13px;text-align:center;line-height:1.3}
+.arr::before{content:"→";display:block;font-size:22px;line-height:1;color:var(--acc)}
+@media(max-width:520px){.flow{flex-direction:column;align-items:stretch}.arr::before{content:"↓"}}
+.ck{list-style:none;padding:0;margin:0}
+.ck li{margin:0}
+.ck label{display:flex;gap:12px;align-items:flex-start;color:var(--ink);font-size:15.5px;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--acc);flex:none}
+.ck input:checked+span{color:var(--mute);text-decoration:line-through}
+.dls{padding:64px 0 0;border-top:1px solid var(--line)}
+.cols{display:grid;gap:8px 56px}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dlist>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+@media(max-width:460px){.dlist>div{grid-template-columns:minmax(0,1fr)}}
+.dlist small{display:block;color:var(--mute);font-size:13.5px}
+.dlist .pills{margin:0}
+.dlist .pills a{min-height:40px;padding:0 14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+
+<section class="top">
+<p class="lede">Proofs are worth 25 to 29 of the 50 marks on every sample final.</p>
+<div class="bars" role="img" aria-label="Marks on Sample Final 1: 12 quick answers, 13 answer-in-a-box, 25 proofs. Sample Finals 2 and 3: 11, 10 and 29.">
+ <div class="bar"><span></span><div class="keys"><span style="width:24%">Quick answers</span><span style="width:26%">Answer in a box</span><span style="width:50%">Proofs</span></div></div>
+ <div class="bar"><span>Sample final 1</span><div class="seg"><i class="s1" style="width:24%">12</i><i class="s2" style="width:26%">13</i><i class="s3" style="width:50%">25</i></div></div>
+ <div class="bar"><span>Sample final 2</span><div class="seg"><i class="s1" style="width:22%">11</i><i class="s2" style="width:20%">10</i><i class="s3" style="width:58%">29</i></div></div>
+ <div class="bar"><span>Sample final 3</span><div class="seg"><i class="s1" style="width:22%">11</i><i class="s2" style="width:20%">10</i><i class="s3" style="width:58%">29</i></div></div>
+</div>
+<p class="sub">Quick answers are true/false and multiple choice, 1 mark each with no work. Every proof follows a template, so learn those first. Each chapter below has what to know, the answer structure markers look for, the traps, and a demo to play with. You get a reference sheet with every theorem, so memorize <em>when</em> to use each one and cite it by name (“by DIC”, “by FLT”).</p>
+<ul class="toc">
+ <li><a href="#logic">Logic</a></li><li><a href="#proofs">Proofs</a></li><li><a href="#sets">Sets</a></li><li><a href="#induction">Induction</a></li><li><a href="#gcd">GCD</a></li><li><a href="#lde">Primes and LDEs</a></li><li><a href="#congruences">Congruences</a></li><li><a href="#zm">ℤ<sub>m</sub></a></li><li><a href="#flt">FLT</a></li><li><a href="#crt">CRT</a></li><li><a href="#rsa">RSA</a></li><li><a href="#complex">Complex numbers</a></li><li><a href="#roots">Roots</a></li><li><a href="#exam">Exam patterns</a></li><li><a href="#problems">Problems and answers</a></li>
+</ul>
+<div class="pills"><a href="downloads/study-guide.pdf" download>Study guide PDF</a><a href="downloads/all-problems.pdf" download>All problems PDF</a><a href="downloads/all-answers.pdf" download>All answers PDF</a></div>
+</section>
+
+<!-- ============ LOGIC ============ -->
+<section class="ch" id="logic">
+<div>
+<h2>Logic</h2>
+<p class="meta">Ch. 1–2 · Practice: <a href="downloads/01-logic-problems.pdf" download>problems</a> · <a href="downloads/01-logic-answers.pdf" download>answers</a></p>
+<p>A <b>statement</b> is definitely true or false. An <b>open sentence</b> depends on a variable, like \(x^2>4\). Commands (“Prove that…”) are not statements. Here \(\N=\{1,2,3,\dots\}\), with no 0.</p>
+<div class="scroll"><table>
+<thead><tr><th>\(A\)</th><th>\(B\)</th><th>\(A\wedge B\)</th><th>\(A\vee B\)</th><th>\(A\Rightarrow B\)</th><th>\(A\Leftrightarrow B\)</th></tr></thead>
+<tbody><tr><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td><td>T</td></tr><tr><td>T</td><td>F</td><td>F</td><td>T</td><td class="hot">F</td><td>F</td></tr><tr><td>F</td><td>T</td><td>F</td><td>T</td><td>T</td><td>F</td></tr><tr><td>F</td><td>F</td><td>F</td><td>F</td><td>T</td><td>T</td></tr></tbody>
+</table></div>
+<p>\(A\Rightarrow B\) is false only when T ⇒ F.</p>
+<h3>Equivalences that do all the work</h3>
+<ul class="eq">
+<li>\(A\Rightarrow B\equiv\neg B\Rightarrow\neg A\)<span>contrapositive</span></li>
+<li>\(\neg(A\Rightarrow B)\equiv A\wedge\neg B\)<span>negated implication</span></li>
+<li>\(\neg(A\wedge B)\equiv\neg A\vee\neg B\)<span>De Morgan</span></li>
+<li>\(\neg(A\vee B)\equiv\neg A\wedge\neg B\)<span>De Morgan</span></li>
+<li>\(A\Rightarrow(B\vee C)\equiv(A\wedge\neg B)\Rightarrow C\)<span>elimination</span></li>
+<li>\(A\Rightarrow B\equiv\neg A\vee B\)</li>
+</ul>
+<h3>Template: parts of an implication (on every midterm)</h3>
+<div class="tpl"><dl class="dl">
+<dt>Hypothesis</dt><dd>\(P\), with no “if” and no quantifiers</dd>
+<dt>Conclusion</dt><dd>\(Q\)</dd>
+<dt>Converse</dt><dd>If \(Q\), then \(P\)</dd>
+<dt>Contrapositive</dt><dd>If \(\neg Q\), then \(\neg P\)</dd>
+<dt>Negation</dt><dd>\(P\wedge\neg Q\). Not an implication!</dd>
+</dl></div>
+<h3>Negating quantifiers</h3>
+<p>Flip every quantifier, then negate the inside. Keep the domains the same.</p>
+\[\neg\big(\forall x\in S,\ \exists y\in T,\ P(x,y)\big)\equiv\exists x\in S,\ \forall y\in T,\ \neg P(x,y)\]
+<p>\(&lt;\) becomes \(\ge\), \(=\) becomes \(\ne\), \(\mid\) becomes \(\nmid\), “and” becomes “or”.</p>
+<h3 class="pic">Picture it</h3>
+<p>\(\forall x\,\exists y\) is a game: your opponent picks \(x\) first, then you answer with a \(y\) that may depend on \(x\). “Everyone has a mother.” \(\exists y\,\forall x\) means you pick one \(y\) before seeing any \(x\), and it has to beat all of them. “One woman is everyone's mother.” Order matters.</p>
+<h3>Tips</h3>
+<ul>
+<li>To evaluate a \(\forall\) statement, hunt for one counterexample (try \(0,1,-1,2\), a negative, a fraction). For an \(\exists\) statement, hunt for one example.</li>
+<li>“Pick a domain and open sentence for each pattern” puzzles (W1 Q6, W3 Q6): solve \(\forall\forall\) first, then \(\exists\forall\), then \(\forall\exists\); \(\exists\exists\) gets what's left.</li>
+<li>Translating English: “If \(n\in\N\), then…” starts with \(\forall n\in\N\). “Can be written as” means \(\exists\). Every variable needs a domain.</li>
+<li>Truth-table proof of \(\equiv\): one column per sub-expression, then say “the final columns match, so they are logically equivalent.”</li>
+</ul>
+</div>
+<div class="demo" id="q">
+<p class="lab">Each cell is \(P(x,y)\) for \(x,y\in\{1,\dots,5\}\). Pick an open sentence or click cells to make your own, then pick a statement to see why it is true or false.</p>
+<div class="row" id="q-p"></div>
+<div class="qg" id="q-g"></div>
+<div class="qs" id="q-s"></div>
+<p class="out" id="q-o"></p>
+</div>
+</section>
+
+<!-- ============ PROOFS ============ -->
+<section class="ch" id="proofs">
+<div>
+<h2>Proof toolbox and divisibility</h2>
+<p class="meta">Ch. 3 · Practice: <a href="downloads/02-proofs-and-sets-problems.pdf" download>problems</a> · <a href="downloads/02-proofs-and-sets-answers.pdf" download>answers</a></p>
+<p>Match the method to the <b>shape</b> of the statement. The picker shows the skeleton for each shape.</p>
+<h3>Divisibility</h3>
+<p>\(a\mid b\iff \exists k\in\Z,\ b=ka\). So \(a\mid 0\) always, and \(0\mid b\) only if \(b=0\).</p>
+<dl class="dl">
+<dt>TD</dt><dd>\(a\mid b\) and \(b\mid c\) ⇒ \(a\mid c\)</dd>
+<dt>DIC</dt><dd>\(a\mid b\) and \(a\mid c\) ⇒ \(a\mid(bx+cy)\) for any integers \(x,y\)</dd>
+<dt>BBD</dt><dd>\(b\mid a\) and \(a\ne0\) ⇒ \(b\le|a|\). “\(p\) can't divide something smaller than \(p\).”</dd>
+</dl>
+<h3>Tips</h3>
+<ul>
+<li><b>DIC hack:</b> write the target as a combination of things \(a\) divides. From \(a\mid(b+2)\) and \(a\mid(b+7)\): \(a\mid(b+7)-(b+2)=5\). Solve for the coefficients like a mini system of equations.</li>
+<li><b>Parity and case proofs:</b> split into \(n=2k\) and \(n=2k+1\) (or \(3k,3k+1,3k+2\)), then factor out at the end: “\(=2(\text{integer})\)”. Say why the bracket is an integer.</li>
+<li><b>Inequalities:</b> start from facts like \((\text{something})^2\ge0\) and add them up. Absolute values: split into cases by sign. Never start from what you want to prove.</li>
+<li>\(p^2-q^2=10\) type: factor \((p-q)(p+q)\). The two factors have the same parity, so the product is odd or a multiple of 4.</li>
+</ul>
+</div>
+<div class="demo pk" id="pk">
+<p class="lab">Pick the shape of the statement you are given.</p>
+<div class="row" id="pk-b"></div>
+<div id="pk-o"></div>
+</div>
+</section>
+
+<!-- ============ SETS ============ -->
+<section class="ch" id="sets">
+<div>
+<h2>Sets</h2>
+<p class="meta">Ch. 5 · Practice: <a href="downloads/02-proofs-and-sets-problems.pdf" download>problems</a> · <a href="downloads/02-proofs-and-sets-answers.pdf" download>answers</a></p>
+<p>\(A\cup B\) (or), \(A\cap B\) (and), \(A-B\) (in \(A\), not \(B\)), \(\cj{A}=\mathcal U-A\) (complement), \(|A|\) = number of elements. Two ways to build a set: \(\{x\in\Z: 3\mid x\}\) (filter) and \(\{3k:k\in\Z\}\) (formula). Both are the multiples of 3.</p>
+<h3>Templates</h3>
+<div class="tpl"><dl class="dl">
+<dt>\(A\subseteq B\)</dt><dd>“Let \(x\in A\) be arbitrary. [Unpack the definition of \(A\).] … so \(x\) satisfies [the definition of \(B\)]. Thus \(x\in B\).”</dd>
+<dt>\(A=B\)</dt><dd>Prove \(A\subseteq B\) and \(B\subseteq A\), or a chain of \(\iff\) on \(x\in A\).</dd>
+<dt>\(A\subsetneq B\)</dt><dd>Prove \(A\subseteq B\), then give one \(x\in B\) with \(x\notin A\).</dd>
+<dt>\(A\not\subseteq B\)</dt><dd>One element of \(A\) that is not in \(B\).</dd>
+<dt>Disjoint</dt><dd>\(A\cap B=\emptyset\), usually by contradiction.</dd>
+</dl></div>
+<h3>Tips</h3>
+<ul>
+<li>De Morgan for sets: \(\cj{A\cap B}=\cj A\cup\cj B\) and \(A-(B\cup C)=(A-B)\cap(A-C)\). If a T/F question swaps \(\cup\) and \(\cap\) in these, it's false.</li>
+<li>Is \(x\) in \(\{4^k:k\in\N\}\)? Solve for \(k\) and check it lands in the right set: \(2=4^{1/2}\) and \(\tfrac12\notin\N\).</li>
+<li>Venn diagrams are great scratch work but are <b>never accepted as proofs</b>.</li>
+</ul>
+</div>
+<div class="demo" id="venn">
+<p class="lab">Compare two set expressions. If they shade different regions, any element in a marked region is a counterexample.</p>
+<div class="row"><label>Left <select id="v-l"></select></label><label>Right <select id="v-r"></select></label></div>
+<div class="vp"><figure><canvas id="v-c1"></canvas><figcaption id="v-t1"></figcaption></figure><figure><canvas id="v-c2"></canvas><figcaption id="v-t2"></figcaption></figure></div>
+<p class="out" id="v-o"></p>
+<div class="row" id="v-p" style="margin:14px 0 0"></div>
+</div>
+</section>
+
+<!-- ============ INDUCTION ============ -->
+<section class="ch" id="induction">
+<div>
+<h2>Sums, products and induction</h2>
+<p class="meta">Ch. 4 · Practice: <a href="downloads/03-induction-problems.pdf" download>problems</a> · <a href="downloads/03-induction-answers.pdf" download>answers</a></p>
+<p>\(\sum_{i=m}^{n}a_i=a_m+\dots+a_n\) (empty if \(n&lt;m\)). Split off the last term: \(\sum_{i=1}^{n+1}a_i=\big(\sum_{i=1}^{n}a_i\big)+a_{n+1}\). Also \(\prod_{i=1}^{n}i(i+1)=n!\,(n+1)!\).</p>
+<h3 class="pic">Picture it</h3>
+<p>Induction is dominoes. The base case knocks over the first one. The inductive step proves “if domino \(k\) falls, domino \(k+1\) falls.” Strong induction is when each domino needs <em>several</em> earlier ones, like \(x_{k+1}=4x_k-3x_{k-1}\), so you need that many base cases.</p>
+<h3>Template: POMI (regular induction)</h3>
+<div class="tpl">
+<p>Let \(P(n)\) be the statement “[formula]”.</p>
+<p><b>Base case.</b> Check \(P(n_0)\) for the smallest \(n\) in the claim. Compute LHS and RHS separately.</p>
+<p><b>Inductive step.</b> Let \(k\ge n_0\) and assume \(P(k)\) (the IH). Start from the LHS of \(P(k+1)\), split off the last term, use the IH (write “by IH”), simplify to the RHS.</p>
+<p><b>Conclusion.</b> “By POMI, \(P(n)\) is true for all \(n\ge n_0\).”</p>
+</div>
+<h3>Template: POSI for recurrences like \(x_m=a\,x_{m-1}+b\,x_{m-2}\)</h3>
+<div class="tpl">
+<p><b>Base cases.</b> Check \(P(1)\) and \(P(2)\): as many as the recurrence looks back.</p>
+<p><b>Inductive step.</b> Let \(k\ge2\) and assume \(P(i)\) for all \(1\le i\le k\). Since \(k+1\ge3\), the recurrence applies: \(x_{k+1}=a x_k+b x_{k-1}\overset{\text{IH}}{=}\dots\) Then factor out the smallest power, like \(3^{k-1}\) or \((-1)^{k-1}\).</p>
+<p><b>Conclusion.</b> “By POSI, … for all \(n\in\N\).”</p>
+</div>
+<h3 class="trap">Traps</h3>
+<ul>
+<li>The step starts at \(k\ge\) the largest base case. With bases \(n=1,2\), assume \(k\ge2\) so \(k-1\ge1\).</li>
+<li>Don't start from \(P(k+1)\) and “work backwards” to something true. Go from LHS to RHS.</li>
+<li>Powers: \(3^{k-1}=3^{k+1}/9\) and \((-1)^{k-1}=(-1)^{k+1}\). Rewrite everything in the target exponent.</li>
+<li>Inequality induction (\(3^n>3n+2\), \(|z_n|&lt;2^n\)): use the IH to get “\(>\) something”, then show that something \(\ge\) the target.</li>
+</ul>
+</div>
+<div class="demo" id="dom">
+<p class="lab">Choose what you have proven. The dominoes fall the way the proof would.</p>
+<div class="row" id="d-m"><button data-m="1">Regular (POMI)</button><button data-m="2">Strong: needs the last two</button></div>
+<div class="row" id="d-t"></div>
+<svg id="d-s" viewBox="0 0 500 165" role="img" aria-label="A row of twelve dominoes"></svg>
+<div class="row" style="margin-top:10px"><button class="go" id="d-go">Push again</button></div>
+<p class="out" id="d-o"></p>
+</div>
+</section>
+
+<!-- ============ GCD ============ -->
+<section class="ch" id="gcd">
+<div>
+<h2>The greatest common divisor</h2>
+<p class="meta">Ch. 6.1–6.5 · Practice: <a href="downloads/04-gcd-problems.pdf" download>problems</a> · <a href="downloads/04-gcd-answers.pdf" download>answers</a></p>
+<p><b>Division Algorithm (DA):</b> \(a=qb+r\) with \(0\le r&lt;b\). Remainders are never negative: \(-17=5(-4)+3\).</p>
+<p>\(\gcd(a,b)\) is the largest common divisor, always \(\ge0\). \(\gcd(a,0)=|a|\), \(\gcd(0,0)=0\), \(\gcd(a,b)=\gcd(|a|,|b|)\).</p>
+<h3>The EEA table</h3>
+<div class="tpl">
+<p>Rows \((x,\ y,\ r,\ q)\). Start with \((1,0,a,0)\) and \((0,1,b,0)\). New \(q=\lfloor r_{\text{two up}}/r_{\text{one up}}\rfloor\), then new row = (row two up) \(-\ q\times\) (row one up). Stop when \(r=0\). The last nonzero \(r\) is the gcd, and its \(x,y\) give \(ax+by=\gcd\).</p>
+</div>
+<h3>Which theorem do I use?</h3>
+<dl class="dl">
+<dt>\(\gcd(a,b)=d\) for a specific \(d\)</dt><dd><b>GCD CT:</b> check \(d\ge0\), \(d\mid a\), \(d\mid b\), and find \(s,t\) with \(as+bt=d\).</dd>
+<dt>\(\gcd(a,b)=1\)</dt><dd><b>CCT:</b> find \(as+bt=1\), e.g. \((9a+4)(-2)+(2a+1)(9)=1\).</dd>
+<dt>Using a gcd you know</dt><dd><b>BL:</b> \(\gcd(a,b)=d\) gives \(s,t\) with \(as+bt=d\). Then multiply, cube or rearrange.</dd>
+<dt>\(c\mid\gcd(a,b)\)</dt><dd><b>CDD GCD:</b> show \(c\mid a\) and \(c\mid b\).</dd>
+<dt>\(c\mid b\) from \(c\mid ab\)</dt><dd><b>CAD:</b> needs \(\gcd(a,c)=1\). Prime version: <b>EL</b>.</dd>
+<dt>gcd of expressions</dt><dd><b>GCD WR:</b> \(\gcd(a,b)=\gcd(b,a-qb)\). Subtract multiples to simplify.</dd>
+<dt>\(\gcd(a/d,\,b/d)\)</dt><dd><b>DB GCD:</b> it's 1.</dd>
+</dl>
+<h3>Tips</h3>
+<ul>
+<li>Want \(286a-99b=\gcd(286,-99)\)? Same gcd (11). Reuse \(s=-1,t=3\) as \(a=s\), \(b=-t\). Signs just move into the coefficients.</li>
+<li>“\(\gcd(\text{expr}_1,\text{expr}_2)\in\{1,3\}\)” proofs: let \(d\) be the gcd, use DIC to show \(d\mid3\), then list the divisors.</li>
+<li>\(u^2s+wt^3=1\)? Regroup as \(u(us)+t(wt^2)=1\), so \(\gcd(u,t)=1\) by CCT. Any expression equal to 1 hides a CCT.</li>
+<li>\(\gcd(a,b)\) divides every combination \(ax+by\), so \(\gcd(a,b)\mid c\) is needed for \(ax+by=c\).</li>
+</ul>
+</div>
+<div class="demo" id="gd">
+<p class="lab">Euclid as a picture: cut the biggest squares you can from an \(a\times b\) rectangle, again and again. The last square size tiles everything: that's the gcd.</p>
+<div class="row"><label>a <input id="g-a" type="number" value="286" min="1" max="5000"></label><label>b <input id="g-b" type="number" value="99" min="1" max="5000"></label><button id="g-n">Next step</button><button id="g-all">Show all</button></div>
+<svg id="g-s" role="img" aria-label="Rectangle cut into squares"></svg>
+<div class="scroll"><table class="eea" id="g-t"></table></div>
+<p class="out" id="g-o"></p>
+</div>
+</section>
+
+<!-- ============ PRIMES & LDE ============ -->
+<section class="ch" id="lde">
+<div>
+<h2>Primes and linear Diophantine equations</h2>
+<p class="meta">Ch. 6.6–7 · Practice: <a href="downloads/05-primes-and-lde-problems.pdf" download>problems</a> · <a href="downloads/05-primes-and-lde-answers.pdf" download>answers</a></p>
+<dl class="dl">
+<dt>EL</dt><dd>\(p\) prime, \(p\mid ab\) ⇒ \(p\mid a\) or \(p\mid b\). Fails for non-primes: \(6\mid2\cdot3\).</dd>
+<dt>UFT</dt><dd>Prime factorization is unique.</dd>
+<dt>FPF</dt><dd>A composite \(n\) has a prime factor \(\le\sqrt n\). Only test primes up to \(\sqrt n\).</dd>
+</dl>
+<h3>Prime factorization formulas</h3>
+<p>Write \(a=\prod p_i^{\alpha_i}\), \(b=\prod p_i^{\beta_i}\), allowing exponent 0.</p>
+<ul>
+<li><b>Number of positive divisors:</b> \((\alpha_1+1)(\alpha_2+1)\cdots(\alpha_k+1)\). \(36900=2^2 3^2 5^2 41\) has \(3\cdot3\cdot3\cdot2=54\).</li>
+<li><b>GCD PF:</b> \(\gcd(a,b)=\prod p_i^{\min(\alpha_i,\beta_i)}\); lcm uses max. \(\gcd(a^2,b^2)=\gcd(a,b)^2\).</li>
+<li>Squares have all exponents even, cubes all multiples of 3. Great for “not a perfect square” proofs.</li>
+<li>Power of \(p\) in \(n!\): \(\lfloor n/p\rfloor+\lfloor n/p^2\rfloor+\dots\). Sevens in \(100!\): \(14+2=16\).</li>
+</ul>
+<h3>Template: solve \(ax+by=c\)</h3>
+<div class="tpl"><ol>
+<li>\(d=\gcd(a,b)\) by EEA. If \(d\nmid c\): no solution by LDET 1.</li>
+<li>Particular solution: EEA gives \(as+bt=d\); multiply by \(c/d\). Or spot one by eye.</li>
+<li>By LDET 2, all solutions: \(x=x_0+\dfrac bd n,\ \ y=y_0-\dfrac ad n,\ \ n\in\Z\).</li>
+<li>Restrictions (\(x>0\), \(y\ge0\)): turn each into an inequality on \(n\), intersect, list the \(n\), plug back in.</li>
+</ol></div>
+<h3 class="pic">Picture it</h3>
+<p>The integer solutions are evenly spaced fence posts on a line, one step of \(\big(\frac bd,-\frac ad\big)\) apart. “Non-negative solutions” means counting the posts inside the first quadrant.</p>
+<h3>Tips</h3>
+<ul>
+<li>Signs: \(x\) gets \(+\frac bd n\), \(y\) gets \(-\frac ad n\). Plug into \(ax+by\): the \(n\) terms must cancel.</li>
+<li>Divide through by \(d\) first: \(12x+57y=423\to4x+19y=141\).</li>
+<li>No particular solution by eye? Use congruences: \(19y\equiv141\pmod4\) gives \(y\equiv3\pmod 4\).</li>
+</ul>
+</div>
+<div class="demo" id="ld">
+<p class="lab">Solutions of \(ax+by=c\) as dots on the line. The default is Sample Final 1, Q16.</p>
+<div class="row"><label>a <input id="l-a" type="number" value="10"></label><label>b <input id="l-b" type="number" value="3"></label><label>c <input id="l-c" type="number" value="46"></label></div>
+<svg class="plane" id="l-s" role="img" aria-label="The line ax + by = c with its integer solutions"></svg>
+<p class="out" id="l-o"></p>
+</div>
+</section>
+
+<!-- ============ CONGRUENCES ============ -->
+<section class="ch" id="congruences">
+<div>
+<h2>Congruences</h2>
+<p class="meta">Ch. 8.1–8.5 · Practice: <a href="downloads/06-congruences-problems.pdf" download>problems</a> · <a href="downloads/06-congruences-answers.pdf" download>answers</a></p>
+<p>\(a\equiv b\pmod m\iff m\mid(a-b)\iff\) same remainder mod \(m\) (CISR).</p>
+<h3 class="pic">Picture it</h3>
+<p>Mod \(m\) is clock arithmetic: on a 12-hour clock, \(14\equiv2\). You can swap any number for another at the same clock position, negatives included: \(44\equiv-1\pmod{15}\). Using \(-1\) makes powers trivial.</p>
+<h3>Rules</h3>
+<ul>
+<li>Add, subtract, multiply and take powers freely (<b>CAM, CP</b>).</li>
+<li>Divide \(ac\equiv bc\pmod m\) by \(c\) <b>only if \(\gcd(c,m)=1\)</b> (<b>CD</b>). Otherwise it fails: \(3\cdot4\equiv3\cdot2\pmod6\) but \(4\not\equiv2\).</li>
+<li>Remainder = the unique \(r\) with \(0\le r&lt;m\) and \(a\equiv r\) (<b>CTR</b>).</li>
+</ul>
+<h3>Template: remainder of a huge power</h3>
+<div class="tpl"><p>\(17^{100}+44\bmod15\): reduce the base (\(17\equiv2\), \(44\equiv-1\)). Find a small power that is \(\pm1\) (\(2^4=16\equiv1\)). Split the exponent: \(2^{100}=(2^4)^{25}\equiv1\). Answer: \(1-1\equiv0\). If the modulus is prime, FLT hands you the power.</p></div>
+<h3>Divisibility tests (all from \(10\equiv\) something)</h3>
+<ul>
+<li><b>3, 9:</b> \(10\equiv1\), so \(n\equiv\) digit sum. <b>11:</b> \(10\equiv-1\), so \(n\equiv\) alternating digit sum from the right.</li>
+<li><b>4:</b> \(100\equiv0\), so only the last two digits matter. <b>2, 5, 10:</b> last digit.</li>
+<li>Proof: “Since \(10\equiv1\pmod9\), by CP \(10^i\equiv1\). By CAM \(a=\sum d_i10^i\equiv\sum d_i\pmod 9\).”</li>
+</ul>
+<h3>Template: solve \(ax\equiv c\pmod m\) (LCT)</h3>
+<div class="tpl"><p>\(d=\gcd(a,m)\). If \(d\nmid c\): no solution. Otherwise there are \(d\) solutions mod \(m\): find one \(x_0\), then \(x\equiv x_0\pmod{m/d}\). Fast way: divide everything by \(d\), multiply by an inverse. \(18x\equiv12\ (21)\to6x\equiv4\ (7)\to x\equiv3\ (7)\to x\in\{3,10,17\}\).</p></div>
+<p><b>Non-linear, small modulus</b> (\(x^2+2x+2\equiv0\pmod5\)): make a table of \(x=0,\dots,m-1\) and check each.</p>
+<h3>Tips</h3>
+<ul>
+<li>Squares mod 3: \(\{0,1\}\). Mod 4: \(\{0,1\}\). Mod 5: \(\{0,1,4\}\). Mod 7: \(\{0,1,2,4\}\). Mod 8: odd squares \(\equiv1\). Mod 9: \(\{0,1,4,7\}\).</li>
+<li>“Prove no integer solution” (\(x^2-y!=2001\), \(49\nmid x^2-2x+8\)): reduce mod a clever number and check every remainder.</li>
+<li>Day-of-week problems: work mod 7.</li>
+</ul>
+</div>
+<div class="demo" id="ck">
+<p class="lab">Pick a modulus and a number. Negative numbers wind backwards.</p>
+<div class="row"><label>m <input id="c-m" type="range" min="2" max="24" value="12"><output id="c-mv">12</output></label><label>n <input id="c-n" type="number" value="14"></label></div>
+<div class="row"><button id="c-d">−1</button><button id="c-u">+1</button><button id="c-w">+12</button></div>
+<svg id="c-s" viewBox="0 0 260 260" style="width:100%;max-width:320px;margin:0 auto" role="img" aria-label="A clock with m positions"></svg>
+<p class="out" id="c-o"></p>
+</div>
+</section>
+
+<!-- ============ Z_m ============ -->
+<section class="ch" id="zm">
+<div>
+<h2>\(\Z_m\) and inverses</h2>
+<p class="meta">Ch. 8.6 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a></p>
+<p>\(\Z_m=\{[0],[1],\dots,[m-1]\}\): the clock positions as objects. \([a]+[b]=[a+b]\), \([a][b]=[ab]\). An equation in \(\Z_m\) is just a congruence mod \(m\).</p>
+<dl class="dl">
+<dt>MAT</dt><dd>\([a][x]=[c]\) has a solution \(\iff d=\gcd(a,m)\mid c\), and then exactly \(d\) solutions \([x_0],[x_0+\tfrac md],\dots\)</dd>
+<dt>INV \(\Z_m\)</dt><dd>\([a]^{-1}\) exists \(\iff\gcd(a,m)=1\), and it's unique.</dd>
+<dt>In \(\Z_p\)</dt><dd>Every nonzero class has an inverse, so \([a][b]=[0]\Rightarrow[a]=[0]\) or \([b]=[0]\).</dd>
+<dt>Find an inverse</dt><dd>Solve \(ax\equiv1\) by eye (\([3]^{-1}=[9]\) in \(\Z_{13}\), since \(27=26+1\)) or by EEA on \((a,m)\).</dd>
+</dl>
+<h3>Tips</h3>
+<ul>
+<li>Move constants first: \([3][x]+[5]=[11]\to[3][x]=[6]\).</li>
+<li>Systems in \(\Z_p\): eliminate like normal algebra, but “divide” by multiplying by inverses.</li>
+<li>Answer format: list the classes, like \(\{[4],[9],[14]\}\) in \(\Z_{15}\).</li>
+</ul>
+</div>
+<div class="demo" id="zd">
+<p class="lab">The multiplication table of \(\mathbb Z_m\). Click a cell to solve \([a][x]=[c]\) for that row and value, or a row number to look for its inverse.</p>
+<div class="row"><label>m <input id="z-m" type="range" min="2" max="16" value="12"><output id="z-mv">12</output></label></div>
+<div class="zt" id="z-g"></div>
+<p class="out" id="z-o"></p>
+</div>
+</section>
+
+<!-- ============ FLT ============ -->
+<section class="ch" id="flt">
+<div>
+<h2>Fermat's Little Theorem</h2>
+<p class="meta">Ch. 8.7 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a></p>
+<div class="tpl">
+<p><b>FLT:</b> \(p\) prime and \(p\nmid a\) ⇒ \(a^{p-1}\equiv1\pmod p\).</p>
+<p><b>CFLT:</b> \(a^p\equiv a\pmod p\) for <em>all</em> \(a\).</p>
+<p>So mod \(p\), exponents reduce mod \(p-1\) (when \(p\nmid a\)): \(9^{62}\equiv2^{62}=(2^6)^{10}2^2\equiv4\pmod7\).</p>
+</div>
+<h3 class="pic">Picture it</h3>
+<p>Mod \(p\), powers of \(a\) repeat every \(p-1\) steps, like a clock with \(p-1\) hours for the exponent.</p>
+<h3>Template: exponent tricks</h3>
+<div class="tpl"><p>“If \(x^7\equiv3\pmod{23}\) then \(x\equiv6\).” First show \(23\nmid x\) (if \(x\equiv0\) then \(x^7\equiv0\not\equiv3\)). FLT: \(x^{22}\equiv1\). Raise the given congruence to a power so the exponent becomes \(\equiv1\pmod{22}\): \((x^7)^3=x^{21}\), so \(x^{22}\equiv27x\), giving \(1\equiv4x\), so \(x\equiv6\).</p></div>
+<h3 class="trap">Traps</h3>
+<ul>
+<li>FLT needs \(p\) prime <b>and</b> \(p\nmid a\). State both. Handle \(p\mid a\) separately (it's usually trivial).</li>
+<li>Composite modulus like 33 or 15: split into primes with SMT, then use FLT on each piece.</li>
+</ul>
+</div>
+<div class="demo" id="fd">
+<p class="lab">Follow the powers \(1\to a\to a^2\to\cdots\) around the nonzero classes mod \(p\).</p>
+<div class="row"><label>p <select id="f-p"></select></label><label>a <input id="f-a" type="number" value="3"></label><label>exponent N <input id="f-n" type="number" value="62" min="0"></label></div>
+<svg id="f-s" viewBox="0 0 260 260" style="width:100%;max-width:320px;margin:0 auto 14px" role="img" aria-label="Powers of a mod p drawn as a cycle"></svg>
+<div class="chips" id="f-c"></div>
+<p class="out" id="f-o"></p>
+</div>
+</section>
+
+<!-- ============ CRT ============ -->
+<section class="ch" id="crt">
+<div>
+<h2>CRT and splitting the modulus</h2>
+<p class="meta">Ch. 8.8–8.9 · Practice: <a href="downloads/07-zm-flt-crt-problems.pdf" download>problems</a> · <a href="downloads/07-zm-flt-crt-answers.pdf" download>answers</a>, and <a href="downloads/08-smt-and-rsa-problems.pdf" download>SMT problems</a> · <a href="downloads/08-smt-and-rsa-answers.pdf" download>answers</a></p>
+<div class="tpl">
+<p><b>CRT:</b> if \(\gcd(m_1,m_2)=1\), then \(n\equiv a_1\ (m_1)\), \(n\equiv a_2\ (m_2)\) has a <b>unique</b> solution mod \(m_1m_2\).</p>
+<p><b>SMT:</b> if \(\gcd(m_1,m_2)=1\): \(n\equiv a\ (m_1m_2)\iff n\equiv a\ (m_1)\) and \(n\equiv a\ (m_2)\). Same \(a\) on both.</p>
+</div>
+<h3>Template: solve a CRT system by substitution</h3>
+<div class="tpl"><p>Clean each congruence to \(n\equiv\cdot\) (use CD or inverses). Write \(n=a_1+m_1k\), substitute into the second, solve \(k\equiv k_0\pmod{m_2}\). Then \(n=a_1+m_1k_0+m_1m_2j\), so \(n\equiv n_0\pmod{m_1m_2}\). <b>Check the answer in both.</b></p>
+<p>\(n\equiv2\ (23)\), \(n\equiv6\ (10)\): \(2+23k\equiv6\ (10)\Rightarrow3k\equiv4\Rightarrow k\equiv8\), so \(n\equiv186\pmod{230}\).</p></div>
+<h3>Template: non-linear with a composite modulus</h3>
+<div class="tpl"><p>\(x^2+25x\equiv54\pmod{63}\): by SMT, solve mod 7 and mod 9 with tables (mod 7: \(x\equiv1,2\); mod 9: \(x\equiv0,2\)). Combine every pair with CRT: \(2\times2=4\) solutions, \(x\equiv2,9,29,36\pmod{63}\).</p></div>
+<h3 class="trap">Trap</h3>
+<ul><li>Moduli <b>not coprime</b> (4 and 6): CRT and SMT don't apply. \(x\equiv3\ (4)\) and \(x\equiv3\ (6)\) gives \(x\equiv3\pmod{12}\), the lcm, not mod 24. Such a system is solvable iff \(\gcd(m_1,m_2)\mid(a_1-a_2)\).</li></ul>
+</div>
+<div class="demo" id="cd">
+<p class="lab">Each number \(n\) sits at row \(n\bmod m_1\), column \(n\bmod m_2\). Coprime moduli fill every cell exactly once. Click a cell to solve that system.</p>
+<div class="row"><label>m₁ <input id="r-1" type="number" value="4" min="2" max="12"></label><label>m₂ <input id="r-2" type="number" value="5" min="2" max="12"></label><button class="go" id="r-p">Play</button></div>
+<div class="cg" id="r-g"></div>
+<p class="out" id="r-o"></p>
+</div>
+</section>
+
+<!-- ============ RSA ============ -->
+<section class="ch" id="rsa">
+<div>
+<h2>RSA</h2>
+<p class="meta">Ch. 9 · Practice: <a href="downloads/08-smt-and-rsa-problems.pdf" download>problems</a> · <a href="downloads/08-smt-and-rsa-answers.pdf" download>answers</a></p>
+<h3 class="pic">Picture it</h3>
+<p>RSA is a padlock. The public key \((e,n)\) is an open padlock anyone can snap shut (encrypt). Only the owner has the key \((d,n)\) that opens it. Making \(d\) needs \(p\) and \(q\), and getting them from \(n\) means factoring a huge number, which nobody can do fast.</p>
+<h3>Recipe</h3>
+<div class="tpl">
+<p><b>Setup:</b> primes \(p\ne q\); \(n=pq\); \(\phi=(p-1)(q-1)\); pick \(e\) with \(\gcd(e,\phi)=1\), \(1&lt;e&lt;\phi\); find \(d\) with \(ed\equiv1\pmod\phi\), \(1&lt;d&lt;\phi\) (EEA on \(e,\phi\)).</p>
+<p><b>Public key</b> \((e,n)\), <b>private key</b> \((d,n)\).</p>
+<p><b>Encrypt:</b> \(C\equiv M^e\pmod n\), \(0\le C&lt;n\). <b>Decrypt:</b> \(R\equiv C^d\pmod n\), and RSA Works says \(R=M\).</p>
+<p><b>Why:</b> \(ed=1+k\phi\), so \(M^{ed}=M\cdot(M^{p-1})^{k(q-1)}\equiv M\pmod p\) by FLT (or both are 0 if \(p\mid M\)). Same mod \(q\). SMT gives mod \(n\).</p>
+</div>
+<h3>Tips</h3>
+<ul>
+<li>By hand: compute \(C^d\) mod \(p\) and mod \(q\) separately (reduce exponents by FLT), then CRT. Only the owner can, since only they know \(p,q\).</li>
+<li>Finding \(d\) fast: test small multiples. \(43d\equiv1\pmod{60}\): \(43\cdot7=301=5\cdot60+1\).</li>
+<li>T/F traps: \(e\) not coprime to \(\phi\) (like \(e=15\), \(\phi=120\)) is invalid. \(d\) must be coprime to \(\phi\) too. \(M=0,1,n-1\) always encrypt to themselves.</li>
+</ul>
+</div>
+<div class="demo" id="sd">
+<p class="lab">Build a key, lock a message, unlock it. Small primes only, so you can check by hand.</p>
+<div class="row"><label>p <input id="s-p" type="number" value="11"></label><label>q <input id="s-q" type="number" value="13"></label><label>e <input id="s-e" type="number" value="7"></label><label>M <input id="s-m" type="number" value="9" min="0"></label></div>
+<div class="flow" id="s-f"></div>
+<p class="out" id="s-o"></p>
+</div>
+</section>
+
+<!-- ============ COMPLEX ============ -->
+<section class="ch" id="complex">
+<div>
+<h2>Complex numbers</h2>
+<p class="meta">Ch. 10.1–10.4 · Practice: <a href="downloads/09-complex-numbers-problems.pdf" download>problems</a> · <a href="downloads/09-complex-numbers-answers.pdf" download>answers</a></p>
+<p>\(z=x+yi\), \(\operatorname{Re}z=x\), \(\operatorname{Im}z=y\) (a real number). \(\cj z=x-yi\), \(|z|=\sqrt{x^2+y^2}\).</p>
+<h3>Must-know facts</h3>
+<ul>
+<li>\(z\cj z=|z|^2\): the master key.</li>
+<li>\(\dfrac1z=\dfrac{\cj z}{|z|^2}\). To divide, multiply top and bottom by the conjugate of the bottom.</li>
+<li>\(z\) real \(\iff z=\cj z\); purely imaginary \(\iff z=-\cj z\).</li>
+<li>\(z+\cj z=2\operatorname{Re}z\), \(z-\cj z=2i\operatorname{Im}z\).</li>
+<li>\(\cj{zw}=\cj z\,\cj w\), \(\cj{z+w}=\cj z+\cj w\), \(|zw|=|z||w|\). \(|z|=1\iff\cj z=1/z\).</li>
+<li>\(|z-a|\) is the distance from \(z\) to \(a\); \(|z-a|\le r\) is a filled disc.</li>
+<li>\(i^2=-1,\ i^3=-i,\ i^4=1\): reduce exponents of \(i\) mod 4. TIQ: \(|z+w|\le|z|+|w|\).</li>
+</ul>
+<h3>Polar form \(z=r\cis\theta\), where \(\cis\theta=\cos\theta+i\sin\theta\)</h3>
+<p>\(r=|z|\). Find \(\theta\) from \(\cos\theta=x/r\), \(\sin\theta=y/r\), <b>checking the quadrant</b>.</p>
+<div class="scroll"><table>
+<thead><tr><th>\(\theta\)</th><th>\(0\)</th><th>\(\pi/6\)</th><th>\(\pi/4\)</th><th>\(\pi/3\)</th><th>\(\pi/2\)</th></tr></thead>
+<tbody><tr><td>\(\cos\)</td><td>1</td><td>\(\sqrt3/2\)</td><td>\(\sqrt2/2\)</td><td>\(1/2\)</td><td>0</td></tr><tr><td>\(\sin\)</td><td>0</td><td>\(1/2\)</td><td>\(\sqrt2/2\)</td><td>\(\sqrt3/2\)</td><td>1</td></tr></tbody>
+</table></div>
+<p>Know: \(1+i=\sqrt2\cis\tfrac\pi4\), \(\sqrt3+i=2\cis\tfrac\pi6\), \(1+\sqrt3i=2\cis\tfrac\pi3\).</p>
+<p><b>PMC:</b> \(r_1\cis\theta_1\cdot r_2\cis\theta_2=r_1r_2\cis(\theta_1+\theta_2)\). <b>DMT:</b> \((r\cis\theta)^n=r^n\cis(n\theta)\).</p>
+<h3 class="pic">Picture it</h3>
+<p>Multiplying means multiply the lengths and add the angles. So \(z^n\) has length \(r^n\) and angle \(n\theta\). Dividing divides lengths and subtracts angles.</p>
+<h3>Templates</h3>
+<div class="tpl"><dl class="dl">
+<dt>Modulus equations</dt><dd>(\(|z-i|=|z+i|\), \(|z+ai|=|z-3ai|\)): square both sides, write \(|w|^2=w\cj w\), expand with conjugate rules, cancel. Or set \(z=a+bi\) and compare.</dd>
+<dt>Show it's real</dt><dd>Show it equals its own conjugate.</dd>
+<dt>Sketch a region</dt><dd>Set \(z=x+yi\), get \((x-h)^2+(y-k)^2\le r^2\), draw, shade, label centre and radius. \(|\cj z+i|=|z-i|\) (conjugate the inside).</dd>
+</dl></div>
+</div>
+<div class="demo" id="xd">
+<p class="lab">Drag \(z\) and \(w\) (or focus a point and use the arrow keys). Points snap to quarters.</p>
+<div class="row" id="x-t"></div>
+<svg class="plane" id="x-s" role="img" aria-label="The complex plane with draggable points z and w"></svg>
+<p class="out" id="x-o"></p>
+</div>
+</section>
+
+<!-- ============ ROOTS ============ -->
+<section class="ch" id="roots">
+<div>
+<h2>Roots and polynomials</h2>
+<p class="meta">Ch. 10.5–10.8 · Practice: <a href="downloads/09-complex-numbers-problems.pdf" download>problems</a> · <a href="downloads/09-complex-numbers-answers.pdf" download>answers</a></p>
+<h3>Template: solve \(z^n=a\) (CNRT)</h3>
+<div class="tpl"><p>Write \(a=r\cis\theta\). Roots: \(z_k=\sqrt[n]{r}\,\cis\dfrac{\theta+2k\pi}{n}\), \(k=0,1,\dots,n-1\). Convert to standard form if asked. For \((\text{expression in }z)^n=a\): let \(u\) be the expression, find the \(n\) values of \(u\), then solve each for \(z\).</p></div>
+<h3 class="pic">Picture it</h3>
+<p>The \(n\) roots are pizza slices: evenly spaced on a circle of radius \(\sqrt[n]{r}\), \(\frac{2\pi}{n}\) apart. If a multiple-choice angle isn't on that grid, it isn't a root.</p>
+<h3>Quadratics and polynomials</h3>
+<dl class="dl">
+<dt>QF</dt><dd>\(z=\dfrac{-b\pm w}{2a}\) where \(w^2=b^2-4ac\). For complex \(D=p+qi\): set \(w=s+ti\), solve \(s^2-t^2=p\), \(2st=q\) (guess small integers).</dd>
+<dt>FT</dt><dd>\((x-c)\mid f(x)\iff f(c)=0\).</dd>
+<dt>CPN</dt><dd>Degree \(n\) means exactly \(n\) complex roots (with repeats): \(n\) linear factors over \(\C\).</dd>
+<dt>CJRT</dt><dd><b>Real coefficients</b> and \(c\) a root ⇒ \(\cj c\) is a root. Then \((x-c)(x-\cj c)=x^2-2\operatorname{Re}(c)x+|c|^2\) is a real quadratic factor.</dd>
+<dt>RFRP</dt><dd>Over \(\R\), everything factors into linears and irreducible quadratics (negative discriminant).</dd>
+</dl>
+<h3>Template: “\(2+i\) is a root of real \(f\); factor over \(\R\) and \(\C\)”</h3>
+<div class="tpl"><p>CJRT: \(2-i\) is a root, so \(x^2-4x+5\) divides \(f\). Long-divide. Factor the quotient (try \(\pm\) factors of constant over leading coefficient). Over \(\R\) keep \(x^2-4x+5\); over \(\C\) split it into \((x-2-i)(x-2+i)\), and split things like \(x^2-3=(x-\sqrt3)(x+\sqrt3)\).</p></div>
+<h3>Tips</h3>
+<ul>
+<li>Group to factor: \(z^8+4z^6-8iz^2-32i=(z^2+4)(z^6-8i)\).</li>
+<li>MC “which is the factorization over \(\C\)”: degree-1 factors only, as many as the degree.</li>
+<li>CJRT needs <em>real</em> coefficients. It can't be used on \(z^3+8i\).</li>
+</ul>
+</div>
+<div class="demo" id="td">
+<p class="lab">Drag \(w\) and change \(n\) to see the \(n\) roots of \(z^n=w\). The default is Sample Final 3, Q14: \(z^4=-4\).</p>
+<div class="row"><label>n <input id="t-n" type="range" min="2" max="10" value="4"><output id="t-nv">4</output></label></div>
+<svg class="plane" id="t-s" role="img" aria-label="The n-th roots of w on a circle"></svg>
+<p class="out" id="t-o"></p>
+</div>
+</section>
+
+<!-- ============ EXAM ============ -->
+<section class="ch" id="exam">
+<div>
+<h2>What shows up most</h2>
+<p class="meta">From the sample finals and practice sets · Mixed practice: <a href="downloads/10-mixed-final-practice-problems.pdf" download>problems</a> · <a href="downloads/10-mixed-final-practice-answers.pdf" download>answers</a></p>
+<h3>Almost guaranteed</h3>
+<ul>
+<li>Strong induction on a recurrence, or a gcd/modulus fact by induction</li>
+<li>RSA: find \(d\), or encrypt/decrypt with SMT and FLT</li>
+<li>Solve in \(\Z_m\) or a linear congruence; count solutions with MAT</li>
+<li>Factor a real polynomial given one complex root (CJRT and long division)</li>
+<li>De Moivre powers or \(n\)-th roots, often multiple choice</li>
+<li>LDE: all solutions, non-negative solutions, or “for which \(c\) is it solvable”</li>
+<li>Remainder of a huge power (FLT, maybe SMT)</li>
+<li>“Squares mod \(m\)” table proofs (mod 3, 4, 7, 8, 24)</li>
+<li>A gcd proof (GCD CT, CCT, CDD GCD, CAD)</li>
+<li>A complex modulus or conjugate proof</li>
+<li>CRT existence and uniqueness</li>
+<li>Number of divisors, or gcd from prime factorizations</li>
+<li>Symbolic translation of an English sentence (multiple choice)</li>
+</ul>
+<h3 class="trap">Common ways to lose marks</h3>
+<ul>
+<li>Not citing the theorem (“by FLT”, “by CD since \(\gcd(2,23)=1\)”).</li>
+<li>Dividing a congruence without checking \(\gcd(c,m)=1\).</li>
+<li>Using FLT without saying \(p\nmid a\).</li>
+<li>Using CRT or SMT with moduli that aren't coprime.</li>
+<li>Induction: wrong number of base cases, never writing “by IH”, no conclusion line.</li>
+<li>Proving the converse by accident in an \(\iff\). Label (⇒) and (⇐).</li>
+<li>Writing the negation of an implication as an implication.</li>
+<li>Arguing backwards from the conclusion.</li>
+<li>Giving one example for a \(\forall\) statement.</li>
+<li>Forgetting \(\N\) starts at 1 and remainders are \(\ge0\).</li>
+<li>Polar angles in the wrong quadrant.</li>
+</ul>
+</div>
+<div class="demo">
+<p class="lab">Run this checklist on every proof before you move on.</p>
+<ul class="ck">
+<li><label><input type="checkbox" id="k1"><span>I wrote what I assume and what I must show.</span></label></li>
+<li><label><input type="checkbox" id="k2"><span>Every variable is introduced (“Let \(x\in\Z\) be arbitrary”).</span></label></li>
+<li><label><input type="checkbox" id="k3"><span>Definitions are unpacked (\(a\mid b\) means \(b=ka\) for some integer \(k\)).</span></label></li>
+<li><label><input type="checkbox" id="k4"><span>Each theorem is cited by name.</span></label></li>
+<li><label><input type="checkbox" id="k5"><span>The last sentence restates the goal.</span></label></li>
+<li><label><input type="checkbox" id="k6"><span>True/false with proof: I circled the answer first, then proved it or gave a checked counterexample.</span></label></li>
+</ul>
+<p class="out"><button id="k-r">Clear the checklist</button></p>
+</div>
+</section>
+
+<!-- ============ DOWNLOADS ============ -->
+<section class="dls" id="problems">
+<h2>Problems and answers</h2>
+<p class="meta">Every problem from the assignments, extra practice, sample quizzes, both midterms and all three sample finals, with their original labels (like EP8.R6 or SF2.Q17). The answers match label for label. Assignment W0 (course logistics) is left out.</p>
+<div class="cols">
+<div>
+<h3>By topic</h3>
+<div class="dlist">
+<div><span>Logic, statements and quantifiers<small>W1, W2 · 2 pages</small></span><span class="pills"><a href="downloads/01-logic-problems.pdf" download>Problems</a><a href="downloads/01-logic-answers.pdf" download>Answers</a></span></div>
+<div><span>Proof techniques, divisibility and sets<small>W3, midterm extra practice</small></span><span class="pills"><a href="downloads/02-proofs-and-sets-problems.pdf" download>Problems</a><a href="downloads/02-proofs-and-sets-answers.pdf" download>Answers</a></span></div>
+<div><span>Sums, products and induction<small>Extra practice 4, sample quiz 4</small></span><span class="pills"><a href="downloads/03-induction-problems.pdf" download>Problems</a><a href="downloads/03-induction-answers.pdf" download>Answers</a></span></div>
+<div><span>The greatest common divisor<small>Extra practice 5, sample quiz 5</small></span><span class="pills"><a href="downloads/04-gcd-problems.pdf" download>Problems</a><a href="downloads/04-gcd-answers.pdf" download>Answers</a></span></div>
+<div><span>Primes and linear Diophantine equations<small>Extra practice 6, sample quiz 6</small></span><span class="pills"><a href="downloads/05-primes-and-lde-problems.pdf" download>Problems</a><a href="downloads/05-primes-and-lde-answers.pdf" download>Answers</a></span></div>
+<div><span>Congruences<small>Extra practice 7, sample quiz 7</small></span><span class="pills"><a href="downloads/06-congruences-problems.pdf" download>Problems</a><a href="downloads/06-congruences-answers.pdf" download>Answers</a></span></div>
+<div><span>ℤ<sub>m</sub>, inverses, FLT and CRT<small>Extra practice 8, sample quiz 8</small></span><span class="pills"><a href="downloads/07-zm-flt-crt-problems.pdf" download>Problems</a><a href="downloads/07-zm-flt-crt-answers.pdf" download>Answers</a></span></div>
+<div><span>Splitting the modulus and RSA<small>Extra practice 9, sample quiz 9</small></span><span class="pills"><a href="downloads/08-smt-and-rsa-problems.pdf" download>Problems</a><a href="downloads/08-smt-and-rsa-answers.pdf" download>Answers</a></span></div>
+<div><span>Complex numbers and polynomials<small>Extra practice 10, sample quiz 10</small></span><span class="pills"><a href="downloads/09-complex-numbers-problems.pdf" download>Problems</a><a href="downloads/09-complex-numbers-answers.pdf" download>Answers</a></span></div>
+<div><span>Mixed final-exam practice<small>Final extra practice, chapters 6–10 · 2 pages</small></span><span class="pills"><a href="downloads/10-mixed-final-practice-problems.pdf" download>Problems</a><a href="downloads/10-mixed-final-practice-answers.pdf" download>Answers</a></span></div>
+</div>
+</div>
+<div>
+<h3>Full exams: do these timed</h3>
+<div class="dlist">
+<div><span>Sample midterm</span><span class="pills"><a href="downloads/11-sample-midterm-problems.pdf" download>Problems</a><a href="downloads/11-sample-midterm-answers.pdf" download>Answers</a></span></div>
+<div><span>Fall 2026 midterm</span><span class="pills"><a href="downloads/12-midterm-fall-2026-problems.pdf" download>Problems</a><a href="downloads/12-midterm-fall-2026-answers.pdf" download>Answers</a></span></div>
+<div><span>Sample final 1<small>150 minutes, 50 marks</small></span><span class="pills"><a href="downloads/13-sample-final-1-problems.pdf" download>Problems</a><a href="downloads/13-sample-final-1-answers.pdf" download>Answers</a></span></div>
+<div><span>Sample final 2<small>150 minutes, 50 marks</small></span><span class="pills"><a href="downloads/14-sample-final-2-problems.pdf" download>Problems</a><a href="downloads/14-sample-final-2-answers.pdf" download>Answers</a></span></div>
+<div><span>Sample final 3<small>150 minutes, 50 marks</small></span><span class="pills"><a href="downloads/15-sample-final-3-problems.pdf" download>Problems</a><a href="downloads/15-sample-final-3-answers.pdf" download>Answers</a></span></div>
+</div>
+<h3>Everything in one file</h3>
+<div class="dlist">
+<div><span>Condensed study guide<small>9 pages</small></span><span class="pills"><a href="downloads/study-guide.pdf" download>Download</a></span></div>
+<div><span>All problems<small>16 pages</small></span><span class="pills"><a href="downloads/all-problems.pdf" download>Download</a></span></div>
+<div><span>All answers<small>14 pages</small></span><span class="pills"><a href="downloads/all-answers.pdf" download>Download</a></span></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const mod=(a,m)=>((a%m)+m)%m;
+const pm=(b,e,m)=>{if(m===1)return 0;let r=1n,B=BigInt(mod(b,m)),E=BigInt(e),M=BigInt(m);while(E>0n){if(E&1n)r=r*B%M;B=B*B%M;E>>=1n}return Number(r)};
+const prime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+const ext=(a,b)=>{let r0=a,r1=b,s0=1,s1=0,t0=0,t1=1;while(r1){const q=Math.floor(r0/r1);[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1];[t0,t1]=[t1,t0-q*t1]}if(r0<0){r0=-r0;s0=-s0;t0=-t0}return[r0,s0,t0]};
+const val=(el,lo,hi,d)=>{let v=Math.round(Number(el.value));if(el.value===''||!Number.isFinite(v))v=d;return Math.min(hi,Math.max(lo,v))};
+const f=n=>(n<0?'−':'')+Math.abs(n);
+const pz=n=>n<0?'('+f(n)+')':''+n;
+const dec=v=>{const r=Math.round(v*100)/100;return f(r===0?0:r)};
+const sub=k=>String(k).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join('');
+const sup=k=>String(k).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const col=v=>{probe.style.color=`var(${v})`;return getComputedStyle(probe).color};
+const RO=new ResizeObserver(es=>{for(const e of es)e.target._d?.()});
+const redraw=[];
+const rerun=()=>redraw.forEach(d=>d());
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',rerun);
+const themeWatch=new MutationObserver(rerun);themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const run=(n,fn)=>{try{fn()}catch(e){console.error(n,e)}};
+const ang=t=>{let d=t*180/Math.PI;d=((d%360)+360)%360;let k=Math.round(d/15);if(Math.abs(d-k*15)<1e-6){k%=24;if(!k)return'0';const g=gcd(k,12),nu=k/g,de=12/g;return(nu===1?'':nu)+'π'+(de===1?'':'/'+de)}return dec(d)+'°'};
+const md=(x,y)=>{const s=Math.round((x*x+y*y)*1e6)/1e6;if(Number.isInteger(s)){const r=Math.sqrt(s);return Number.isInteger(r)?''+r:'√'+s}return dec(Math.sqrt(s))};
+const cx=(x,y)=>{x=Math.round(x*1e4)/1e4;y=Math.round(y*1e4)/1e4;if(!y)return dec(x);const im=(Math.abs(y)===1?'':dec(Math.abs(y)))+'i';if(!x)return(y<0?'−':'')+im;return`${dec(x)} ${y<0?'−':'+'} ${im}`};
+const plane=(S,R)=>{const X=x=>(x+R)/(2*R)*S,Y=y=>(R-y)/(2*R)*S,n=Math.floor(R);let h='';for(let i=-n;i<=n;i++)h+=`<line x1="${X(i)}" x2="${X(i)}" y1="0" y2="${S}" stroke="var(--line)"/><line y1="${Y(i)}" y2="${Y(i)}" x1="0" x2="${S}" stroke="var(--line)"/>`;h+=`<line x1="0" x2="${S}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><line y1="0" y2="${S}" x1="${X(0)}" x2="${X(0)}" stroke="var(--mute)"/>`;for(let i=-n;i<=n;i++)if(i)h+=`<text class="mt" x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${f(i)}</text><text class="mt" x="${X(0)-5}" y="${Y(i)+4}" text-anchor="end">${f(i)}i</text>`;return{X,Y,h}};
+const arc=(X,Y,r,t,c)=>{t=((t%(2*Math.PI))+2*Math.PI)%(2*Math.PI);if(t<1e-3||r<=0)return'';const rr=X(r)-X(0);return`<path d="M${X(r)} ${Y(0)}A${rr} ${rr} 0 ${t>Math.PI?1:0} 0 ${X(r*Math.cos(t))} ${Y(r*Math.sin(t))}" fill="none" stroke="${c}" stroke-width="1.6"/>`};
+const dragger=(sv,R,get,set)=>{let k=null;const w=e=>{const r=sv.getBoundingClientRect();return[Math.round(((e.clientX-r.left)/r.width*2*R-R)*4)/4,Math.round((R-(e.clientY-r.top)/r.height*2*R)*4)/4]};const c=v=>Math.max(-R+.25,Math.min(R-.25,v));
+ sv.addEventListener('pointerdown',e=>{const[x,y]=w(e);let b=null,bd=1e9;for(const[n,p]of Object.entries(get())){const d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;b=n}}if(b&&bd<R/5){k=b;sv.setPointerCapture(e.pointerId);set(k,[c(x),c(y)]);e.preventDefault()}});
+ sv.addEventListener('pointermove',e=>{if(!k)return;const[x,y]=w(e);set(k,[c(x),c(y)])});
+ const up=()=>{k=null};sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+ sv.addEventListener('keydown',e=>{const n=e.target.dataset?.k;const d={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,.25],ArrowDown:[0,-.25]}[e.key];if(!n||!d)return;e.preventDefault();const p=get()[n];set(n,[c(p[0]+d[0]),c(p[1]+d[1])]);sv.querySelector(`[data-k="${n}"]`)?.focus()})};
+const handle=(X,Y,x,y,k,l,c)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="9" fill="${c}" class="hd" tabindex="0" data-k="${k}" role="slider" aria-label="${l}: drag or use arrow keys" aria-valuetext="${cx(x,y)}"/><text x="${X(x)+12}" y="${Y(y)-11}" style="font-weight:700">${l}</text>`;
+
+/* ---------- Logic: quantifier grid ---------- */
+run('q',()=>{
+ const N=5,P=[['x = y',(x,y)=>x===y],['x ∣ y',(x,y)=>y%x===0],['x &lt; y',(x,y)=>x<y],['x + y is even',(x,y)=>(x+y)%2===0],['x ≤ y',(x,y)=>x<=y]];
+ const all=()=>{const r=[];for(let a=0;a<N;a++)for(let b=0;b<N;b++)r.push([a,b]);return r};
+ let G,pi=0,si=1;
+ const S=[
+  ['∀x ∀y',()=>{const c=all().find(([a,b])=>!G[a][b]);return c?[0,[],[c],`False. (x, y) = (${c[0]+1}, ${c[1]+1}) is F, and one counterexample kills a “for all”.`]:[1,all(),[],'True. Every cell is T.']}],
+  ['∀x ∃y',()=>{const ok=[];for(let a=0;a<N;a++){const b=G[a].indexOf(true);if(b<0)return[0,[],G[a].map((_,j)=>[a,j]),`False. Row x = ${a+1} has no T, so x = ${a+1} is a counterexample.`];ok.push([a,b])}return[1,ok,[],'True. Whatever x your opponent picks, you answer with a y from its row (ringed). Your y may change with x.']}],
+  ['∃y ∀x',()=>{for(let b=0;b<N;b++)if(G.every(r=>r[b]))return[1,G.map((_,a)=>[a,b]),[],`True. The single choice y = ${b+1} works for every x (ringed column).`];return[0,[],[...Array(N)].map((_,b)=>[G.findIndex(r=>!r[b]),b]),'False. Every column has an F (marked), so no single y works for every x.']}],
+  ['∃x ∀y',()=>{for(let a=0;a<N;a++)if(G[a].every(Boolean))return[1,G[a].map((_,b)=>[a,b]),[],`True. x = ${a+1} works with every y (ringed row).`];return[0,[],G.map((r,a)=>[a,r.indexOf(false)]),'False. Every row has an F (marked).']}],
+  ['∀y ∃x',()=>{const ok=[];for(let b=0;b<N;b++){const a=G.findIndex(r=>r[b]);if(a<0)return[0,[],G.map((_,i)=>[i,b]),`False. Column y = ${b+1} has no T.`];ok.push([a,b])}return[1,ok,[],'True. Every column has a T (ringed).']}],
+  ['∃x ∃y',()=>{for(let a=0;a<N;a++){const b=G[a].indexOf(true);if(b>=0)return[1,[[a,b]],[],`True. (x, y) = (${a+1}, ${b+1}) is an example, and one is enough.`]}return[0,[],all(),'False. No cell is T.']}]
+ ];
+ const g=$('#q-g'),s=$('#q-s'),p=$('#q-p'),o=$('#q-o');
+ const draw=()=>{
+  const[,ok,bad,msg]=S[si][1](),K=new Set(ok.map(String)),B=new Set(bad.map(String));
+  p.innerHTML=P.map(([t],i)=>`<button aria-pressed="${i===pi}" data-i="${i}">${t}</button>`).join('')+(pi<0?'<button aria-pressed="true" disabled>Your own</button>':'');
+  g.innerHTML='<span></span>'+G[0].map((_,b)=>`<span class="h">y=${b+1}</span>`).join('')+G.map((r,a)=>`<span class="h">x=${a+1}</span>`+r.map((t,b)=>{const k=a+','+b;return`<button class="${t?'t':''}${K.has(k)?' ok':''}${B.has(k)?' bad':''}" data-a="${a}" data-b="${b}" aria-label="P(${a+1}, ${b+1}) is ${t?'true':'false'}">${t?'T':'F'}</button>`}).join('')).join('');
+  s.innerHTML=S.map(([t,fn],i)=>`<button aria-pressed="${i===si}" data-i="${i}"><span>${t} P(x, y)</span><b>${fn()[0]?'T':'F'}</b></button>`).join('');
+  o.textContent=msg};
+ const set=i=>{pi=i;G=[...Array(N)].map((_,a)=>[...Array(N)].map((_,b)=>P[i][1](a+1,b+1)));draw()};
+ g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=+b.dataset.a,c=+b.dataset.b;G[a][c]=!G[a][c];pi=-1;draw();g.querySelector(`[data-a="${a}"][data-b="${c}"]`).focus()});
+ s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;si=+b.dataset.i;draw();s.querySelector(`[data-i="${si}"]`).focus()});
+ p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;set(+b.dataset.i)});
+ set(0);
+});
+
+/* ---------- Proofs: method picker ---------- */
+run('pk',()=>{
+ const M=[
+  ['∀x ∈ S, P(x)','Let x ∈ S be arbitrary. <i>[Unpack what x ∈ S gives you.]</i> … <i>[Work.]</i> … Hence P(x). Since x was arbitrary, the statement is true.','∃x ∈ S, ¬P(x)','Name one x ∈ S and show P(x) fails. One counterexample is enough.'],
+  ['∃x ∈ S, P(x)','Scratch work first, off to the side. Then: Let x = <i>[value]</i>. Then x ∈ S because … , and P(x) holds because … . Hence such an x exists.','∀x ∈ S, ¬P(x)','Let x ∈ S be arbitrary and show ¬P(x).'],
+  ['P ⇒ Q','Assume P. … <i>[Work.]</i> … Therefore Q.<br>Stuck? Prove the contrapositive: assume ¬Q and deduce ¬P.','P ∧ ¬Q','Find one case where P is true and Q is false.'],
+  ['P ⇔ Q','(⇒) Assume P. … Therefore Q.<br>(⇐) Assume Q. … Therefore P.<br>Or one chain of ⇔ steps, each reversible.','(P ∧ ¬Q) ∨ (Q ∧ ¬P)','Show one direction fails with a single example.'],
+  ['P ⇒ (Q ∨ R)','Elimination: assume P and ¬Q. … Therefore R.','P ∧ ¬Q ∧ ¬R','One example with P true and both Q and R false.'],
+  ['“no …”, “not …”, irrational','Suppose, for a contradiction, that <i>[the opposite]</i>. … This contradicts <i>[a known fact]</i>. Hence the statement is true.','The positive claim: “there is …”','Exhibit the object.'],
+  ['“there is a unique x”','Existence: find one x that works.<br>Uniqueness: suppose x₁ and x₂ both work. … Hence x₁ = x₂.','No x works, or two different ones do.','Show none exist, or give two different ones.']
+ ];
+ const b=$('#pk-b'),o=$('#pk-o');let i=0;
+ const draw=()=>{b.innerHTML=M.map((m,j)=>`<button aria-pressed="${j===i}" data-i="${j}">${m[0]}</button>`).join('');const m=M[i];o.innerHTML=`<h3 style="margin-top:4px">To prove it</h3><div class="tpl"><p>${m[1]}</p></div><h3>Its negation</h3><p>${m[2]}</p><h3>To disprove it</h3><p>${m[3]}</p>`};
+ b.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;i=+t.dataset.i;draw();b.querySelector(`[data-i="${i}"]`).focus()});
+ draw();
+});
+
+/* ---------- Sets: Venn comparison ---------- */
+run('venn',()=>{
+ const E=[['A ∩ B',(a,b)=>a&&b],['A ∪ B',(a,b)=>a||b],['A − B',(a,b)=>a&&!b],['U − (A ∩ B)',(a,b)=>!(a&&b)],['(U − A) ∪ (U − B)',(a,b)=>!a||!b],['(U − A) ∩ (U − B)',(a,b)=>!a&&!b],['A − (B ∪ C)',(a,b,c)=>a&&!(b||c)],['(A − B) ∩ (A − C)',(a,b,c)=>a&&!b&&!c],['(A − B) ∪ (A − C)',(a,b,c)=>a&&(!b||!c)],['A ∩ (B ∪ C)',(a,b,c)=>a&&(b||c)],['(A ∩ B) ∪ (A ∩ C)',(a,b,c)=>(a&&b)||(a&&c)],['A ∪ (B ∩ C)',(a,b,c)=>a||(b&&c)],['(A ∪ B) ∩ (A ∪ C)',(a,b,c)=>(a||b)&&(a||c)]];
+ const PR=[['Trap from SF3 Q2',6,8],['The correct law',6,7],['De Morgan',3,4],['∩ over ∪',9,10],['∪ over ∩',11,12]];
+ const L=$('#v-l'),R=$('#v-r'),c1=$('#v-c1'),c2=$('#v-c2'),o=$('#v-o'),pr=$('#v-p');
+ L.innerHTML=R.innerHTML=E.map(([t],i)=>`<option value="${i}">${t}</option>`).join('');L.value='6';R.value='8';
+ pr.innerHTML=PR.map(([t],i)=>`<button data-i="${i}">${t}</button>`).join('');
+ const C=[[120,90],[180,90],[150,142]],RR=62,pts=[[22,206],[85,75],[215,75],[150,50],[150,190],[112,135],[188,135],[150,108]];
+ const bits=k=>[!!(k&1),!!(k&2),!!(k&4)];
+ const paint=(cv,fn,D)=>{const w=cv.clientWidth;if(!w)return;const h=w*232/300,d=devicePixelRatio||1;cv.width=Math.round(w*d);cv.height=Math.round(h*d);
+  const x=cv.getContext('2d'),k0=w*d/300;x.setTransform(k0,0,0,k0,0,0);x.fillStyle=col('--bg');x.fillRect(0,0,300,232);
+  const acc=col('--acc'),ink=col('--ink'),warn=col('--warn'),on=col('--on'),mute=col('--mute');
+  for(let k=0;k<8;k++){const B=bits(k);if(!fn(...B))continue;x.save();C.forEach(([cx0,cy0],i)=>{x.beginPath();if(!B[i])x.rect(0,0,300,232);x.arc(cx0,cy0,RR,0,Math.PI*2);x.clip('evenodd')});x.globalAlpha=.4;x.fillStyle=acc;x.fillRect(0,0,300,232);x.restore()}
+  x.strokeStyle=ink;x.lineWidth=1.4;C.forEach(([a,b])=>{x.beginPath();x.arc(a,b,RR,0,Math.PI*2);x.stroke()});
+  x.fillStyle=ink;x.font='600 15px Inter,system-ui,sans-serif';x.fillText('A',50,38);x.fillText('B',240,38);x.fillText('C',216,206);
+  x.fillStyle=mute;x.font='13px Inter,system-ui,sans-serif';x.fillText('U',10,20);
+  x.textAlign='center';x.textBaseline='middle';D.forEach(k=>{const[px,py]=pts[k];x.fillStyle=warn;x.beginPath();x.arc(px,py,8,0,Math.PI*2);x.fill();x.fillStyle=on;x.font='700 12px Inter,system-ui,sans-serif';x.fillText('!',px,py+.5)})};
+ const desc=k=>{const B=bits(k),n=['A','B','C'],i=n.filter((_,j)=>B[j]),u=n.filter((_,j)=>!B[j]);return i.length?'in '+i.join(' and ')+(u.length?', outside '+u.join(' and '):''):'outside all three'};
+ const ex=k=>'U = {1}, '+['A','B','C'].map((s,j)=>`${s} = ${bits(k)[j]?'{1}':'∅'}`).join(', ');
+ const draw=()=>{const l=E[L.value],r=E[R.value],D=[];for(let k=0;k<8;k++)if(!!l[1](...bits(k))!==!!r[1](...bits(k)))D.push(k);
+  paint(c1,l[1],D);paint(c2,r[1],D);$('#v-t1').textContent=l[0];$('#v-t2').textContent=r[0];
+  if(!D.length)o.innerHTML='<b>Equal.</b> Both shade exactly the same regions. On the exam you still prove it with ⊆ both ways: a diagram is scratch work, not a proof.';
+  else{const k=D[0],inL=!!l[1](...bits(k));o.innerHTML=`<b>Not equal.</b> They differ in the region marked ! (${desc(k)}). An element there is in the ${inL?'left':'right'} set but not the ${inL?'right':'left'}. Counterexample: ${ex(k)}.`}
+  pr.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(PR[b.dataset.i][1]==L.value&&PR[b.dataset.i][2]==R.value)))};
+ L.addEventListener('change',draw);R.addEventListener('change',draw);
+ pr.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const q=PR[b.dataset.i];L.value=q[1];R.value=q[2];draw()});
+ c1._d=draw;RO.observe(c1);redraw.push(draw);document.fonts?.ready.then(draw);draw();
+});
+
+/* ---------- Induction: dominoes ---------- */
+run('dom',()=>{
+ const N=10,sv=$('#d-s'),o=$('#d-o'),tg=$('#d-t'),mb=$('#d-m');let m=1,b1=true,b2=false,st=true;
+ const gap=44,x0=24,base=118,dw=16,dh=70;
+ const draw=()=>{
+  mb.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m===m)));
+  tg.innerHTML=`<button data-t="b1" aria-pressed="${b1}">Base case P(1)</button>`+(m===2?`<button data-t="b2" aria-pressed="${b2}">Base case P(2)</button>`:'')+`<button data-t="st" aria-pressed="${st}">Inductive step</button>`;
+  let s='<defs><marker id="dah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>';
+  if(st)for(let k=1;k<N;k++){const xa=x0+(k-1)*gap+dw,xb=x0+k*gap;s+=`<path class="arc" d="M${xa} ${base-dh-6}Q${(xa+xb)/2} ${base-dh-26} ${xb} ${base-dh-6}" marker-end="url(#dah)" opacity=".9"/>`;if(m===2&&k<N-1){const xc=x0+(k+1)*gap;s+=`<path class="arc" d="M${xa-dw/2} ${base-dh-10}Q${(xa+xc)/2} ${base-dh-44} ${xc+dw/2} ${base-dh-10}" opacity=".4"/>`}}
+  s+=`<line x1="4" x2="496" y1="${base}" y2="${base}" stroke="var(--line)" stroke-width="2"/>`;
+  for(let k=1;k<=N;k++){const x=x0+(k-1)*gap;s+=`<rect class="dm" data-k="${k}" x="${x}" y="${base-dh}" width="${dw}" height="${dh}" rx="2"/><text x="${x+dw/2}" y="${base+20}" text-anchor="middle">${k}</text>`}
+  (m===1?[b1]:[b1,b2]).forEach((on,i)=>{if(on)s+=`<text class="bl" x="${x0+i*gap+dw/2}" y="${base+40}" text-anchor="middle">base</text>`});
+  s+=`<text class="mt" x="${x0+N*gap-8}" y="${base-6}">…</text>`;
+  sv.innerHTML=s};
+ const msg=n=>{if(n===N)return m===1?'All of them fall. Base case plus inductive step gives P(n) for every n ≥ 1: that is POMI.':'All of them fall. Each domino needed the two before it, so you needed two base cases: that is POSI.';
+  if(!n)return st?'Nothing falls. The step promises “if k falls, so does k + 1”, but nobody knocked over the first one. No base case, no proof.':'Nothing falls.';
+  if(!st)return'Only the base case'+(n>1?'s fall':' falls')+'. Without the inductive step nothing carries forward.';
+  return'The chain stops early: domino 3 needs both 1 and 2 down. A recurrence that looks back two steps needs two base cases.'};
+ const push=()=>{const F=[false];for(let k=1;k<=N;k++)F[k]=m===1?(k===1?b1:st&&F[k-1]):(k===1?b1:k===2?b2:st&&F[k-1]&&F[k-2]);
+  let i=0;sv.querySelectorAll('.dm').forEach(r=>{if(F[+r.dataset.k]){r.style.transitionDelay=RM?'0s':(i++*.12)+'s';r.classList.add('f')}});
+  o.textContent=msg(F.filter(Boolean).length)};
+ const go=()=>{draw();requestAnimationFrame(()=>requestAnimationFrame(push))};
+ tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;if(t==='b1')b1=!b1;if(t==='b2')b2=!b2;if(t==='st')st=!st;go();tg.querySelector(`[data-t="${t}"]`)?.focus()});
+ mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;m=+b.dataset.m;b1=true;b2=false;st=true;go()});
+ $('#d-go').addEventListener('click',go);
+ go();
+});
+
+/* ---------- GCD: Euclid's rectangle and the EEA table ---------- */
+run('gcd',()=>{
+ const A=$('#g-a'),Bi=$('#g-b'),sv=$('#g-s'),tb=$('#g-t'),o=$('#g-o');let rows=[],shown=0;
+ const build=()=>{const a=val(A,1,5000,286),b=val(Bi,1,5000,99);rows=[[1,0,a,0],[0,1,b,0]];while(rows.at(-1)[2]!==0){const[p,q]=rows.slice(-2),k=Math.floor(p[2]/q[2]);rows.push([p[0]-k*q[0],p[1]-k*q[1],p[2]-k*q[2],k])}shown=rows.length-2;draw()};
+ const draw=()=>{const a=rows[0][2],b=rows[1][2],S=rows.length-2,g=rows.at(-2)[2];
+  const pd=Math.max(a,b)*.004;sv.setAttribute('viewBox',`${-pd} ${-pd} ${a+2*pd} ${b+2*pd}`);
+  let x=0,y=0,w=a,h=b,s=`<rect x="0" y="0" width="${a}" height="${b}" fill="var(--bg)" stroke="var(--line)" vector-effect="non-scaling-stroke"/>`;
+  for(let i=1;i<=S;i++){const q=rows[i+1][3],side=rows[i][2],on=i<=shown,last=i===S;
+   for(let j=0;j<q;j++){const sx=w>=h?x+j*side:x,sy=w>=h?y:y+j*side;s+=`<rect x="${sx}" y="${sy}" width="${side}" height="${side}" fill="${on?'var(--acc)':'none'}" fill-opacity="${on?(last?1:.14+.46*i/S):0}" stroke="var(--bg)" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`}
+   if(w>=h){x+=q*side;w-=q*side}else{y+=q*side;h-=q*side}}
+  sv.innerHTML=s;
+  tb.innerHTML='<thead><tr><th>x</th><th>y</th><th>r</th><th>q</th></tr></thead><tbody>'+rows.slice(0,shown+2).map((r,i)=>`<tr class="${shown===S&&i===rows.length-2?'g':''}${shown<S&&shown>0&&i===shown+1?'n':''}"><td>${f(r[0])}</td><td>${f(r[1])}</td><td>${f(r[2])}</td><td>${r[3]}</td></tr>`).join('')+'</tbody>';
+  if(shown===S){const[xg,yg]=rows.at(-2);o.innerHTML=`<b>gcd(${a}, ${b}) = ${g}.</b> The ${g} × ${g} squares (solid) tile what's left, and the table's last nonzero row gives the certificate ${a}(${f(xg)}) + ${b}(${f(yg)}) = ${g}.`}
+  else if(!shown)o.textContent='Press Next step to cut the first squares.';
+  else{const q=rows[shown+1][3],dv=rows[shown][2];o.textContent=`Step ${shown} of ${S}: ${rows[shown-1][2]} = ${q} · ${dv} + ${rows[shown+1][2]}. Cut ${q} square${q===1?'':'s'} of side ${dv}; the leftover strip is ${rows[shown+1][2]} wide.`}};
+ $('#g-n').addEventListener('click',()=>{shown=shown>=rows.length-2?0:shown+1;draw()});
+ $('#g-all').addEventListener('click',()=>{shown=rows.length-2;draw()});
+ A.addEventListener('input',build);Bi.addEventListener('input',build);build();
+});
+
+/* ---------- LDE: solutions on a line ---------- */
+run('lde',()=>{
+ const ia=$('#l-a'),ib=$('#l-b'),ic=$('#l-c'),sv=$('#l-s'),o=$('#l-o');
+ const lin=(c0,k)=>{const t=Math.abs(k)===1?'n':Math.abs(k)+'n';if(!c0)return(k<0?'−':'')+t;return`${f(c0)} ${k<0?'−':'+'} ${t}`};
+ const draw=()=>{const S=sv.clientWidth;if(!S)return;sv.setAttribute('viewBox',`0 0 ${S} ${S}`);
+  const a=val(ia,-60,60,10),b=val(ib,-60,60,3),c=val(ic,-600,600,46);
+  if(!a||!b){sv.innerHTML='';o.textContent='Use non-zero a and b.';return}
+  const[d,s,t]=ext(a,b),ok=c%d===0,R=Math.min(60,Math.max(6,Math.ceil(Math.max(Math.abs(c/a),Math.abs(c/b))*1.15)+2));
+  const X=x=>(x+R)/(2*R)*S,Y=y=>(R-y)/(2*R)*S,tk=R<=12?2:R<=30?5:10;
+  let h=`<rect x="${X(0)}" y="0" width="${S-X(0)}" height="${Y(0)}" fill="var(--acc2)" opacity=".55"/><text class="mt" x="${S-8}" y="18" text-anchor="end">x, y ≥ 0</text>`;
+  if(R<=24)for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++)h+=`<circle cx="${X(i)}" cy="${Y(j)}" r="1.2" fill="var(--mute)" opacity=".35"/>`;
+  h+=`<line x1="0" x2="${S}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--mute)"/><line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${S}" stroke="var(--mute)"/>`;
+  for(let i=-Math.floor(R/tk)*tk;i<=R;i+=tk)if(i)h+=`<text class="mt" x="${X(i)}" y="${Y(0)+15}" text-anchor="middle">${f(i)}</text><text class="mt" x="${X(0)-5}" y="${Y(i)+4}" text-anchor="end">${f(i)}</text>`;
+  h+=`<line x1="${X(-R)}" y1="${Y((c+a*R)/b)}" x2="${X(R)}" y2="${Y((c-a*R)/b)}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  if(!ok){sv.innerHTML=h;o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∤ ${f(c)}, so there are <b>no integer solutions</b> (LDET 1). The line misses every lattice point.`;return}
+  const k=c/d,x0=s*k,y0=t*k,dx=b/d,dy=-a/d,xs=mod(x0,Math.abs(dx)),ys=y0+dy*((xs-x0)/dx),P=[];
+  for(let n=-700;n<=700;n++){const x=xs+dx*n,y=ys+dy*n;if(Math.abs(x)<=R&&Math.abs(y)<=R)P.push([x,y])}
+  const NN=P.filter(([x,y])=>x>=0&&y>=0);
+  const st=NN[0]||P[0];if(st&&Math.abs(st[0]+dx)<=R&&Math.abs(st[1]+dy)<=R)h+=`<defs><marker id="lah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--warn)"/></marker></defs><line x1="${X(st[0])}" y1="${Y(st[1])}" x2="${X(st[0]+dx)}" y2="${Y(st[1]+dy)}" stroke="var(--warn)" stroke-width="2.5" marker-end="url(#lah)" opacity=".9"/>`;
+  h+=P.map(([x,y])=>{const nn=x>=0&&y>=0;return`<circle cx="${X(x)}" cy="${Y(y)}" r="${nn?6.5:4.5}" fill="var(--acc)"${nn?' stroke="var(--bg)" stroke-width="2"':''}/>`}).join('');
+  h+=NN.slice(0,6).map(([x,y])=>`<text x="${X(x)+10}" y="${Y(y)-8}" style="font-weight:600">(${f(x)}, ${f(y)})</text>`).join('');
+  sv.innerHTML=h;
+  const nn=a*b>0?(NN.length?`Non-negative solutions: <b>${NN.map(([x,y])=>`(${f(x)}, ${f(y)})`).join(', ')}</b>.`:'No solution has both x ≥ 0 and y ≥ 0.'):'Infinitely many solutions have x, y ≥ 0: the line climbs through the shaded quadrant forever.';
+  o.innerHTML=`gcd(${f(a)}, ${f(b)}) = ${d}, and ${d} ∣ ${f(c)}, so solutions exist (LDET 1). One solution: x = ${f(xs)}, y = ${f(ys)}.<br>All solutions (LDET 2): <b>x = ${lin(xs,dx)}, y = ${lin(ys,dy)}</b>, n ∈ ℤ. Neighbouring dots are one step of (${f(dx)}, ${f(dy)}) apart (orange arrow).<br>${nn}`};
+ [ia,ib,ic].forEach(e=>e.addEventListener('input',draw));sv._d=draw;RO.observe(sv);draw();
+});
+
+/* ---------- Congruences: the clock ---------- */
+run('clk',()=>{
+ const im=$('#c-m'),inn=$('#c-n'),sv=$('#c-s'),o=$('#c-o'),mv=$('#c-mv'),bw=$('#c-w');let m=12,n=14,hand,nodes=[];
+ const face=()=>{const R=100,nr=Math.min(14,Math.PI*R/m*.78);let s=`<circle cx="130" cy="130" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
+  for(let k=0;k<m;k++){const t=2*Math.PI*k/m-Math.PI/2,x=130+R*Math.cos(t),y=130+R*Math.sin(t);s+=`<circle data-k="${k}" cx="${x}" cy="${y}" r="${nr}" fill="var(--bg)"/><text data-k="${k}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${Math.min(13,nr*1.05)}px">${k}</text>`}
+  s+=`<g id="c-h" style="transform-origin:130px 130px"><line x1="130" y1="130" x2="130" y2="${130-R+nr+6}" stroke="var(--acc)" stroke-width="3" stroke-linecap="round"/></g><circle cx="130" cy="130" r="5" fill="var(--acc)"/>`;
+  sv.innerHTML=s;hand=$('#c-h');nodes=[...sv.querySelectorAll('[data-k]')]};
+ const upd=anim=>{const r=mod(n,m),q=Math.floor(n/m);
+  hand.style.transition=anim&&!RM?'transform .35s ease':'none';hand.style.transform=`rotate(${360*n/m}deg)`;
+  nodes.forEach(e=>{const on=+e.dataset.k===r;if(e.tagName==='circle')e.setAttribute('fill',on?'var(--acc)':'var(--bg)');else e.style.fill=on?'var(--on)':'var(--ink)'});
+  o.innerHTML=`${f(n)} = ${pz(q)} · ${m} + ${r}, so <b>${f(n)} ≡ ${r} (mod ${m})</b>.<br>Same position on the clock: …, ${f(r-2*m)}, ${f(r-m)}, ${r}, ${r+m}, ${r+2*m}, …`};
+ const setN=(v,anim)=>{n=v;inn.value=v;upd(anim)};
+ im.addEventListener('input',()=>{m=+im.value;mv.textContent=m;bw.textContent='+'+m;face();upd(false)});
+ inn.addEventListener('input',()=>{if(inn.value===''||!Number.isFinite(+inn.value))return;n=Math.max(-1e9,Math.min(1e9,Math.round(+inn.value)));upd(false)});
+ $('#c-d').addEventListener('click',()=>setN(n-1,true));$('#c-u').addEventListener('click',()=>setN(n+1,true));bw.addEventListener('click',()=>setN(n+m,true));
+ face();upd(false);
+});
+
+/* ---------- Z_m: the multiplication table ---------- */
+run('zm',()=>{
+ const im=$('#z-m'),gv=$('#z-g'),o=$('#z-o'),mv=$('#z-mv');let m=12,sa=4,sc=8;
+ const draw=()=>{gv.style.gridTemplateColumns=`repeat(${m+1},minmax(0,1fr))`;
+  let h='<span class="hd">×</span>';for(let b=0;b<m;b++)h+=`<span class="hd">${b}</span>`;
+  for(let a=0;a<m;a++){h+=`<button class="hd${gcd(a,m)===1?' u':''}" data-a="${a}" data-c="1" aria-label="Row ${a}: look for the inverse of [${a}]">${a}</button>`;
+   for(let b=0;b<m;b++){const v=a*b%m;h+=`<button class="${v===1?'one':''}${v===0&&a&&b?' z0':''}${a===sa&&v===sc?' sol':''}" data-a="${a}" data-c="${v}" aria-label="[${a}][${b}] = [${v}]">${v}</button>`}}
+  gv.innerHTML=h;
+  const d=gcd(sa,m),X=[];for(let x=0;x<m;x++)if(sa*x%m===sc)X.push(x);
+  let t=`<b>[${sa}][x] = [${sc}]</b> in ℤ${sub(m)}: gcd(${sa}, ${m}) = ${d}. `;
+  t+=sc%d?`${d} ∤ ${sc}, so there is no solution: row ${sa} never shows ${sc} (MAT).`:`${d} ∣ ${sc}, so there ${d>1?'are exactly '+d+' solutions':'is exactly 1 solution'}: x ∈ {${X.map(x=>'['+x+']').join(', ')}} (ringed; MAT).`;
+  t+=`<br>${gcd(sa,m)===1?`[${sa}] has an inverse: [${sa}]⁻¹ = [${(()=>{for(let x=0;x<m;x++)if(sa*x%m===1)return x})()}].`:`[${sa}] has no inverse, since gcd(${sa}, ${m}) ≠ 1.`}`;
+  const noInv=[];for(let a=1;a<m;a++)if(gcd(a,m)!==1)noInv.push(a);
+  t+='<br>'+(prime(m)?`${m} is prime, so every nonzero row contains a 1 (every [a] ≠ [0] has an inverse).`:`Rows with no 1 (no inverse): ${noInv.join(', ')}. Each shares a factor with ${m}, and the orange 0s are products of nonzero classes that give [0].`);
+  o.innerHTML=t};
+ gv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sa=+b.dataset.a;sc=+b.dataset.c;draw()});
+ im.addEventListener('input',()=>{m=+im.value;mv.textContent=m;if(sa>=m){sa=1}sc=mod(sc,m);draw()});
+ draw();
+});
+
+/* ---------- FLT: powers go round in a cycle ---------- */
+run('flt',()=>{
+ const ip=$('#f-p'),ia=$('#f-a'),iN=$('#f-n'),sv=$('#f-s'),ch=$('#f-c'),o=$('#f-o');
+ ip.innerHTML=[3,5,7,11,13,17,19,23].map(p=>`<option${p===7?' selected':''}>${p}</option>`).join('');
+ const draw=()=>{const p=+ip.value,a=val(ia,-9999,9999,3),N=val(iN,0,1e9,62),ar=mod(a,p);
+  ch.innerHTML=[...Array(p)].map((_,k)=>{const v=pm(ar,k,p);return`<span class="${k&&v===1?'one':''}"><small>${ar}${sup(k)}</small>${v}</span>`}).join('');
+  const nr=Math.min(13,Math.PI*100/(p-1)*.72),pos=v=>{const t=2*Math.PI*(v-1)/(p-1)-Math.PI/2;return[130+100*Math.cos(t),130+100*Math.sin(t)]};
+  let s='<defs><marker id="fah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--acc)"/></marker></defs>',ord=0;const vis=new Set();
+  if(ar){let v=1;do{vis.add(v);const w=v*ar%p;if(v!==w){const[x1,y1]=pos(v),[x2,y2]=pos(w),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;s+=`<line x1="${x1+ux*nr}" y1="${y1+uy*nr}" x2="${x2-ux*(nr+2)}" y2="${y2-uy*(nr+2)}" stroke="var(--acc)" stroke-width="1.6" marker-end="url(#fah)"/>`}v=w;ord++}while(v!==1&&ord<p)}
+  for(let v=1;v<p;v++){const[x,y]=pos(v),one=v===1&&vis.has(1);s+=`<circle cx="${x}" cy="${y}" r="${nr}" fill="${one?'var(--acc)':vis.has(v)?'var(--acc2)':'var(--bg)'}"/><text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" style="font-size:${Math.min(13,nr*1.05)}px;fill:${one?'var(--on)':'var(--ink)'}">${v}</text>`}
+  sv.innerHTML=s;
+  if(!ar){o.innerHTML=`${p} ∣ ${f(a)}, so FLT does not apply: every positive power is 0 mod ${p}. Always check p ∤ a first.`;return}
+  const e=N%(p-1),r=pm(a,N,p);
+  o.innerHTML=`${a===ar?'':`${f(a)} ≡ ${ar} (mod ${p}). `}Powers of ${ar} repeat every ${ord} step${ord>1?'s':''}${ord===p-1?', visiting every nonzero class':`, and ${ord} divides p − 1 = ${p-1}`}. Either way <b>${ar}${sup(p-1)} ≡ 1 (mod ${p})</b>: that is FLT.<br>So exponents only matter mod ${p-1}: ${N} = ${Math.floor(N/(p-1))} · ${p-1} + ${e}, giving ${ar}${sup(N)} ≡ ${ar}${sup(e)} ≡ <b>${r}</b> (mod ${p}).`};
+ [ip,ia,iN].forEach(e=>e.addEventListener('input',draw));draw();
+});
+
+/* ---------- CRT: the grid ---------- */
+run('crt',()=>{
+ const i1=$('#r-1'),i2=$('#r-2'),gv=$('#r-g'),o=$('#r-o');let s1=3,s2=2,upto=Infinity,tm=null;
+ const draw=()=>{const m1=val(i1,2,12,4),m2=val(i2,2,12,5),d=gcd(m1,m2),L=m1*m2/d;s1=Math.min(s1,m1-1);s2=Math.min(s2,m2-1);
+  const at={};for(let n=0;n<Math.min(L,upto);n++)at[(n%m1)+','+(n%m2)]=n;
+  gv.style.gridTemplateColumns=`2.4em repeat(${m2},minmax(0,1fr))`;
+  let h='<span class="hd"></span>'+[...Array(m2)].map((_,j)=>`<span class="hd">${j}</span>`).join('');
+  for(let i=0;i<m1;i++){h+=`<span class="hd">${i}</span>`;for(let j=0;j<m2;j++){const n=at[i+','+j],reach=(i-j)%d===0;h+=`<button class="${i===s1&&j===s2?'sel':n!==undefined?'lit':!reach?'empty':''}" data-i="${i}" data-j="${j}" aria-label="n ≡ ${i} mod ${m1}, n ≡ ${j} mod ${m2}">${n??''}</button>`}}
+  gv.innerHTML=h;
+  let n=-1;for(let v=0;v<L;v++)if(v%m1===s1&&v%m2===s2){n=v;break}
+  if(d===1){let k=0;while((s1+m1*k)%m2!==s2)k++;o.innerHTML=`n ≡ ${s1} (mod ${m1}) and n ≡ ${s2} (mod ${m2}). Write n = ${s1} + ${m1}k; then ${s1} + ${m1}k ≡ ${s2} (mod ${m2}) gives k ≡ ${k}, so <b>n ≡ ${n} (mod ${m1*m2})</b>.<br>gcd(${m1}, ${m2}) = 1, so every cell gets exactly one number: that is CRT.`}
+  else if(n<0)o.innerHTML=`gcd(${m1}, ${m2}) = ${d} and ${d} ∤ (${s1} − ${s2}), so this system has <b>no solution</b> (hatched cells). Moduli that share a factor only ever reach ${L} of the ${m1*m2} cells.`;
+  else o.innerHTML=`n ≡ ${n} (mod ${L}). The moduli share the factor ${d}, so the answer is only unique mod lcm(${m1}, ${m2}) = ${L}, not mod ${m1*m2}. ${m1*m2-L} cells are never reached.`};
+ gv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;s1=+b.dataset.i;s2=+b.dataset.j;draw()});
+ [i1,i2].forEach(e=>e.addEventListener('input',()=>{clearInterval(tm);upto=Infinity;draw()}));
+ $('#r-p').addEventListener('click',()=>{clearInterval(tm);if(RM){upto=Infinity;draw();return}const L=val(i1,2,12,4)*val(i2,2,12,5)/gcd(val(i1,2,12,4),val(i2,2,12,5));upto=0;draw();tm=setInterval(()=>{upto++;draw();if(upto>=L){clearInterval(tm);upto=Infinity}},150)});
+ draw();
+});
+
+/* ---------- RSA ---------- */
+run('rsa',()=>{
+ const ip=$('#s-p'),iq=$('#s-q'),ie=$('#s-e'),iM=$('#s-m'),o=$('#s-o'),fl=$('#s-f');
+ const draw=()=>{const p=val(ip,2,997,11),q=val(iq,2,997,13),e=val(ie,2,999999,7);
+  const bad=t=>{fl.innerHTML='';o.innerHTML=t};
+  if(!prime(p)||!prime(q))return bad(`${!prime(p)?p:q} is not prime. RSA needs two primes.`);
+  if(p===q)return bad('p and q must be different primes.');
+  const n=p*q,ph=(p-1)*(q-1);
+  if(e>=ph||gcd(e,ph)!==1){let s=3;while(gcd(s,ph)!==1)s+=2;return bad(`e needs 1 &lt; e &lt; φ and gcd(e, φ) = 1. Here φ = ${ph} and gcd(${e}, ${ph}) = ${gcd(e,ph)}. Try e = ${s}.`)}
+  iM.max=n-1;const M=val(iM,0,n-1,9),[,s]=ext(e,ph),d=mod(s,ph),k=(e*d-1)/ph,C=pm(M,e,n),R=pm(C,d,n);
+  fl.innerHTML=`<div class="tok"><small>message M</small><b>${M}</b></div><div class="arr">lock: M<sup>e</sup> mod n<br>public (${e}, ${n})</div><div class="tok k"><small>ciphertext C</small><b>${C}</b></div><div class="arr">unlock: C<sup>d</sup> mod n<br>private (${d}, ${n})</div><div class="tok"><small>decrypted R</small><b>${R}</b></div>`;
+  const cp=C%p,cq=C%q,dp=d%(p-1),dq=d%(q-1),rp=cp?pm(cp,dp,p):0,rq=cq?pm(cq,dq,q):0;
+  o.innerHTML=`n = p · q = ${n}, φ = (p − 1)(q − 1) = ${ph}.<br>d = e⁻¹ mod φ = <b>${d}</b>, because ${e} · ${d} = ${e*d} = ${k} · ${ph} + 1.<br>Encrypt: C = ${M}<sup>${e}</sup> mod ${n} = <b>${C}</b>. Decrypt: ${C}<sup>${d}</sup> mod ${n} = <b>${R}</b>${R===M?', the original message':''}.<br>By hand, the owner splits the modulus: mod ${p}, C ≡ ${cp} and d ≡ ${dp} (mod ${p-1}), so C<sup>d</sup> ≡ ${cp}<sup>${dp}</sup> ≡ ${rp}. Mod ${q}, C ≡ ${cq} and d ≡ ${dq} (mod ${q-1}), so C<sup>d</sup> ≡ ${cq}<sup>${dq}</sup> ≡ ${rq}. CRT puts ${rp} and ${rq} back together as ${R}.`};
+ [ip,iq,ie,iM].forEach(e=>e.addEventListener('input',draw));draw();
+});
+
+/* ---------- Complex plane ---------- */
+run('cx',()=>{
+ const sv=$('#x-s'),o=$('#x-o'),tg=$('#x-t'),R=3,P={z:[1,1],w:[1.5,.5]};let mode='mul';
+ const modes=[['mul','z · w'],['add','z + w'],['conj','Conjugate'],['inv','1 / z']];
+ const draw=()=>{tg.innerHTML=modes.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===mode}">${t}</button>`).join('');
+  const S=sv.clientWidth;if(!S)return;sv.setAttribute('viewBox',`0 0 ${S} ${S}`);const{X,Y,h:g}=plane(S,R);
+  const[zx,zy]=P.z,[wx,wy]=P.w,two=mode==='mul'||mode==='add';
+  const seg=(x,y,c,dash)=>`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${c}" stroke-width="2"${dash?' stroke-dasharray="4 4"':''}/>`;
+  const pt=(x,y,c,l)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="6.5" fill="${c}"/><text x="${X(x)+11}" y="${Y(y)+(y<0?18:-10)}" style="font-weight:700">${l}</text>`;
+  let h=g+`<circle cx="${X(0)}" cy="${Y(0)}" r="${X(1)-X(0)}" fill="none" stroke="var(--mute)" stroke-dasharray="3 4" opacity=".7"/>`,t='';
+  const az=Math.atan2(zy,zx),aw=Math.atan2(wy,wx),Z=`z = ${cx(zx,zy)} = ${md(zx,zy)} cis ${ang(az)}`;
+  if(mode==='mul'){const rx=zx*wx-zy*wy,ry=zx*wy+zy*wx,ar=Math.atan2(ry,rx);
+   h+=arc(X,Y,.42,az,'var(--acc)')+arc(X,Y,.62,aw,'var(--mute)')+arc(X,Y,.82,ar,'var(--warn)')+seg(zx,zy,'var(--acc)')+seg(wx,wy,'var(--mute)')+seg(rx,ry,'var(--warn)')+pt(rx,ry,'var(--warn)','zw');
+   t=`${Z}<br>w = ${cx(wx,wy)} = ${md(wx,wy)} cis ${ang(aw)}<br><b>z · w = ${cx(rx,ry)} = ${md(rx,ry)} cis ${ang(ar)}</b>${Math.max(Math.abs(rx),Math.abs(ry))>R?' (off the plane)':''}<br>Lengths multiply: ${dec(Math.hypot(zx,zy))} × ${dec(Math.hypot(wx,wy))} = ${dec(Math.hypot(rx,ry))}. Angles add (the three arcs).`}
+  else if(mode==='add'){const rx=zx+wx,ry=zy+wy;
+   h+=`<line x1="${X(zx)}" y1="${Y(zy)}" x2="${X(rx)}" y2="${Y(ry)}" stroke="var(--mute)" stroke-dasharray="4 4"/><line x1="${X(wx)}" y1="${Y(wy)}" x2="${X(rx)}" y2="${Y(ry)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`+seg(zx,zy,'var(--acc)')+seg(wx,wy,'var(--mute)')+seg(rx,ry,'var(--warn)')+pt(rx,ry,'var(--warn)','z+w');
+   t=`<b>z + w = ${cx(rx,ry)}</b>${Math.max(Math.abs(rx),Math.abs(ry))>R?' (off the plane)':''}: add like arrows, tip to tail.<br>TIQ: |z + w| = ${dec(Math.hypot(rx,ry))} ≤ |z| + |w| = ${dec(Math.hypot(zx,zy)+Math.hypot(wx,wy))}.`}
+  else if(mode==='conj'){h+=`<line x1="${X(zx)}" y1="${Y(zy)}" x2="${X(zx)}" y2="${Y(-zy)}" stroke="var(--mute)" stroke-dasharray="4 4"/>`+seg(zx,zy,'var(--acc)')+seg(zx,-zy,'var(--warn)')+pt(zx,-zy,'var(--warn)','z̄');
+   t=`${Z}<br><b>z̄ = ${cx(zx,-zy)}</b>: reflect z in the real axis. Same length, angle −θ.<br>z · z̄ = |z|² = ${dec(zx*zx+zy*zy)}, always real. That's why you multiply by the conjugate to divide.`}
+  else{const q=zx*zx+zy*zy;if(!q){t='z = 0 has no inverse.';h+=seg(zx,zy,'var(--acc)')}else{const rx=zx/q,ry=-zy/q;h+=seg(zx,zy,'var(--acc)')+seg(rx,ry,'var(--warn)')+pt(rx,ry,'var(--warn)','1/z');t=`${Z}<br><b>1/z = z̄ / |z|² = ${cx(rx,ry)}</b>: length 1/|z| = ${dec(1/Math.sqrt(q))}, angle −θ. Inside the unit circle if |z| &gt; 1.`}}
+  h+=handle(X,Y,zx,zy,'z','z','var(--acc)')+(two?handle(X,Y,wx,wy,'w','w','var(--ink)'):'');
+  sv.innerHTML=h;o.innerHTML=t};
+ tg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.k;draw();tg.querySelector(`[data-k="${mode}"]`)?.focus()});
+ dragger(sv,R,()=>mode==='mul'||mode==='add'?P:{z:P.z},(k,v)=>{P[k]=v;draw()});
+ sv._d=draw;RO.observe(sv);draw();
+});
+
+/* ---------- Roots of z^n = w ---------- */
+run('rt',()=>{
+ const sv=$('#t-s'),o=$('#t-o'),inn=$('#t-n'),nv=$('#t-nv'),R=4.5;let w=[-4,0];
+  const draw=()=>{const n=+inn.value;nv.textContent=n;const S=sv.clientWidth;if(!S)return;sv.setAttribute('viewBox',`0 0 ${S} ${S}`);const{X,Y,h:g}=plane(S,R);
+  const r=Math.hypot(w[0],w[1]),t=Math.atan2(w[1],w[0]),rho=Math.pow(r,1/n);
+  const Z=[...Array(n)].map((_,k)=>{const a=(t+2*Math.PI*k)/n;return[rho*Math.cos(a),rho*Math.sin(a),a]});
+  let h=g;
+  if(r>0){h+=`<circle cx="${X(0)}" cy="${Y(0)}" r="${X(rho)-X(0)}" fill="none" stroke="var(--acc)" stroke-dasharray="4 4" opacity=".6"/>`+Z.map(([x,y])=>`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="var(--acc)" opacity=".35"/>`).join('');
+   if(n>2)h+=`<polygon points="${Z.map(([x,y])=>X(x)+','+Y(y)).join(' ')}" fill="var(--acc)" fill-opacity=".1" stroke="var(--acc)" stroke-width="1.5"/>`;
+   h+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(w[0])}" y2="${Y(w[1])}" stroke="var(--warn)" stroke-width="2"/>`+arc(X,Y,.75,t,'var(--warn)')+arc(X,Y,Math.min(.5,rho*.55),Z[0][2],'var(--acc)')}
+  h+=Z.map(([x,y],k)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="var(--acc)"/><text x="${X(x)+(x>=0?9:-9)}" y="${Y(y)+(y>=0?-9:17)}" text-anchor="${x>=0?'start':'end'}" style="font-weight:600">z${sub(k)}</text>`).join('');
+  h+=handle(X,Y,w[0],w[1],'w','w','var(--warn)');sv.innerHTML=h;
+  if(!r){o.innerHTML='w = 0: the only root is 0, repeated n times.';return}
+  o.innerHTML=`w = ${cx(...w)} = ${md(...w)} cis ${ang(t)}. The ${n} solutions of z${sup(n)} = w sit on a circle of radius ${md(...w)}<sup>1/${n}</sup> ≈ ${dec(rho)}, at angles (${ang(t)} + 2kπ)/${n}, spaced 2π/${n} apart:<br>`+Z.map(([x,y,a],k)=>`z${sub(k)} = ${dec(rho)} cis ${ang(a)} ≈ ${cx(x,y)}`).join('<br>')};
+ inn.addEventListener('input',draw);dragger(sv,R,()=>({w}),(k,v)=>{w=v;draw()});sv._d=draw;RO.observe(sv);draw();
+});
+
+/* ---------- Checklist ---------- */
+run('ck',()=>{const bx=[...document.querySelectorAll('.ck input')];try{const s=JSON.parse(localStorage.getItem('m135-check')||'[]');bx.forEach((b,i)=>b.checked=!!s[i])}catch(e){}
+ const save=()=>{try{localStorage.setItem('m135-check',JSON.stringify(bx.map(b=>b.checked)))}catch(e){}};bx.forEach(b=>b.addEventListener('change',save));
+ $('#k-r').addEventListener('click',()=>{bx.forEach(b=>b.checked=false);save()})});
+
+/* ---------- Math typesetting ---------- */
+addEventListener('DOMContentLoaded',()=>{window.renderMathInElement?.(document.querySelector('main'),{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],macros:{'\\N':'\\mathbb{N}','\\Z':'\\mathbb{Z}','\\R':'\\mathbb{R}','\\C':'\\mathbb{C}','\\cis':'\\operatorname{cis}','\\cj':'\\overline{#1}'},throwOnError:false,ignoredClasses:['flow','out','qg','qs','zt','cg','chips']})});
+}
+</script>
+</body>
+</html>
